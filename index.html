@@ -391,10 +391,15 @@
       const email = document.getElementById('fpEmail').value.trim();
       const st = document.getElementById('fpStatus');
       st.textContent = 'Sending code...';
-      const data = await postApi({ action: 'request_password_reset', email });
-      st.textContent = data.message || data.error || 'Request sent.';
-      st.classList.toggle('ok', !!data.ok);
-      if (data.ok) document.getElementById('resetStep2').classList.remove('hidden');
+      try {
+        const data = await postApi({ action: 'request_password_reset', email });
+        st.textContent = data.message || data.error || 'Request sent.';
+        st.classList.toggle('ok', !!data.ok);
+        if (data.ok) document.getElementById('resetStep2').classList.remove('hidden');
+      } catch (err) {
+        st.textContent = 'Network error sending code. Check deployment access and console.';
+        st.classList.remove('ok');
+      }
     });
 
     document.getElementById('btnConfirmReset').addEventListener('click', async () => {
