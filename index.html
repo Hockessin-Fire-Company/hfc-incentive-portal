@@ -73,9 +73,6 @@
         <button data-tab="dashboard" class="nav-btn flex w-full items-center gap-2.5 rounded-lg bg-white/10 px-3.5 py-2.5 font-medium text-white">
           <span>Dashboard</span>
         </button>
-        <button data-tab="clock" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">
-          <span>Time Clock</span>
-        </button>
         <button data-tab="rewards" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">
           <span>Rewards Catalog</span>
         </button>
@@ -191,7 +188,7 @@
                   <option value="meeting">General Meeting</option>
                 </select>
 
-                <input id="shiftNote" type="text" placeholder="What are you working on? (optional)"
+                <input id="shiftNote" type="text" placeholder="Optional shift note"
                   class="mt-3 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-[#b91c1c] focus:bg-white focus:outline-none" />
               </div>
 
@@ -220,27 +217,6 @@
           </div>
         </section>
 
-        <!-- DEDICATED CLOCK TAB -->
-        <section id="tab-clock" class="hidden space-y-5">
-          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-800">Recent Shifts &amp; Meetings</h2>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-sm">
-                <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
-                  <tr>
-                    <th class="py-2">Activity</th>
-                    <th class="py-2">Hours</th>
-                    <th class="py-2">Status</th>
-                    <th class="py-2">Approved By</th>
-                    <th class="py-2">Note</th>
-                  </tr>
-                </thead>
-                <tbody id="activityBody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
         <!-- REWARDS TAB -->
         <section id="tab-rewards" class="hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -256,16 +232,42 @@
           <div id="rewardsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
         </section>
 
-        <!-- HISTORY TAB -->
-        <section id="tab-history" class="hidden">
-          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-800">History &amp; Ledger</h2>
+        <!-- HISTORY & LEDGER TAB -->
+        <section id="tab-history" class="hidden space-y-4">
+          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">History &amp; Ledger</h2>
+              <select id="historyActivityFilter" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
+                <option value="all">All Activities</option>
+                <option value="operational">Operational</option>
+                <option value="training">Training</option>
+                <option value="admin">Admin</option>
+                <option value="auxiliary">Auxiliary</option>
+                <option value="meeting">Meeting</option>
+                <option value="redemption">Redemption</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="historyFilterChips">
+              <button type="button" data-filter="all" class="hist-filter rounded-full bg-[#131d2e] px-3 py-1 text-xs font-semibold text-white">All</button>
+              <button type="button" data-filter="time" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Shifts &amp; Meetings</button>
+              <button type="button" data-filter="approved" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Approved</button>
+              <button type="button" data-filter="pending" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Pending</button>
+              <button type="button" data-filter="redemption" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Redemptions</button>
+            </div>
+
             <div class="overflow-x-auto">
               <table class="w-full text-left text-sm">
                 <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
-                  <tr><th class="py-2">Type</th><th class="py-2">Points</th><th class="py-2">Note</th></tr>
+                  <tr id="historyHeadRow">
+                    <th class="py-2">Date</th>
+                    <th class="py-2">Activity</th>
+                    <th class="py-2">Hours</th>
+                    <th class="py-2">Points</th>
+                    <th class="py-2">Status</th>
+                  </tr>
                 </thead>
-                <tbody id="ledgerBody" class="divide-y divide-slate-100"></tbody>
+                <tbody id="historyBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
@@ -344,9 +346,8 @@
     </div>
 
     <!-- MOBILE BOTTOM NAV -->
-    <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden">
+    <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden">
       <button data-tab="dashboard" class="nav-btn flex flex-col items-center py-2.5 text-[11px] font-semibold text-[#b91c1c]">Home</button>
-      <button data-tab="clock" class="nav-btn flex flex-col items-center py-2.5 text-[11px] font-medium text-slate-600">Clock</button>
       <button data-tab="rewards" class="nav-btn flex flex-col items-center py-2.5 text-[11px] font-medium text-slate-600">Rewards</button>
       <button data-tab="history" class="nav-btn flex flex-col items-center py-2.5 text-[11px] font-medium text-slate-600">History</button>
     </nav>
@@ -354,7 +355,16 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxIFx7UG8jktjDVTjnTPLNQv4cjzpEr3AalKaD3Bw3VrhtB2ksNtNGS9QSxlSjAZ7nd/exec';
-    let state = { token: '', member: null, openEntry: null, balance: 0, timerInterval: null };
+    let state = {
+      token: '',
+      member: null,
+      openEntry: null,
+      balance: 0,
+      history: [],
+      historyFilter: 'all',
+      historyActivity: 'all',
+      timerInterval: null
+    };
 
     const el = (id) => document.getElementById(id);
     const showToast = (msg, isErr = false) => {
@@ -367,12 +377,18 @@
 
     const PAGE_TITLES = {
       dashboard: 'Dashboard',
-      clock: 'Time Clock',
       rewards: 'Rewards Catalog',
       history: 'History & Ledger',
       admin: 'Approvals Queue',
       account: 'Account'
     };
+
+    function formatDate(val) {
+      if (!val) return '—';
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    }
 
     function itemThumbSvg(name) {
       const n = String(name || '').toLowerCase();
@@ -436,7 +452,7 @@
     function syncTrackerControls() {
       const isMeeting = el('shiftCategory').value === 'meeting';
       const hasOpenShift = Boolean(state.openEntry);
-      el('shiftNote').placeholder = isMeeting ? 'Meeting name / note (optional)' : 'What are you working on? (optional)';
+      el('shiftNote').placeholder = isMeeting ? 'Optional meeting label' : 'Optional shift note';
       el('clockOutBtn').classList.toggle('hidden', !hasOpenShift);
       el('clockInBtn').classList.toggle('hidden', hasOpenShift || isMeeting);
       el('logMeetingBtn').classList.toggle('hidden', hasOpenShift || !isMeeting);
@@ -457,9 +473,57 @@
 
     function statusBadge(status) {
       const s = String(status || '').toLowerCase();
-      if (s === 'approved') return '<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">Approved</span>';
+      if (s === 'approved' || s === 'posted') return '<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 capitalize">' + s + '</span>';
       if (s === 'rejected') return '<span class="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-800">Rejected</span>';
       return '<span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">Pending</span>';
+    }
+
+    function renderHistoryTable() {
+      const isOwner = Boolean(state.member?.is_owner);
+      el('historyHeadRow').innerHTML = `
+        <th class="py-2">Date</th>
+        <th class="py-2">Activity</th>
+        <th class="py-2">Hours</th>
+        <th class="py-2">Points</th>
+        <th class="py-2">Status</th>
+        ${isOwner ? '<th class="py-2">Approved By</th>' : ''}
+      `;
+
+      const filtered = (state.history || []).filter((row) => {
+        const act = String(row.activity || '').toLowerCase();
+        const st = String(row.status || '').toLowerCase();
+        const kind = String(row.kind || '').toLowerCase();
+
+        if (state.historyActivity !== 'all' && act.indexOf(state.historyActivity) === -1) return false;
+        if (state.historyFilter === 'time') return kind === 'time';
+        if (state.historyFilter === 'approved') return st === 'approved';
+        if (state.historyFilter === 'pending') return st === 'pending';
+        if (state.historyFilter === 'redemption') return act.indexOf('redemption') !== -1;
+        return true;
+      });
+
+      const colSpan = isOwner ? 6 : 5;
+      el('historyBody').innerHTML = filtered.length
+        ? filtered.map((row) => {
+            const pts = Number(row.points || 0);
+            const ptsClass = pts > 0 ? 'text-emerald-700' : (pts < 0 ? 'text-rose-700' : 'text-slate-500');
+            const ptsLabel = pts > 0 ? `+${pts}` : `${pts}`;
+            const hrsLabel = row.hours !== null && row.hours !== undefined ? `${row.hours}h` : '—';
+            const approverCell = isOwner
+              ? `<td class="py-2.5 text-slate-600">${row.approved_by_name || row.approved_by || '—'}</td>`
+              : '';
+            return `
+              <tr>
+                <td class="py-2.5 text-slate-600">${formatDate(row.date)}</td>
+                <td class="py-2.5 font-semibold capitalize text-slate-900">${row.activity || ''}</td>
+                <td class="py-2.5 text-slate-700">${hrsLabel}</td>
+                <td class="py-2.5 font-bold ${ptsClass}">${ptsLabel}</td>
+                <td class="py-2.5">${statusBadge(row.status)}</td>
+                ${approverCell}
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="${colSpan}" class="py-3 text-slate-500">No matching history items.</td></tr>`;
     }
 
     function switchTab(tab) {
@@ -478,6 +542,7 @@
         btn.classList.toggle('font-semibold', active);
         btn.classList.toggle('text-slate-600', !active);
       });
+      if (tab === 'history') renderHistoryTable();
       if (tab === 'admin' && state.member?.is_owner) loadAdmin();
     }
 
@@ -499,6 +564,24 @@
       });
     });
 
+    document.querySelectorAll('.hist-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.historyFilter = btn.dataset.filter;
+        document.querySelectorAll('.hist-filter').forEach((b) => {
+          const active = b.dataset.filter === state.historyFilter;
+          b.className = active
+            ? 'hist-filter rounded-full bg-[#131d2e] px-3 py-1 text-xs font-semibold text-white'
+            : 'hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700';
+        });
+        renderHistoryTable();
+      });
+    });
+
+    el('historyActivityFilter').addEventListener('change', (e) => {
+      state.historyActivity = e.target.value;
+      renderHistoryTable();
+    });
+
     el('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       el('loginMsg').textContent = '';
@@ -517,7 +600,7 @@
     const handleLogout = () => {
       if (state.timerInterval) clearInterval(state.timerInterval);
       sessionStorage.removeItem('hfc_token');
-      state = { token: '', member: null, openEntry: null, balance: 0, timerInterval: null };
+      state = { token: '', member: null, openEntry: null, balance: 0, history: [], historyFilter: 'all', historyActivity: 'all', timerInterval: null };
       setAuthenticatedView(false);
     };
     el('logoutBtn').addEventListener('click', handleLogout);
@@ -537,6 +620,7 @@
       state.member = data.member;
       state.openEntry = data.openEntry;
       state.balance = Number(data.summary.availableBalance || 0);
+      state.history = data.history || [];
 
       const badgeText = `${data.member.full_name} · ${data.member.role}`;
       el('memberBadge').textContent = badgeText;
@@ -560,28 +644,7 @@
       el('kpiPending').textContent = data.summary.pendingHours;
 
       syncTrackerControls();
-
-      el('activityBody').innerHTML = (data.recentTime || []).length
-        ? (data.recentTime || []).map((t) => `
-            <tr>
-              <td class="py-2.5 font-semibold capitalize text-slate-900">${t.category}</td>
-              <td class="py-2.5 text-slate-700">${t.hours}h</td>
-              <td class="py-2.5">${statusBadge(t.status)}</td>
-              <td class="py-2.5 text-slate-600">${t.approved_by_name || t.approved_by || '—'}</td>
-              <td class="py-2.5 text-slate-500">${t.note || ''}</td>
-            </tr>
-          `).join('')
-        : '<tr><td colspan="5" class="py-3 text-slate-500">No completed shifts or meetings yet.</td></tr>';
-
-      el('ledgerBody').innerHTML = (data.recentLedger || []).length
-        ? (data.recentLedger || []).map((r) => `
-            <tr>
-              <td class="py-2 text-slate-700">${r.entry_type}</td>
-              <td class="py-2 font-bold ${r.points_delta >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${r.points_delta > 0 ? '+' + r.points_delta : r.points_delta}</td>
-              <td class="py-2 text-slate-500">${r.note || ''}</td>
-            </tr>
-          `).join('')
-        : '<tr><td colspan="3" class="py-3 text-slate-500">No point updates yet.</td></tr>';
+      renderHistoryTable();
 
       const rewards = (data.rewards || []).filter((rw) => {
         const name = String(rw.name || '').toLowerCase();
