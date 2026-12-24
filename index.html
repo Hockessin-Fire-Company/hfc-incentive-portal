@@ -3,890 +3,508 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hockessin Fire Co. — Volunteer Incentive Portal</title>
+  <title>Hockessin Fire Company — Volunteer Incentive Portal</title>
   <style>
     :root {
-      --bg: #eef2f6;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --crimson: #b91c1c;
-      --crimson-dark: #991b1b;
-      --ok-bg: #ecfdf5;
-      --ok-ink: #065f46;
-      --err-bg: #fef2f2;
-      --err-ink: #991b1b;
-      --radius: 14px;
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --accent-2: #dc2626;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.45;
     }
-    .hidden { display: none !important; }
-
-    /* Auth */
-    .auth-wrap {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
-    }
-    .auth-card {
-      width: 100%;
-      max-width: 410px;
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .badge-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--crimson);
-      color: #fff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-    .auth-title { margin: 0; font-size: 1.15rem; font-weight: 700; }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #fff;
-      color: var(--ink);
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(185, 28, 28, 0.25);
-      border-color: var(--crimson);
-    }
-    .field { margin-bottom: 14px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, opacity 0.15s ease;
-    }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: var(--crimson); color: #fff; width: 100%; }
-    .btn-primary:hover:not(:disabled) { background: var(--crimson-dark); }
-    .btn-secondary { background: var(--surface-alt); color: var(--ink); border-color: var(--border); }
-    .btn-ok { background: #047857; color: #fff; }
-    .btn-danger { background: #b91c1c; color: #fff; }
-    .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
-
-    .banner {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
-      border: 1px solid transparent;
-      overflow-wrap: anywhere;
-    }
-    .banner.err { background: var(--err-bg); color: var(--err-ink); border-color: #fecaca; }
-    .banner.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: #a7f3d0; }
-
-    /* App Shell */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--surface);
+    header {
+      background: var(--panel-2);
       border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
+      padding: 14px 24px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; }
-    .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .nav-pill {
-      padding: 7px 12px;
-      border-radius: 999px;
+    header h1 { margin: 0; font-size: 1.1rem; }
+    header small { color: var(--muted); display: block; }
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--panel);
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 0.85rem;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .login-card { max-width: 440px; margin: 48px auto; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+    }
+    button {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 7px;
+      border: 0;
+      background: var(--accent);
+      color: #fff;
       font-weight: 600;
       cursor: pointer;
     }
-    .nav-pill.active {
-      background: var(--crimson);
-      color: #fff;
-      border-color: var(--crimson);
-    }
-    .topbar-right { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
-
-    .container { max-width: 1100px; margin: 0 auto; padding: 20px 18px 48px; }
-    .grid-3 {
+    button:hover { background: var(--accent-2); }
+    button.secondary { background: #334155; }
+    button.secondary:hover { background: #475569; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-    .card h2, .card h3 { margin: 0 0 10px; font-size: 1rem; }
-    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-val { font-size: 1.8rem; font-weight: 800; margin-top: 4px; }
-    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-
-    .ring-wrap { display: flex; align-items: center; gap: 16px; }
-    .ring {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: conic-gradient(var(--crimson) var(--pct, 0%), #e2e8f0 0);
-      flex-shrink: 0;
-    }
-    .ring-inner {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: var(--surface);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
     }
-    .tile {
+    .kpi {
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 14px;
-      background: var(--surface-alt);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
     }
-    .tile-cost { color: var(--crimson); font-weight: 800; font-size: 1.05rem; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e2e8f0; }
-    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
-    .table-wrap { overflow-x: auto; }
-    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .status { margin-top: 10px; font-size: 0.9rem; color: var(--warn); }
+    .status.ok { color: var(--ok); }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .hidden { display: none !important; }
+    .link-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 0;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .link-btn:hover { background: transparent; color: var(--text); }
   </style>
 </head>
 <body>
-  <!-- LOGIN VIEW -->
-  <section id="authView" class="auth-wrap">
-    <div class="auth-card">
-      <div class="brand-row">
-        <div class="badge-mark">HFC</div>
-        <div>
-          <h1 class="auth-title">Hockessin Fire Co.</h1>
-        </div>
-      </div>
-
-      <div id="authBanner" class="banner err hidden"></div>
-
-      <form id="loginForm" novalidate>
-        <div class="field">
-          <label for="loginEmail">Email</label>
-          <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="mcosta@hockessin19.com" required />
-        </div>
-        <div class="field">
-          <label for="loginPassword">Password</label>
-          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
-        </div>
-        <button id="loginBtn" class="btn btn-primary" type="submit">Sign in</button>
-      </form>
+  <header>
+    <div>
+      <h1>Hockessin Fire Company — Volunteer Incentive Portal</h1>
+      <small id="headerMeta">SOP Points &amp; Hours Tracker (No Financial Payouts)</small>
     </div>
-  </section>
+    <div id="headerActions" class="row hidden">
+      <span id="memberBadge" style="font-size:0.88rem;color:var(--muted);"></span>
+      <button type="button" class="secondary" id="btnSignOut" style="margin:0;">Sign out</button>
+    </div>
+  </header>
 
-  <!-- APP VIEW -->
-  <section id="appView" class="hidden">
-    <header class="topbar">
-      <div class="topbar-left">
-        <div class="badge-mark" style="width:34px;height:34px;font-size:0.82rem;">HFC</div>
-        <nav id="navPills" class="nav-pills" aria-label="Main navigation"></nav>
-      </div>
-      <div class="topbar-right">
-        <span id="userBadge"></span>
-        <button id="logoutBtn" class="btn btn-secondary btn-sm" type="button">Sign out</button>
-      </div>
-    </header>
-
-    <main class="container">
-      <div id="appBanner" class="banner hidden"></div>
-
-      <!-- DASHBOARD -->
-      <div id="view-dashboard" class="view">
-        <div class="grid-3">
-          <div class="card">
-            <div class="kpi-label">Annual Cap Progress</div>
-            <div class="ring-wrap" style="margin-top:8px;">
-              <div id="capRing" class="ring" style="--pct:0%;">
-                <div id="capPct" class="ring-inner">0%</div>
-              </div>
-              <div>
-                <div id="capEarned" style="font-size:1.35rem;font-weight:800;">0 / 500 pts</div>
-                <div id="capCycle" class="kpi-sub">Cycle: —</div>
-                <div id="capRem" class="kpi-sub">Remaining: 500 pts</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="kpi-label">Available Balance</div>
-            <div id="availBalance" class="kpi-val">0 pts</div>
-            <div id="graceInfo" class="kpi-sub">Dec 15 grace bucket: 0 pts</div>
-          </div>
-
-          <div class="card">
-            <div class="kpi-label">Eligibility</div>
-            <div id="eligStatus" class="kpi-val" style="font-size:1.25rem;">Checking…</div>
-            <div id="eligMeta" class="kpi-sub">Role: —</div>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="kpi-label">Total Hours</div>
-            <div id="totalHours" class="kpi-val">0h</div>
-            <div id="hoursBreakdown" class="kpi-sub">Approved cycle: 0h · Pending: 0h</div>
-          </div>
-
-          <div class="card">
-            <div class="kpi-label">Total Points Earned</div>
-            <div id="totalPoints" class="kpi-val">0 pts</div>
-            <div class="kpi-sub">All-time positive ledger accruals</div>
-          </div>
-
-          <div class="card">
-            <div class="kpi-label">Points Spent</div>
-            <div id="pointsSpent" class="kpi-val">0 pts</div>
-            <div class="kpi-sub">Total redeemed / deducted</div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <h3>Shift Clock &amp; Meetings</h3>
-            <div id="clockBanner" class="kpi-sub" style="margin-bottom:10px;">No active shift.</div>
-            <div class="field">
-              <label for="clockCategory">Category</label>
-              <select id="clockCategory">
-                <option value="operational">Operational</option>
-                <option value="training">Training</option>
-                <option value="admin">Admin</option>
-                <option value="auxiliary">Auxiliary</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="clockNote">Note (optional)</label>
-              <input id="clockNote" type="text" placeholder="Run number, drill topic, or detail" />
-            </div>
-            <div class="row-actions">
-              <button id="clockInBtn" class="btn btn-ok" type="button">Clock In</button>
-              <button id="clockOutBtn" class="btn btn-secondary" type="button" disabled>Clock Out</button>
-              <button id="logMeetingBtn" class="btn btn-secondary" type="button">Log General Meeting</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Recent Ledger Activity</h3>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Date</th><th>Type</th><th>Points</th><th>Note</th></tr>
-                </thead>
-                <tbody id="ledgerBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Recent Shifts &amp; Hours</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Date</th><th>Category</th><th>Hours</th><th>Est. Pts</th><th>Status</th><th>Note</th></tr>
-              </thead>
-              <tbody id="shiftsBody"></tbody>
-            </table>
-          </div>
-        </div>
+  <div class="container">
+    <!-- LOGIN VIEW -->
+    <div id="loginView" class="card login-card">
+      <div id="signInBox">
+        <h2 style="margin:0 0 6px;">Member Sign In</h2>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;">Sign in with your HFC volunteer account.</p>
+        <form id="loginForm">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" autocomplete="email" required />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required />
+          <button type="submit" style="width:100%;">Sign in</button>
+        </form>
+        <button type="button" class="link-btn" id="btnShowForgot">Forgot password?</button>
+        <div id="loginStatus" class="status"></div>
       </div>
 
-      <!-- CATALOG -->
-      <div id="view-catalog" class="view hidden">
-        <div class="card">
-          <h2>Rewards Catalog</h2>
-          <div id="catalogGrid" class="catalog-grid"></div>
+      <!-- FORGOT PASSWORD (LOGIN SCREEN) -->
+      <div id="forgotPasswordPanel" class="hidden">
+        <h2 style="margin:0 0 6px;">Reset Password</h2>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;">
+          Request a 6-digit code by email, then enter your Reset ID, code, and new password.
+        </p>
+
+        <div id="resetStep1">
+          <label for="fpEmail">Account Email</label>
+          <input id="fpEmail" type="email" autocomplete="email" placeholder="name@hockessin19.com" />
+          <button type="button" id="btnSendResetCode" style="width:100%;">Send reset code</button>
         </div>
+
+        <div id="resetStep2" class="hidden" style="margin-top:12px;">
+          <label for="fpResetId">Reset ID</label>
+          <input id="fpResetId" type="text" placeholder="RST-xxxxxxxx" />
+          <label for="fpCode">6-Digit Code</label>
+          <input id="fpCode" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+          <label for="fpNewPassword">New Password (10+ chars)</label>
+          <input id="fpNewPassword" type="password" autocomplete="new-password" />
+          <button type="button" id="btnConfirmReset" style="width:100%;">Set new password</button>
+        </div>
+
+        <div id="fpStatus" class="status"></div>
+        <button type="button" class="link-btn" id="btnBackToLogin">Back to sign in</button>
+      </div>
+    </div>
+
+    <!-- APP VIEW -->
+    <div id="appView" class="hidden">
+      <div class="nav-tabs">
+        <button type="button" class="secondary" data-tab="tabDashboard" style="margin:0;">Dashboard</button>
+        <button type="button" class="secondary" data-tab="tabAccount" style="margin:0;">Account &amp; Password</button>
+        <button type="button" class="secondary hidden" id="navOwnerTab" data-tab="tabOwner" style="margin:0;">Owner Admin</button>
       </div>
 
-      <!-- REVIEW QUEUE (OWNER ONLY) -->
-      <div id="view-queue" class="view hidden">
-        <div class="card">
-          <h2>Pending Time Entries Queue</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Member</th><th>Category</th><th>Hours</th><th>Note</th><th>Actions</th></tr>
-              </thead>
-              <tbody id="queueBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- FULFILLMENT (OWNER ONLY) -->
-      <div id="view-fulfillment" class="view hidden">
-        <div class="card">
-          <h2>Redemptions Fulfillment Queue</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Order</th><th>Member</th><th>Reward</th><th>Points</th><th>Status</th><th>Action</th></tr>
-              </thead>
-              <tbody id="fulfillBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- BOARD ADMIN (OWNER ONLY) -->
-      <div id="view-admin" class="view hidden">
-        <div class="grid-2">
-          <div class="card">
-            <h3>Provision / Reset Member Account</h3>
-            <form id="provisionForm">
-              <div class="field">
-                <label for="provName">Full Name</label>
-                <input id="provName" type="text" required />
-              </div>
-              <div class="field">
-                <label for="provEmail">Email</label>
-                <input id="provEmail" type="email" required />
-              </div>
-              <div class="field">
-                <label for="provRole">Role</label>
-                <select id="provRole">
-                  <option value="operational">operational</option>
-                  <option value="administrative">administrative</option>
-                  <option value="auxiliary">auxiliary</option>
-                  <option value="blended">blended</option>
-                  <option value="owner">owner</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="provStatus">Membership Status</label>
-                <select id="provStatus">
-                  <option value="active_volunteer">active_volunteer</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="provTempPass">Temporary Password (8+ chars)</label>
-                <input id="provTempPass" type="text" minlength="8" required />
-              </div>
-              <div class="row-actions">
-                <button id="genTempPassBtn" class="btn btn-secondary btn-sm" type="button">Generate Temp Password</button>
-                <button class="btn btn-ok btn-sm" type="submit">Provision Account</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="card">
-            <h3>Maintenance Actions</h3>
-            <p class="kpi-sub">Run end-of-grace sweeps or prune expired session rows.</p>
-            <div class="row-actions" style="margin-top:12px;">
-              <button id="runSweepBtn" class="btn btn-secondary" type="button">Run Dec 15 Expiry Sweep</button>
-              <button id="pruneSessionsBtn" class="btn btn-secondary" type="button">Prune Expired Sessions</button>
-            </div>
-          </div>
+      <!-- DASHBOARD TAB -->
+      <section id="tabDashboard" class="card">
+        <div class="grid" id="kpiGrid">
+          <div class="kpi"><div class="label">Available Points</div><div class="val" id="kpiBalance">0</div></div>
+          <div class="kpi"><div class="label">Cycle Earned / Cap</div><div class="val" id="kpiCycleCap">0 / 500</div></div>
+          <div class="kpi"><div class="label">Points Earned (All)</div><div class="val" id="kpiEarned">0</div></div>
+          <div class="kpi"><div class="label">Points Redeemed</div><div class="val" id="kpiSpent">0</div></div>
+          <div class="kpi"><div class="label">Cycle Hours</div><div class="val" id="kpiCycleHours">0</div></div>
+          <div class="kpi"><div class="label">Pending Hours</div><div class="val" id="kpiPendingHours">0</div></div>
+          <div class="kpi"><div class="label">Total Hours</div><div class="val" id="kpiTotalHours">0</div></div>
         </div>
 
-        <div class="card">
-          <h3>Members Roster</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>ID</th><th>Name</th><th>Email</th><th>Status</th><th>Paid</th><th>Role</th><th>Login</th></tr>
-              </thead>
-              <tbody id="rosterBody"></tbody>
-            </table>
+        <div class="card" style="margin-top:16px;background:var(--panel-2);">
+          <h3 style="margin:0 0 8px;">Shift &amp; Meeting Tracker</h3>
+          <div id="openShiftBanner" style="color:var(--muted);margin-bottom:8px;">No open shift.</div>
+          <div class="row">
+            <select id="shiftCategory" style="max-width:220px;">
+              <option value="operational">Operational</option>
+              <option value="training">Training</option>
+              <option value="detail">Detail</option>
+            </select>
+            <input id="shiftNote" type="text" placeholder="Optional note" style="max-width:280px;" />
+            <button type="button" id="btnClockIn" style="margin:0;">Clock In</button>
+            <button type="button" id="btnClockOut" class="hidden" style="margin:0;">Clock Out</button>
+            <button type="button" id="btnLogMeeting" class="secondary" style="margin:0;">Log Meeting (1 hr)</button>
           </div>
+          <div id="shiftStatus" class="status"></div>
         </div>
-      </div>
-    </main>
-  </section>
+
+        <h3>Recent Shifts</h3>
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Category</th><th>Hours</th><th>Est. Pts</th><th>Status</th><th>Note</th></tr>
+          </thead>
+          <tbody id="recentTimeBody"></tbody>
+        </table>
+
+        <h3 style="margin-top:20px;">Rewards Catalog</h3>
+        <table>
+          <thead>
+            <tr><th>Reward</th><th>Cost</th><th>Stock</th><th>Action</th></tr>
+          </thead>
+          <tbody id="rewardsBody"></tbody>
+        </table>
+      </section>
+
+      <!-- ACCOUNT & CHANGE PASSWORD TAB -->
+      <section id="tabAccount" class="card hidden" style="max-width:520px;">
+        <h2 style="margin:0 0 8px;">Account &amp; Password</h2>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;">
+          Changing your password revokes all active sessions and signs you out.
+        </p>
+        <form id="changePasswordForm">
+          <label for="cpCurrent">Current Password</label>
+          <input id="cpCurrent" type="password" autocomplete="current-password" required />
+          <label for="cpNew">New Password (10+ chars)</label>
+          <input id="cpNew" type="password" autocomplete="new-password" required />
+          <button type="submit">Update password</button>
+        </form>
+        <div id="cpStatus" class="status"></div>
+      </section>
+
+      <!-- OWNER ADMIN TAB -->
+      <section id="tabOwner" class="card hidden">
+        <h2 style="margin:0 0 8px;">Owner Administration</h2>
+        <div class="row">
+          <button type="button" id="btnLoadQueue" style="margin:0;">Load Pending Hours</button>
+          <button type="button" id="btnLoadRoster" class="secondary" style="margin:0;">Load Roster</button>
+        </div>
+        <div id="ownerStatus" class="status"></div>
+        <table>
+          <thead>
+            <tr><th>Member</th><th>Category</th><th>Hours</th><th>Note</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="queueBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxIFx7UG8jktjDVTjnTPLNQv4cjzpEr3AalKaD3Bw3VrhtB2ksNtNGS9QSxlSjAZ7nd/exec';
+    const API_URL = 'https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec';
+    let currentOpenEntry = null;
+    let currentMember = null;
 
-    let token = sessionStorage.getItem('hfc_token') || '';
-    let member = null;
-    let openEntry = null;
-    let currentView = 'dashboard';
-
-    function showBanner(msg, type, targetId) {
-      const el = document.getElementById(targetId || 'appBanner');
-      el.textContent = msg;
-      el.className = 'banner ' + (type === 'ok' ? 'ok' : 'err');
-      el.classList.remove('hidden');
+    function getToken() { return localStorage.getItem('hfc_token') || ''; }
+    function setToken(t) {
+      if (t) localStorage.setItem('hfc_token', t);
+      else localStorage.removeItem('hfc_token');
     }
 
-    function hideBanner(targetId) {
-      const el = document.getElementById(targetId || 'appBanner');
-      el.classList.add('hidden');
-    }
-
-    async function api(action, payload) {
-      const body = Object.assign({ action: action, token: token }, payload || {});
+    async function postApi(payload) {
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(body)
+        body: JSON.stringify(payload)
       });
-      const text = await res.text();
-      let data;
-      try {
-        data = JSON.parse(text);
-      } catch (e) {
-        throw new Error('Non-JSON response from backend: ' + text.slice(0, 140));
-      }
-      if (!data.ok) {
-        throw new Error(data.error || 'Request failed.');
-      }
-      return data;
+      return res.json();
     }
 
-    function logout(reasonMessage) {
-      token = '';
-      member = null;
-      openEntry = null;
-      sessionStorage.removeItem('hfc_token');
+    function showLoginView(message) {
+      setToken('');
+      currentMember = null;
       document.getElementById('appView').classList.add('hidden');
-      document.getElementById('authView').classList.remove('hidden');
-      if (reasonMessage) {
-        showBanner(reasonMessage, 'err', 'authBanner');
-      }
+      document.getElementById('headerActions').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      document.getElementById('signInBox').classList.remove('hidden');
+      document.getElementById('forgotPasswordPanel').classList.add('hidden');
+      const status = document.getElementById('loginStatus');
+      status.textContent = message || '';
+      status.classList.remove('ok');
     }
 
-    function isOwner(m) {
-      if (!m) return false;
-      if (typeof m.is_owner === 'boolean') return m.is_owner;
-      const r = String(m.role || '').trim().toLowerCase();
-      return r === 'owner' || r === 'board';
+    function showAppView() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      document.getElementById('headerActions').classList.remove('hidden');
     }
 
-    function buildNav(m) {
-      const owner = isOwner(m);
-      const tabs = [
-        { id: 'dashboard', label: 'Dashboard', ownerOnly: false },
-        { id: 'catalog', label: 'Catalog', ownerOnly: false },
-        { id: 'queue', label: 'Review Queue', ownerOnly: true },
-        { id: 'fulfillment', label: 'Fulfillment', ownerOnly: true },
-        { id: 'admin', label: 'Board Admin', ownerOnly: true }
-      ];
-      const nav = document.getElementById('navPills');
-      nav.innerHTML = '';
-      tabs.filter(t => !t.ownerOnly || owner).forEach(t => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'nav-pill' + (t.id === currentView ? ' active' : '');
-        btn.textContent = t.label;
-        btn.dataset.view = t.id;
-        btn.addEventListener('click', () => openView(t.id));
-        nav.appendChild(btn);
+    function switchTab(tabId) {
+      ['tabDashboard', 'tabAccount', 'tabOwner'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== tabId);
       });
     }
 
-    async function openView(viewName) {
-      const ownerOnlyViews = ['queue', 'fulfillment', 'admin'];
-      if (ownerOnlyViews.indexOf(viewName) !== -1 && !isOwner(member)) {
-        viewName = 'dashboard';
+    async function loadDashboard() {
+      const token = getToken();
+      if (!token) return showLoginView('');
+
+      const data = await postApi({ action: 'dashboard', token });
+      if (!data.ok) {
+        return showLoginView(data.error || 'Session revoked or expired.');
       }
-      currentView = viewName;
-      document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
-      document.getElementById('view-' + viewName).classList.remove('hidden');
-      document.querySelectorAll('.nav-pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.view === viewName);
-      });
-      hideBanner('appBanner');
 
-      try {
-        if (viewName === 'dashboard' || viewName === 'catalog') {
-          const d = await api('dashboard');
-          member = d.member;
-          buildNav(member);
-          renderDashboard(d);
-          renderCatalog(d.rewards || []);
-        } else if (viewName === 'queue') {
-          const q = await api('queue');
-          renderQueue(q.pending || []);
-        } else if (viewName === 'fulfillment') {
-          const f = await api('redemptions_queue');
-          renderFulfillment(f.redemptions || []);
-        } else if (viewName === 'admin') {
-          const r = await api('admin_roster');
-          renderRoster(r.roster || []);
-        }
-      } catch (err) {
-        if (/unauthorized|expired/i.test(err.message)) {
-          logout(err.message);
-        } else {
-          showBanner(err.message, 'err', 'appBanner');
-        }
-      }
-    }
+      currentMember = data.member;
+      showAppView();
+      document.getElementById('memberBadge').textContent =
+        `${data.member.full_name} (${data.member.role})`;
+      document.getElementById('navOwnerTab').classList.toggle('hidden', !data.member.is_owner);
 
-    function renderDashboard(d) {
-      const s = d.summary || {};
-      const earned = Number(s.cycleEarned || 0);
-      const pct = Math.min(100, Math.round((earned / 500) * 100));
+      const s = data.summary || {};
+      document.getElementById('kpiBalance').textContent = s.availableBalance ?? 0;
+      document.getElementById('kpiCycleCap').textContent = `${s.cycleEarned ?? 0} / ${s.annualCap ?? 500}`;
+      document.getElementById('kpiEarned').textContent = s.totalPointsEarned ?? 0;
+      document.getElementById('kpiSpent').textContent = s.pointsSpent ?? 0;
+      document.getElementById('kpiCycleHours').textContent = s.cycleHours ?? 0;
+      document.getElementById('kpiPendingHours').textContent = s.pendingHours ?? 0;
+      document.getElementById('kpiTotalHours').textContent = s.totalHours ?? 0;
 
-      document.getElementById('userBadge').textContent = `${member.full_name} (${member.role})`;
-      document.getElementById('capRing').style.setProperty('--pct', pct + '%');
-      document.getElementById('capPct').textContent = pct + '%';
-      document.getElementById('capEarned').textContent = `${earned} / 500 pts`;
-      document.getElementById('capCycle').textContent = `Cycle: ${s.currentCycle || '—'}`;
-      document.getElementById('capRem').textContent = `Remaining: ${s.capRemaining ?? 500} pts`;
-      document.getElementById('availBalance').textContent = `${s.availableBalance ?? 0} pts`;
-      document.getElementById('graceInfo').textContent = `Dec 15 grace bucket: ${s.gracePoints ?? 0} pts`;
-      document.getElementById('eligStatus').textContent = member.eligible ? 'Eligible' : 'Not Eligible';
-      document.getElementById('eligMeta').textContent = `Role: ${member.role}`;
-
-      document.getElementById('totalHours').textContent = `${s.totalHours ?? 0}h`;
-      document.getElementById('hoursBreakdown').textContent =
-        `Approved cycle: ${s.cycleHours ?? 0}h · Pending: ${s.pendingHours ?? 0}h`;
-      document.getElementById('totalPoints').textContent = `${s.totalPointsEarned ?? 0} pts`;
-      document.getElementById('pointsSpent').textContent = `${s.pointsSpent ?? 0} pts`;
-
-      openEntry = d.openEntry || null;
-      const clockInBtn = document.getElementById('clockInBtn');
-      const clockOutBtn = document.getElementById('clockOutBtn');
-      if (openEntry) {
-        document.getElementById('clockBanner').textContent = `Active shift: ${openEntry.category} (started ${new Date(openEntry.clock_in_at).toLocaleTimeString()})`;
-        clockInBtn.disabled = true;
-        clockOutBtn.disabled = false;
+      currentOpenEntry = data.openEntry;
+      const banner = document.getElementById('openShiftBanner');
+      const btnIn = document.getElementById('btnClockIn');
+      const btnOut = document.getElementById('btnClockOut');
+      if (currentOpenEntry) {
+        banner.textContent = `Open ${currentOpenEntry.category} shift since ${currentOpenEntry.clock_in_at}`;
+        btnIn.classList.add('hidden');
+        btnOut.classList.remove('hidden');
       } else {
-        document.getElementById('clockBanner').textContent = 'No active shift.';
-        clockInBtn.disabled = !member.eligible;
-        clockOutBtn.disabled = true;
+        banner.textContent = 'No open shift.';
+        btnIn.classList.remove('hidden');
+        btnOut.classList.add('hidden');
       }
-      document.getElementById('logMeetingBtn').disabled = !member.eligible;
 
-      const ledgerBody = document.getElementById('ledgerBody');
-      const ledgerRows = d.recentLedger || [];
-      ledgerBody.innerHTML = ledgerRows.length ? ledgerRows.map(r => `
+      const timeBody = document.getElementById('recentTimeBody');
+      timeBody.innerHTML = (data.recentTime || []).map(r => `
         <tr>
-          <td>${(r.created_at || '').slice(0, 10)}</td>
-          <td>${r.entry_type || ''}</td>
-          <td>${r.points_delta || 0}</td>
+          <td>${r.date || ''}</td>
+          <td>${r.category || ''}</td>
+          <td>${r.hours ?? 0}</td>
+          <td>${r.estimated_points ?? 0}</td>
+          <td>${r.status || ''}</td>
           <td>${r.note || ''}</td>
         </tr>
-      `).join('') : '<tr><td colspan="4">No ledger entries yet.</td></tr>';
+      `).join('') || '<tr><td colspan="6">No completed shifts yet.</td></tr>';
 
-      const shiftsBody = document.getElementById('shiftsBody');
-      const shiftRows = d.recentTime || [];
-      shiftsBody.innerHTML = shiftRows.length ? shiftRows.map(t => `
+      const rewardsBody = document.getElementById('rewardsBody');
+      rewardsBody.innerHTML = (data.rewards || []).map(rw => `
         <tr>
-          <td>${t.date || ''}</td>
-          <td>${t.category || ''}</td>
-          <td>${t.hours ?? 0}h</td>
-          <td>${t.estimated_points ?? 0} pts</td>
-          <td>${t.status || ''}</td>
-          <td>${t.note || ''}</td>
+          <td>${rw.name}</td>
+          <td>${rw.points_cost}</td>
+          <td>${rw.stock_qty}</td>
+          <td><button type="button" style="margin:0;" onclick="redeemReward('${rw.reward_id}')">Redeem</button></td>
         </tr>
-      `).join('') : '<tr><td colspan="6">No completed shifts yet.</td></tr>';
+      `).join('') || '<tr><td colspan="4">No active rewards.</td></tr>';
     }
 
-    function renderCatalog(rewards) {
-      const grid = document.getElementById('catalogGrid');
-      if (!rewards.length) {
-        grid.innerHTML = '<p class="kpi-sub">No active rewards configured.</p>';
-        return;
-      }
-      grid.innerHTML = rewards.map(r => `
-        <div class="tile">
-          <div>
-            <div style="font-weight:700;">${r.name}</div>
-            <div class="kpi-sub">Stock: ${r.stock_qty}</div>
-          </div>
-          <div>
-            <div class="tile-cost">${r.points_cost} pts</div>
-            <button class="btn btn-primary btn-sm" style="margin-top:8px;" data-redeem="${r.reward_id}" ${!member.eligible ? 'disabled' : ''}>Redeem</button>
-          </div>
-        </div>
-      `).join('');
-
-      grid.querySelectorAll('[data-redeem]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          try {
-            await api('redeem', { reward_id: btn.dataset.redeem });
-            showBanner('Redemption requested.', 'ok', 'appBanner');
-            await openView('dashboard');
-          } catch (err) {
-            showBanner(err.message, 'err', 'appBanner');
-          }
-        });
-      });
-    }
-
-    function renderQueue(items) {
-      const tbody = document.getElementById('queueBody');
-      tbody.innerHTML = items.length ? items.map(e => `
-        <tr>
-          <td>${e.member_name}</td>
-          <td>${e.category}</td>
-          <td>${e.hours}</td>
-          <td>${e.note || ''}</td>
-          <td class="row-actions">
-            <button class="btn btn-ok btn-sm" data-review="${e.entry_id}" data-decision="approved">Approve</button>
-            <button class="btn btn-danger btn-sm" data-review="${e.entry_id}" data-decision="rejected">Reject</button>
-          </td>
-        </tr>
-      `).join('') : '<tr><td colspan="5">No pending entries.</td></tr>';
-
-      tbody.querySelectorAll('[data-review]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          try {
-            await api('review_entry', { entry_id: btn.dataset.review, decision: btn.dataset.decision });
-            showBanner('Entry ' + btn.dataset.decision + '.', 'ok', 'appBanner');
-            await openView('queue');
-          } catch (err) {
-            showBanner(err.message, 'err', 'appBanner');
-          }
-        });
-      });
-    }
-
-    function renderFulfillment(items) {
-      const tbody = document.getElementById('fulfillBody');
-      tbody.innerHTML = items.length ? items.map(r => `
-        <tr>
-          <td>${r.redemption_id}</td>
-          <td>${r.member_name}</td>
-          <td>${r.reward_id}</td>
-          <td>${r.points_spent}</td>
-          <td>${r.status}</td>
-          <td>
-            ${r.status === 'requested'
-              ? `<button class="btn btn-ok btn-sm" data-fulfill="${r.redemption_id}">Fulfill</button>`
-              : '—'}
-          </td>
-        </tr>
-      `).join('') : '<tr><td colspan="6">No redemptions.</td></tr>';
-
-      tbody.querySelectorAll('[data-fulfill]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          try {
-            await api('fulfill_redemption', { redemption_id: btn.dataset.fulfill });
-            showBanner('Order fulfilled.', 'ok', 'appBanner');
-            await openView('fulfillment');
-          } catch (err) {
-            showBanner(err.message, 'err', 'appBanner');
-          }
-        });
-      });
-    }
-
-    function renderRoster(rows) {
-      const tbody = document.getElementById('rosterBody');
-      tbody.innerHTML = rows.length ? rows.map(m => `
-        <tr>
-          <td>${m.member_id}</td>
-          <td>${m.full_name}</td>
-          <td>${m.email}</td>
-          <td>${m.membership_status}</td>
-          <td>${m.is_paid ? 'TRUE' : 'FALSE'}</td>
-          <td>${m.role}</td>
-          <td>${m.active_login ? 'TRUE' : 'FALSE'}</td>
-        </tr>
-      `).join('') : '<tr><td colspan="7">No roster rows.</td></tr>';
+    async function redeemReward(rewardId) {
+      const data = await postApi({ action: 'redeem', token: getToken(), reward_id: rewardId });
+      const st = document.getElementById('shiftStatus');
+      st.textContent = data.ok ? `Redeemed (${data.redemption_id}).` : (data.error || 'Redemption failed.');
+      st.classList.toggle('ok', !!data.ok);
+      if (data.ok) loadDashboard();
     }
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      hideBanner('authBanner');
-      const btn = document.getElementById('loginBtn');
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
-      btn.disabled = true;
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'login', email: email, password: password })
-        });
-        const text = await res.text();
-        const data = JSON.parse(text);
-        if (!data.ok) throw new Error(data.error || 'Login failed.');
+      const st = document.getElementById('loginStatus');
+      st.textContent = 'Signing in...';
+      st.classList.remove('ok');
 
-        token = data.token;
-        member = data.member;
-        sessionStorage.setItem('hfc_token', token);
-        document.getElementById('authView').classList.add('hidden');
-        document.getElementById('appView').classList.remove('hidden');
-        currentView = 'dashboard';
-        buildNav(member);
-        await openView('dashboard');
-      } catch (err) {
-        showBanner(err.message || String(err), 'err', 'authBanner');
-      } finally {
-        btn.disabled = false;
+      const data = await postApi({ action: 'login', email, password });
+      if (!data.ok) {
+        st.textContent = data.error || 'Sign in failed.';
+        return;
+      }
+      setToken(data.token);
+      await loadDashboard();
+    });
+
+    document.getElementById('btnShowForgot').addEventListener('click', () => {
+      document.getElementById('signInBox').classList.add('hidden');
+      document.getElementById('forgotPasswordPanel').classList.remove('hidden');
+      document.getElementById('fpEmail').value = document.getElementById('loginEmail').value.trim();
+      document.getElementById('fpStatus').textContent = '';
+    });
+
+    document.getElementById('btnBackToLogin').addEventListener('click', () => {
+      document.getElementById('forgotPasswordPanel').classList.add('hidden');
+      document.getElementById('signInBox').classList.remove('hidden');
+    });
+
+    document.getElementById('btnSendResetCode').addEventListener('click', async () => {
+      const email = document.getElementById('fpEmail').value.trim();
+      const st = document.getElementById('fpStatus');
+      st.textContent = 'Sending code...';
+      const data = await postApi({ action: 'request_password_reset', email });
+      st.textContent = data.message || data.error || 'Request sent.';
+      st.classList.toggle('ok', !!data.ok);
+      if (data.ok) document.getElementById('resetStep2').classList.remove('hidden');
+    });
+
+    document.getElementById('btnConfirmReset').addEventListener('click', async () => {
+      const email = document.getElementById('fpEmail').value.trim();
+      const reset_id = document.getElementById('fpResetId').value.trim();
+      const code = document.getElementById('fpCode').value.trim();
+      const new_password = document.getElementById('fpNewPassword').value;
+      const st = document.getElementById('fpStatus');
+
+      const data = await postApi({ action: 'confirm_password_reset', email, reset_id, code, new_password });
+      st.textContent = data.message || data.error || 'Reset failed.';
+      st.classList.toggle('ok', !!data.ok);
+      if (data.ok) {
+        setToken('');
+        document.getElementById('resetStep2').classList.add('hidden');
+        document.getElementById('loginEmail').value = email;
+        document.getElementById('loginPassword').value = '';
       }
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', () => logout());
-
-    document.getElementById('clockInBtn').addEventListener('click', async () => {
-      try {
-        await api('clock_in', {
-          category: document.getElementById('clockCategory').value,
-          note: document.getElementById('clockNote').value.trim()
-        });
-        document.getElementById('clockNote').value = '';
-        showBanner('Clocked in.', 'ok', 'appBanner');
-        await openView('dashboard');
-      } catch (err) {
-        showBanner(err.message, 'err', 'appBanner');
-      }
-    });
-
-    document.getElementById('clockOutBtn').addEventListener('click', async () => {
-      if (!openEntry) return;
-      try {
-        const out = await api('clock_out', { entry_id: openEntry.entry_id });
-        showBanner(`Clocked out: ${out.hours}h logged (${out.estimated_points} est. pts pending review).`, 'ok', 'appBanner');
-        await openView('dashboard');
-      } catch (err) {
-        showBanner(err.message, 'err', 'appBanner');
-      }
-    });
-
-    document.getElementById('logMeetingBtn').addEventListener('click', async () => {
-      try {
-        await api('log_meeting', { note: document.getElementById('clockNote').value.trim() || 'General Meeting' });
-        document.getElementById('clockNote').value = '';
-        showBanner('Meeting logged for review.', 'ok', 'appBanner');
-        await openView('dashboard');
-      } catch (err) {
-        showBanner(err.message, 'err', 'appBanner');
-      }
-    });
-
-    document.getElementById('genTempPassBtn').addEventListener('click', () => {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#';
-      let pass = '';
-      for (let i = 0; i < 12; i++) {
-        pass += chars[Math.floor(Math.random() * chars.length)];
-      }
-      document.getElementById('provTempPass').value = pass;
-    });
-
-    document.getElementById('provisionForm').addEventListener('submit', async (e) => {
+    document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      try {
-        const out = await api('provision_member', {
-          full_name: document.getElementById('provName').value.trim(),
-          email: document.getElementById('provEmail').value.trim(),
-          role: document.getElementById('provRole').value,
-          membership_status: document.getElementById('provStatus').value,
-          is_paid: false,
-          temp_password: document.getElementById('provTempPass').value
-        });
-        showBanner(`Provisioned ${out.member_id}. Share the temp password out-of-band.`, 'ok', 'appBanner');
-        e.target.reset();
-        await openView('admin');
-      } catch (err) {
-        showBanner(err.message, 'err', 'appBanner');
-      }
-    });
+      const current_password = document.getElementById('cpCurrent').value;
+      const new_password = document.getElementById('cpNew').value;
+      const st = document.getElementById('cpStatus');
 
-    document.getElementById('runSweepBtn').addEventListener('click', async () => {
-      try {
-        const out = await api('run_dec15_expiry', {});
-        showBanner(`Dec 15 sweep complete (${out.members_swept} members).`, 'ok', 'appBanner');
-      } catch (err) {
-        showBanner(err.message, 'err', 'appBanner');
-      }
-    });
-
-    document.getElementById('pruneSessionsBtn').addEventListener('click', async () => {
-      try {
-        const out = await api('prune_sessions', {});
-        showBanner(`Pruned ${out.deleted} expired sessions.`, 'ok', 'appBanner');
-      } catch (err) {
-        showBanner(err.message, 'err', 'appBanner');
-      }
-    });
-
-    if (token) {
-      document.getElementById('authView').classList.add('hidden');
-      document.getElementById('appView').classList.remove('hidden');
-      api('dashboard').then(d => {
-        member = d.member;
-        buildNav(member);
-        renderDashboard(d);
-        renderCatalog(d.rewards || []);
-      }).catch(err => {
-        logout(err.message || 'Session expired. Please sign in again.');
+      const data = await postApi({
+        action: 'change_password',
+        token: getToken(),
+        current_password,
+        new_password
       });
+      if (!data.ok) {
+        st.textContent = data.error || 'Could not update password.';
+        st.classList.remove('ok');
+        return;
+      }
+      document.getElementById('changePasswordForm').reset();
+      showLoginView('Password updated. Please sign in with your new password.');
+    });
+
+    document.getElementById('btnClockIn').addEventListener('click', async () => {
+      const category = document.getElementById('shiftCategory').value;
+      const note = document.getElementById('shiftNote').value.trim();
+      const data = await postApi({ action: 'clock_in', token: getToken(), category, note });
+      const st = document.getElementById('shiftStatus');
+      st.textContent = data.ok ? `Clocked in (${data.entry_id}).` : (data.error || 'Clock in failed.');
+      st.classList.toggle('ok', !!data.ok);
+      if (data.ok) loadDashboard();
+    });
+
+    document.getElementById('btnClockOut').addEventListener('click', async () => {
+      if (!currentOpenEntry) return;
+      const data = await postApi({ action: 'clock_out', token: getToken(), entry_id: currentOpenEntry.entry_id });
+      const st = document.getElementById('shiftStatus');
+      st.textContent = data.ok
+        ? `Clocked out: ${data.hours} hrs (~${data.estimated_points} pts pending approval).`
+        : (data.error || 'Clock out failed.');
+      st.classList.toggle('ok', !!data.ok);
+      if (data.ok) loadDashboard();
+    });
+
+    document.getElementById('btnLogMeeting').addEventListener('click', async () => {
+      const note = document.getElementById('shiftNote').value.trim() || 'General Meeting';
+      const data = await postApi({ action: 'log_meeting', token: getToken(), note });
+      const st = document.getElementById('shiftStatus');
+      st.textContent = data.ok ? `Meeting logged (${data.entry_id}).` : (data.error || 'Failed.');
+      st.classList.toggle('ok', !!data.ok);
+      if (data.ok) loadDashboard();
+    });
+
+    document.getElementById('btnLoadQueue').addEventListener('click', async () => {
+      const data = await postApi({ action: 'queue', token: getToken() });
+      const st = document.getElementById('ownerStatus');
+      if (!data.ok) { st.textContent = data.error; return; }
+      st.textContent = `Pending entries: ${(data.pending || []).length}`;
+      document.getElementById('queueBody').innerHTML = (data.pending || []).map(p => `
+        <tr>
+          <td>${p.member_name}</td>
+          <td>${p.category}</td>
+          <td>${p.hours}</td>
+          <td>${p.note}</td>
+          <td>
+            <button type="button" style="margin:0 4px 0 0;" onclick="reviewEntry('${p.entry_id}','approved')">Approve</button>
+            <button type="button" class="secondary" style="margin:0;" onclick="reviewEntry('${p.entry_id}','rejected')">Reject</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="5">No pending entries.</td></tr>';
+    });
+
+    async function reviewEntry(entryId, decision) {
+      const data = await postApi({ action: 'review_entry', token: getToken(), entry_id: entryId, decision });
+      document.getElementById('ownerStatus').textContent = data.ok ? `Marked ${decision}.` : data.error;
+      document.getElementById('btnLoadQueue').click();
+      loadDashboard();
     }
+
+    document.getElementById('btnLoadRoster').addEventListener('click', async () => {
+      const data = await postApi({ action: 'admin_roster', token: getToken() });
+      const st = document.getElementById('ownerStatus');
+      st.textContent = data.ok ? `Roster loaded: ${(data.roster || []).length} members.` : data.error;
+    });
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    document.getElementById('btnSignOut').addEventListener('click', () => showLoginView('Signed out.'));
+
+    loadDashboard();
   </script>
 </body>
 </html>
