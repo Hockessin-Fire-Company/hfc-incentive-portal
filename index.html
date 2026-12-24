@@ -80,11 +80,11 @@
             <div id="kpiBalance" class="mt-1 text-2xl font-bold text-white">0</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
-            <div class="text-xs text-slate-400">Cycle Earned / Cap</div>
+            <div class="text-xs text-slate-400">Points This Year / Limit</div>
             <div id="kpiCap" class="mt-1 text-2xl font-bold text-white">0 / 500</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
-            <div class="text-xs text-slate-400">Cycle Hours</div>
+            <div class="text-xs text-slate-400">Total Hours</div>
             <div id="kpiHours" class="mt-1 text-2xl font-bold text-white">0</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
@@ -108,12 +108,8 @@
               <input id="shiftNote" type="text" placeholder="What are you working on?"
                 class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
               <button id="clockInBtn" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500">Clock In</button>
+              <button id="logMeetingBtn" class="hidden rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">Log Meeting</button>
               <button id="clockOutBtn" class="hidden rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500">Clock Out</button>
-            </div>
-            <div class="flex gap-2 pt-2 border-t border-slate-800">
-              <input id="meetingNote" type="text" placeholder="Meeting note"
-                class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
-              <button id="logMeetingBtn" class="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Log Meeting</button>
             </div>
           </div>
 
@@ -228,6 +224,15 @@
       el('portalView').classList.toggle('hidden', !isAuth);
     }
 
+    function syncTrackerControls() {
+      const isMeeting = el('shiftCategory').value === 'meeting';
+      const hasOpenShift = Boolean(state.openEntry);
+      el('shiftNote').placeholder = isMeeting ? 'Meeting name / note' : 'What are you working on?';
+      el('clockOutBtn').classList.toggle('hidden', !hasOpenShift);
+      el('clockInBtn').classList.toggle('hidden', hasOpenShift || isMeeting);
+      el('logMeetingBtn').classList.toggle('hidden', hasOpenShift || !isMeeting);
+    }
+
     function switchTab(tab) {
       document.querySelectorAll('[id^="tab-"]').forEach((sec) => sec.classList.add('hidden'));
       el(`tab-${tab}`)?.classList.remove('hidden');
@@ -249,6 +254,8 @@
       el('forgotPasswordPanel').classList.add('hidden');
       el('loginForm').classList.remove('hidden');
     });
+
+    el('shiftCategory').addEventListener('change', syncTrackerControls);
 
     el('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -294,19 +301,16 @@
 
       el('kpiBalance').textContent = data.summary.availableBalance;
       el('kpiCap').textContent = `${data.summary.cycleEarned} / ${data.summary.annualCap}`;
-      el('kpiHours').textContent = data.summary.cycleHours;
+      el('kpiHours').textContent = data.summary.totalHours;
       el('kpiPending').textContent = data.summary.pendingHours;
 
       if (data.openEntry) {
         el('openShiftBanner').textContent = `Open ${data.openEntry.category} shift since ${new Date(data.openEntry.clock_in_at).toLocaleTimeString()}`;
         el('openShiftBanner').classList.remove('hidden');
-        el('clockInBtn').classList.add('hidden');
-        el('clockOutBtn').classList.remove('hidden');
       } else {
         el('openShiftBanner').classList.add('hidden');
-        el('clockInBtn').classList.remove('hidden');
-        el('clockOutBtn').classList.add('hidden');
       }
+      syncTrackerControls();
 
       el('ledgerBody').innerHTML = (data.recentLedger || []).map((r) => `
         <tr>
@@ -332,6 +336,7 @@
 
     el('clockInBtn').addEventListener('click', async () => {
       const category = el('shiftCategory').value;
+      if (category === 'meeting') return;
       const res = await api({
         action: 'clock_in',
         token: state.token,
@@ -340,7 +345,7 @@
       });
       if (!res.ok) return showToast(res.error, true);
       el('shiftNote').value = '';
-      showToast(res.auto_closed ? 'Meeting submitted for approval.' : `Clocked in (${category}).`);
+      showToast(`Clocked in (${category}).`);
       loadDashboard();
     });
 
@@ -360,11 +365,11 @@
       const res = await api({
         action: 'log_meeting',
         token: state.token,
-        note: el('meetingNote').value.trim()
+        note: el('shiftNote').value.trim()
       });
       if (!res.ok) return showToast(res.error, true);
-      el('meetingNote').value = '';
-      showToast('Meeting submitted for approval.');
+      el('shiftNote').value = '';
+      showToast('Meeting submitted (2 hrs · 5 pts pending approval).');
       loadDashboard();
     });
 
@@ -446,6 +451,7 @@
       loadAdmin();
     });
 
+    syncTrackerControls();
     const savedToken = sessionStorage.getItem('hfc_token');
     if (savedToken) {
       state.token = savedToken;
