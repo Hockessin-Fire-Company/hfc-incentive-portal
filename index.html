@@ -67,7 +67,6 @@
       flex-shrink: 0;
     }
     .auth-title { margin: 0; font-size: 1.15rem; font-weight: 700; }
-    .auth-sub { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
 
     label {
       display: block;
@@ -122,14 +121,6 @@
     }
     .banner.err { background: var(--err-bg); color: var(--err-ink); border-color: #fecaca; }
     .banner.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: #a7f3d0; }
-
-    .auth-foot {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
 
     /* App Shell */
     .topbar {
@@ -243,7 +234,6 @@
         <div class="badge-mark">HFC</div>
         <div>
           <h1 class="auth-title">Hockessin Fire Co.</h1>
-          <p class="auth-sub">Volunteer Incentive Portal · Active Non-Paid Members</p>
         </div>
       </div>
 
@@ -260,10 +250,6 @@
         </div>
         <button id="loginBtn" class="btn btn-primary" type="submit">Sign in</button>
       </form>
-
-      <div class="auth-foot">
-        1 pt = $1.00 budget baseline · 500-pt annual cap · Oct–Oct cycle · No rollover
-      </div>
     </div>
   </section>
 
@@ -283,8 +269,8 @@
     <main class="container">
       <div id="appBanner" class="banner hidden"></div>
 
-      <!-- DASHowner -->
-      <div id="view-dashowner" class="view">
+      <!-- DASHBOARD -->
+      <div id="view-dashboard" class="view">
         <div class="grid-3">
           <div class="card">
             <div class="kpi-label">Annual Cap Progress</div>
@@ -310,6 +296,26 @@
             <div class="kpi-label">Eligibility</div>
             <div id="eligStatus" class="kpi-val" style="font-size:1.25rem;">Checking…</div>
             <div id="eligMeta" class="kpi-sub">Role: —</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="kpi-label">Total Hours</div>
+            <div id="totalHours" class="kpi-val">0h</div>
+            <div id="hoursBreakdown" class="kpi-sub">Approved cycle: 0h · Pending: 0h</div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-label">Total Points Earned</div>
+            <div id="totalPoints" class="kpi-val">0 pts</div>
+            <div class="kpi-sub">All-time positive ledger accruals</div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-label">Points Spent</div>
+            <div id="pointsSpent" class="kpi-val">0 pts</div>
+            <div class="kpi-sub">Total redeemed / deducted</div>
           </div>
         </div>
 
@@ -349,6 +355,18 @@
             </div>
           </div>
         </div>
+
+        <div class="card">
+          <h3>Recent Shifts &amp; Hours</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Category</th><th>Hours</th><th>Est. Pts</th><th>Status</th><th>Note</th></tr>
+              </thead>
+              <tbody id="shiftsBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       <!-- CATALOG -->
@@ -359,7 +377,7 @@
         </div>
       </div>
 
-      <!-- REVIEW QUEUE -->
+      <!-- REVIEW QUEUE (OWNER ONLY) -->
       <div id="view-queue" class="view hidden">
         <div class="card">
           <h2>Pending Time Entries Queue</h2>
@@ -374,7 +392,7 @@
         </div>
       </div>
 
-      <!-- FULFILLMENT -->
+      <!-- FULFILLMENT (OWNER ONLY) -->
       <div id="view-fulfillment" class="view hidden">
         <div class="card">
           <h2>Redemptions Fulfillment Queue</h2>
@@ -389,7 +407,7 @@
         </div>
       </div>
 
-      <!-- owner ADMIN -->
+      <!-- BOARD ADMIN (OWNER ONLY) -->
       <div id="view-admin" class="view hidden">
         <div class="grid-2">
           <div class="card">
@@ -410,6 +428,7 @@
                   <option value="administrative">administrative</option>
                   <option value="auxiliary">auxiliary</option>
                   <option value="blended">blended</option>
+                  <option value="owner">owner</option>
                 </select>
               </div>
               <div class="field">
@@ -460,7 +479,7 @@
     let token = sessionStorage.getItem('hfc_token') || '';
     let member = null;
     let openEntry = null;
-    let currentView = 'dashowner';
+    let currentView = 'dashboard';
 
     function showBanner(msg, type, targetId) {
       const el = document.getElementById(targetId || 'appBanner');
@@ -506,17 +525,25 @@
       }
     }
 
-    function buildNav(role) {
+    function isOwner(m) {
+      if (!m) return false;
+      if (typeof m.is_owner === 'boolean') return m.is_owner;
+      const r = String(m.role || '').trim().toLowerCase();
+      return r === 'owner' || r === 'board';
+    }
+
+    function buildNav(m) {
+      const owner = isOwner(m);
       const tabs = [
-        { id: 'dashowner', label: 'Dashowner', roles: ['member', 'committee', 'fulfillment', 'owner'] },
-        { id: 'catalog', label: 'Catalog', roles: ['member', 'committee', 'fulfillment', 'owner'] },
-        { id: 'queue', label: 'Review Queue', roles: ['committee', 'owner'] },
-        { id: 'fulfillment', label: 'Fulfillment', roles: ['fulfillment', 'owner'] },
-        { id: 'admin', label: 'owner Admin', roles: ['owner'] }
+        { id: 'dashboard', label: 'Dashboard', ownerOnly: false },
+        { id: 'catalog', label: 'Catalog', ownerOnly: false },
+        { id: 'queue', label: 'Review Queue', ownerOnly: true },
+        { id: 'fulfillment', label: 'Fulfillment', ownerOnly: true },
+        { id: 'admin', label: 'Board Admin', ownerOnly: true }
       ];
       const nav = document.getElementById('navPills');
       nav.innerHTML = '';
-      tabs.filter(t => t.roles.indexOf(role) !== -1).forEach(t => {
+      tabs.filter(t => !t.ownerOnly || owner).forEach(t => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'nav-pill' + (t.id === currentView ? ' active' : '');
@@ -528,6 +555,10 @@
     }
 
     async function openView(viewName) {
+      const ownerOnlyViews = ['queue', 'fulfillment', 'admin'];
+      if (ownerOnlyViews.indexOf(viewName) !== -1 && !isOwner(member)) {
+        viewName = 'dashboard';
+      }
       currentView = viewName;
       document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
       document.getElementById('view-' + viewName).classList.remove('hidden');
@@ -537,10 +568,11 @@
       hideBanner('appBanner');
 
       try {
-        if (viewName === 'dashowner' || viewName === 'catalog') {
-          const d = await api('dashowner');
+        if (viewName === 'dashboard' || viewName === 'catalog') {
+          const d = await api('dashboard');
           member = d.member;
-          renderDashowner(d);
+          buildNav(member);
+          renderDashboard(d);
           renderCatalog(d.rewards || []);
         } else if (viewName === 'queue') {
           const q = await api('queue');
@@ -561,7 +593,7 @@
       }
     }
 
-    function renderDashowner(d) {
+    function renderDashboard(d) {
       const s = d.summary || {};
       const earned = Number(s.cycleEarned || 0);
       const pct = Math.min(100, Math.round((earned / 500) * 100));
@@ -575,7 +607,13 @@
       document.getElementById('availBalance').textContent = `${s.availableBalance ?? 0} pts`;
       document.getElementById('graceInfo').textContent = `Dec 15 grace bucket: ${s.gracePoints ?? 0} pts`;
       document.getElementById('eligStatus').textContent = member.eligible ? 'Eligible' : 'Not Eligible';
-      document.getElementById('eligMeta').textContent = `Role: ${member.raw_role || member.role} (${member.role})`;
+      document.getElementById('eligMeta').textContent = `Role: ${member.role}`;
+
+      document.getElementById('totalHours').textContent = `${s.totalHours ?? 0}h`;
+      document.getElementById('hoursBreakdown').textContent =
+        `Approved cycle: ${s.cycleHours ?? 0}h · Pending: ${s.pendingHours ?? 0}h`;
+      document.getElementById('totalPoints').textContent = `${s.totalPointsEarned ?? 0} pts`;
+      document.getElementById('pointsSpent').textContent = `${s.pointsSpent ?? 0} pts`;
 
       openEntry = d.openEntry || null;
       const clockInBtn = document.getElementById('clockInBtn');
@@ -591,9 +629,9 @@
       }
       document.getElementById('logMeetingBtn').disabled = !member.eligible;
 
-      const tbody = document.getElementById('ledgerBody');
-      const rows = d.recentLedger || [];
-      tbody.innerHTML = rows.length ? rows.map(r => `
+      const ledgerBody = document.getElementById('ledgerBody');
+      const ledgerRows = d.recentLedger || [];
+      ledgerBody.innerHTML = ledgerRows.length ? ledgerRows.map(r => `
         <tr>
           <td>${(r.created_at || '').slice(0, 10)}</td>
           <td>${r.entry_type || ''}</td>
@@ -601,6 +639,19 @@
           <td>${r.note || ''}</td>
         </tr>
       `).join('') : '<tr><td colspan="4">No ledger entries yet.</td></tr>';
+
+      const shiftsBody = document.getElementById('shiftsBody');
+      const shiftRows = d.recentTime || [];
+      shiftsBody.innerHTML = shiftRows.length ? shiftRows.map(t => `
+        <tr>
+          <td>${t.date || ''}</td>
+          <td>${t.category || ''}</td>
+          <td>${t.hours ?? 0}h</td>
+          <td>${t.estimated_points ?? 0} pts</td>
+          <td>${t.status || ''}</td>
+          <td>${t.note || ''}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="6">No completed shifts yet.</td></tr>';
     }
 
     function renderCatalog(rewards) {
@@ -627,7 +678,7 @@
           try {
             await api('redeem', { reward_id: btn.dataset.redeem });
             showBanner('Redemption requested.', 'ok', 'appBanner');
-            await openView('dashowner');
+            await openView('dashboard');
           } catch (err) {
             showBanner(err.message, 'err', 'appBanner');
           }
@@ -730,8 +781,9 @@
         sessionStorage.setItem('hfc_token', token);
         document.getElementById('authView').classList.add('hidden');
         document.getElementById('appView').classList.remove('hidden');
-        buildNav(member.role);
-        await openView('dashowner');
+        currentView = 'dashboard';
+        buildNav(member);
+        await openView('dashboard');
       } catch (err) {
         showBanner(err.message || String(err), 'err', 'authBanner');
       } finally {
@@ -749,7 +801,7 @@
         });
         document.getElementById('clockNote').value = '';
         showBanner('Clocked in.', 'ok', 'appBanner');
-        await openView('dashowner');
+        await openView('dashboard');
       } catch (err) {
         showBanner(err.message, 'err', 'appBanner');
       }
@@ -759,8 +811,8 @@
       if (!openEntry) return;
       try {
         const out = await api('clock_out', { entry_id: openEntry.entry_id });
-        showBanner(`Clocked out (${out.hours}h pending review).`, 'ok', 'appBanner');
-        await openView('dashowner');
+        showBanner(`Clocked out: ${out.hours}h logged (${out.estimated_points} est. pts pending review).`, 'ok', 'appBanner');
+        await openView('dashboard');
       } catch (err) {
         showBanner(err.message, 'err', 'appBanner');
       }
@@ -771,7 +823,7 @@
         await api('log_meeting', { note: document.getElementById('clockNote').value.trim() || 'General Meeting' });
         document.getElementById('clockNote').value = '';
         showBanner('Meeting logged for review.', 'ok', 'appBanner');
-        await openView('dashowner');
+        await openView('dashboard');
       } catch (err) {
         showBanner(err.message, 'err', 'appBanner');
       }
@@ -826,10 +878,10 @@
     if (token) {
       document.getElementById('authView').classList.add('hidden');
       document.getElementById('appView').classList.remove('hidden');
-      api('dashowner').then(d => {
+      api('dashboard').then(d => {
         member = d.member;
-        buildNav(member.role);
-        renderDashowner(d);
+        buildNav(member);
+        renderDashboard(d);
         renderCatalog(d.rewards || []);
       }).catch(err => {
         logout(err.message || 'Session expired. Please sign in again.');
