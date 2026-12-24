@@ -12,35 +12,36 @@
     <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-7 shadow-2xl">
       <div class="mb-6">
         <h1 class="text-2xl font-bold tracking-tight text-white">HFC Incentive Portal</h1>
+        <p class="mt-1 text-sm text-slate-400">Volunteer activity &amp; rewards</p>
       </div>
 
       <form id="loginForm" class="space-y-4">
         <div>
           <label for="loginEmail" class="block text-sm font-medium text-slate-300">Email</label>
           <input id="loginEmail" type="email" required autocomplete="username"
-            class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none" />
+            class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-sky-500 focus:outline-none" />
         </div>
         <div>
           <div class="flex items-center justify-between">
             <label for="loginPassword" class="block text-sm font-medium text-slate-300">Password</label>
-            <button type="button" id="forgotPasswordBtn" class="text-xs text-red-400 hover:underline">
+            <button type="button" id="forgotPasswordBtn" class="text-xs text-sky-400 hover:underline">
               Forgot password?
             </button>
           </div>
           <input id="loginPassword" type="password" required autocomplete="current-password"
-            class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none" />
+            class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-sky-500 focus:outline-none" />
         </div>
         <button type="submit"
-          class="w-full rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-500">
+          class="w-full rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-500">
           Sign in
         </button>
-        <p id="loginMsg" class="text-sm text-red-400 min-h-[1.25rem]"></p>
+        <p id="loginMsg" class="text-sm text-rose-400 min-h-[1.25rem]"></p>
       </form>
 
       <div id="forgotPasswordPanel" class="hidden space-y-4">
         <div class="rounded-lg border border-slate-700 bg-slate-950/70 p-4 text-sm text-slate-300">
           Password resets are handled by an administrator. Please email
-          <a href="mailto:memebership@hockessin19.com" class="font-medium text-red-400 underline">memebership@hockessin19.com</a>
+          <a href="mailto:memebership@hockessin19.com" class="font-medium text-sky-400 underline">memebership@hockessin19.com</a>
           for assistance.
         </div>
         <button type="button" id="backToLoginBtn"
@@ -53,7 +54,7 @@
 
   <!-- PORTAL VIEW -->
   <div id="portalView" class="hidden min-h-screen">
-    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur">
+    <header class="sticky top-0 z-20 border-b border-slate-800 bg-slate-900/95 backdrop-blur">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5">
         <div>
           <span class="text-lg font-bold text-white">HFC Incentive Portal</span>
@@ -74,9 +75,56 @@
 
       <!-- DASHBOARD TAB -->
       <section id="tab-dashboard" class="space-y-6">
+        <!-- PRIMARY TIME TRACKER -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-6 space-y-4 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-semibold text-white">Time Tracker</h2>
+              <p id="trackerStatusLine" class="text-sm text-slate-400">Not clocked in</p>
+            </div>
+            <div id="liveTimerBadge" class="hidden rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1 font-mono text-sm font-semibold text-emerald-300">
+              00:00:00
+            </div>
+          </div>
+
+          <div id="openShiftBanner" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-sm text-amber-200"></div>
+
+          <div id="quickChips" class="flex flex-wrap gap-2">
+            <button type="button" data-cat="operational" class="chip-btn rounded-full border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500">Operational</button>
+            <button type="button" data-cat="training" class="chip-btn rounded-full border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500">Training</button>
+            <button type="button" data-cat="admin" class="chip-btn rounded-full border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500">Admin</button>
+            <button type="button" data-cat="auxiliary" class="chip-btn rounded-full border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500">Auxiliary</button>
+            <button type="button" data-cat="meeting" class="chip-btn rounded-full border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500">Meeting</button>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-[200px_1fr_auto]">
+            <select id="shiftCategory" class="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white">
+              <option value="operational">Operational</option>
+              <option value="training">Training</option>
+              <option value="admin">Admin</option>
+              <option value="auxiliary">Auxiliary</option>
+              <option value="meeting">Meeting</option>
+            </select>
+            <input id="shiftNote" type="text" placeholder="What are you working on? (optional)"
+              class="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white" />
+            <div class="flex gap-2">
+              <button id="clockInBtn" class="w-full sm:w-auto rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-500">
+                Clock In
+              </button>
+              <button id="logMeetingBtn" class="hidden w-full sm:w-auto rounded-xl bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-500">
+                Log Meeting
+              </button>
+              <button id="clockOutBtn" class="hidden w-full sm:w-auto rounded-xl bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400">
+                Clock Out
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLAIN-ENGLISH KPIs -->
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
-            <div class="text-xs text-slate-400">Available Balance</div>
+            <div class="text-xs text-slate-400">Available Points</div>
             <div id="kpiBalance" class="mt-1 text-2xl font-bold text-white">0</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
@@ -84,51 +132,85 @@
             <div id="kpiCap" class="mt-1 text-2xl font-bold text-white">0 / 500</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
-            <div class="text-xs text-slate-400">Total Hours</div>
+            <div class="text-xs text-slate-400">Volunteer Hours</div>
             <div id="kpiHours" class="mt-1 text-2xl font-bold text-white">0</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
-            <div class="text-xs text-slate-400">Pending Hours</div>
+            <div class="text-xs text-slate-400">Hours Awaiting Approval</div>
             <div id="kpiPending" class="mt-1 text-2xl font-bold text-amber-300">0</div>
           </div>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-2">
-          <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 space-y-4">
-            <h2 class="text-base font-semibold text-white">Time Tracker</h2>
-            <div id="openShiftBanner" class="hidden rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-200"></div>
-            <div class="flex flex-wrap gap-2">
-              <select id="shiftCategory" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white">
-                <option value="operational">Operational</option>
-                <option value="training">Training</option>
-                <option value="admin">Admin</option>
-                <option value="auxiliary">Auxiliary</option>
-                <option value="meeting">Meeting</option>
-              </select>
-              <input id="shiftNote" type="text" placeholder="What are you working on?"
-                class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
-              <button id="clockInBtn" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500">Clock In</button>
-              <button id="logMeetingBtn" class="hidden rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">Log Meeting</button>
-              <button id="clockOutBtn" class="hidden rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500">Clock Out</button>
+        <!-- ACTIVITY & HOW POINTS WORK -->
+        <div class="grid gap-6 lg:grid-cols-3">
+          <div class="lg:col-span-2 rounded-xl border border-slate-800 bg-slate-900 p-5">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <h2 class="text-base font-semibold text-white">My Activity</h2>
+              <span class="text-xs text-slate-400">Hours move to points after approval</span>
             </div>
-          </div>
-
-          <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
-            <h2 class="mb-3 text-base font-semibold text-white">Recent Ledger</h2>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-sm">
                 <thead class="border-b border-slate-800 text-xs text-slate-400">
-                  <tr><th class="py-2">Type</th><th class="py-2">Points</th><th class="py-2">Note</th></tr>
+                  <tr>
+                    <th class="py-2">Activity</th>
+                    <th class="py-2">Hours</th>
+                    <th class="py-2">Status</th>
+                    <th class="py-2">Note</th>
+                  </tr>
                 </thead>
-                <tbody id="ledgerBody" class="divide-y divide-slate-800/70"></tbody>
+                <tbody id="activityBody" class="divide-y divide-slate-800/70"></tbody>
               </table>
             </div>
+
+            <div class="mt-5 border-t border-slate-800 pt-4">
+              <h3 class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Recent Point Updates</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                  <thead class="border-b border-slate-800 text-xs text-slate-400">
+                    <tr><th class="py-2">Type</th><th class="py-2">Points</th><th class="py-2">Note</th></tr>
+                  </thead>
+                  <tbody id="ledgerBody" class="divide-y divide-slate-800/70"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 space-y-3 h-fit">
+            <h2 class="text-base font-semibold text-white">How Points Work</h2>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex gap-2">
+                <span class="text-emerald-400">•</span>
+                <span><strong>Approval required:</strong> Shifts stay pending until reviewed by leadership, which is why hours can show before points appear.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="text-sky-400">•</span>
+                <span><strong>Meetings:</strong> Selecting Meeting skips clock-in and logs a standard meeting entry for approval.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="text-amber-300">•</span>
+                <span><strong>Annual limit:</strong> Earned points count toward a yearly 500-point limit.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="text-slate-400">•</span>
+                <span><strong>No cash payouts:</strong> Points are for approved portal rewards only.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
       <!-- REWARDS TAB -->
-      <section id="tab-rewards" class="hidden">
+      <section id="tab-rewards" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900 p-5">
+          <div>
+            <h2 class="text-lg font-semibold text-white">Rewards</h2>
+            <p class="text-sm text-slate-400">Track your progress toward available items and redeem when ready.</p>
+          </div>
+          <div class="rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-right">
+            <div class="text-xs text-sky-300">Available Points</div>
+            <div id="rewardsBalance" class="text-2xl font-bold text-white">0</div>
+          </div>
+        </div>
         <div id="rewardsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
       </section>
 
@@ -147,7 +229,7 @@
               <input id="newPassword" type="password" minlength="10" required
                 class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
             </div>
-            <button type="submit" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500">
+            <button type="submit" class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500">
               Update Password
             </button>
           </form>
@@ -175,7 +257,7 @@
                 <option value="blended">blended</option>
                 <option value="owner">owner</option>
               </select>
-              <button type="submit" class="sm:col-span-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500">
+              <button type="submit" class="sm:col-span-2 rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400">
                 Save Member / Reset Password
               </button>
             </form>
@@ -199,13 +281,13 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxIFx7UG8jktjDVTjnTPLNQv4cjzpEr3AalKaD3Bw3VrhtB2ksNtNGS9QSxlSjAZ7nd/exec';
-    let state = { token: '', member: null, openEntry: null };
+    let state = { token: '', member: null, openEntry: null, balance: 0, timerInterval: null };
 
     const el = (id) => document.getElementById(id);
     const showToast = (msg, isErr = false) => {
       const t = el('toast');
       t.textContent = msg;
-      t.className = `rounded-lg border px-4 py-2.5 text-sm ${isErr ? 'border-red-500/50 bg-red-950/60 text-red-200' : 'border-emerald-500/40 bg-emerald-950/50 text-emerald-200'}`;
+      t.className = `rounded-lg border px-4 py-2.5 text-sm ${isErr ? 'border-rose-500/50 bg-rose-950/60 text-rose-200' : 'border-emerald-500/40 bg-emerald-950/50 text-emerald-200'}`;
       t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 4000);
     };
@@ -224,13 +306,69 @@
       el('portalView').classList.toggle('hidden', !isAuth);
     }
 
+    function formatElapsed(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function syncLiveTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      if (!state.openEntry || !state.openEntry.clock_in_at) {
+        el('liveTimerBadge').classList.add('hidden');
+        return;
+      }
+      const startMs = new Date(state.openEntry.clock_in_at).getTime();
+      const tick = () => {
+        el('liveTimerBadge').textContent = formatElapsed(Date.now() - startMs);
+      };
+      tick();
+      el('liveTimerBadge').classList.remove('hidden');
+      state.timerInterval = setInterval(tick, 1000);
+    }
+
+    function syncChips() {
+      const activeCat = el('shiftCategory').value;
+      document.querySelectorAll('.chip-btn').forEach((btn) => {
+        const isSel = btn.dataset.cat === activeCat;
+        btn.classList.toggle('border-sky-500', isSel);
+        btn.classList.toggle('bg-sky-500/15', isSel);
+        btn.classList.toggle('text-sky-200', isSel);
+      });
+    }
+
     function syncTrackerControls() {
       const isMeeting = el('shiftCategory').value === 'meeting';
       const hasOpenShift = Boolean(state.openEntry);
-      el('shiftNote').placeholder = isMeeting ? 'Meeting name / note' : 'What are you working on?';
+      el('shiftNote').placeholder = isMeeting ? 'Meeting name / note (optional)' : 'What are you working on? (optional)';
       el('clockOutBtn').classList.toggle('hidden', !hasOpenShift);
       el('clockInBtn').classList.toggle('hidden', hasOpenShift || isMeeting);
       el('logMeetingBtn').classList.toggle('hidden', hasOpenShift || !isMeeting);
+
+      if (hasOpenShift) {
+        el('trackerStatusLine').textContent = `Clocked in · ${state.openEntry.category}`;
+        el('openShiftBanner').textContent = `Active ${state.openEntry.category} shift since ${new Date(state.openEntry.clock_in_at).toLocaleTimeString()}`;
+        el('openShiftBanner').classList.remove('hidden');
+      } else {
+        el('trackerStatusLine').textContent = isMeeting
+          ? 'Meeting selected — logs directly for approval (no timer)'
+          : 'Not clocked in — pick an activity and tap Clock In';
+        el('openShiftBanner').classList.add('hidden');
+      }
+      syncChips();
+      syncLiveTimer();
+    }
+
+    function statusBadge(status) {
+      const s = String(status || '').toLowerCase();
+      if (s === 'approved') return '<span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">Approved</span>';
+      if (s === 'rejected') return '<span class="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-xs font-medium text-rose-300">Rejected</span>';
+      return '<span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-300">Pending</span>';
     }
 
     function switchTab(tab) {
@@ -256,6 +394,12 @@
     });
 
     el('shiftCategory').addEventListener('change', syncTrackerControls);
+    document.querySelectorAll('.chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        el('shiftCategory').value = btn.dataset.cat;
+        syncTrackerControls();
+      });
+    });
 
     el('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -277,8 +421,9 @@
     });
 
     el('logoutBtn').addEventListener('click', () => {
+      if (state.timerInterval) clearInterval(state.timerInterval);
       sessionStorage.removeItem('hfc_token');
-      state = { token: '', member: null, openEntry: null };
+      state = { token: '', member: null, openEntry: null, balance: 0, timerInterval: null };
       setAuthenticatedView(false);
     });
 
@@ -295,43 +440,69 @@
       }
       state.member = data.member;
       state.openEntry = data.openEntry;
+      state.balance = Number(data.summary.availableBalance || 0);
 
       el('memberBadge').textContent = `${data.member.full_name} · ${data.member.role}`;
       el('adminTabBtn').classList.toggle('hidden', !data.member.is_owner);
 
-      el('kpiBalance').textContent = data.summary.availableBalance;
+      el('kpiBalance').textContent = state.balance;
+      el('rewardsBalance').textContent = state.balance;
       el('kpiCap').textContent = `${data.summary.cycleEarned} / ${data.summary.annualCap}`;
       el('kpiHours').textContent = data.summary.totalHours;
       el('kpiPending').textContent = data.summary.pendingHours;
 
-      if (data.openEntry) {
-        el('openShiftBanner').textContent = `Open ${data.openEntry.category} shift since ${new Date(data.openEntry.clock_in_at).toLocaleTimeString()}`;
-        el('openShiftBanner').classList.remove('hidden');
-      } else {
-        el('openShiftBanner').classList.add('hidden');
-      }
       syncTrackerControls();
 
-      el('ledgerBody').innerHTML = (data.recentLedger || []).map((r) => `
-        <tr>
-          <td class="py-2 text-slate-300">${r.entry_type}</td>
-          <td class="py-2 font-semibold ${r.points_delta >= 0 ? 'text-emerald-400' : 'text-red-400'}">${r.points_delta}</td>
-          <td class="py-2 text-slate-400">${r.note || ''}</td>
-        </tr>
-      `).join('');
+      el('activityBody').innerHTML = (data.recentTime || []).length
+        ? (data.recentTime || []).map((t) => `
+            <tr>
+              <td class="py-2.5 font-medium capitalize text-white">${t.category}</td>
+              <td class="py-2.5 text-slate-300">${t.hours}h</td>
+              <td class="py-2.5">${statusBadge(t.status)}</td>
+              <td class="py-2.5 text-slate-400">${t.note || ''}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="4" class="py-3 text-slate-400">No completed shifts or meetings yet.</td></tr>';
 
-      el('rewardsGrid').innerHTML = (data.rewards || []).map((rw) => `
-        <div class="rounded-xl border border-slate-800 bg-slate-900 p-4 flex flex-col justify-between gap-3">
-          <div>
-            <div class="font-semibold text-white">${rw.name}</div>
-            <div class="mt-1 text-sm text-slate-400">${rw.points_cost} pts · Stock: ${rw.stock_qty}</div>
+      el('ledgerBody').innerHTML = (data.recentLedger || []).length
+        ? (data.recentLedger || []).map((r) => `
+            <tr>
+              <td class="py-2 text-slate-300">${r.entry_type}</td>
+              <td class="py-2 font-semibold ${r.points_delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.points_delta > 0 ? '+' + r.points_delta : r.points_delta}</td>
+              <td class="py-2 text-slate-400">${r.note || ''}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="3" class="py-3 text-slate-400">No point updates yet.</td></tr>';
+
+      el('rewardsGrid').innerHTML = (data.rewards || []).map((rw) => {
+        const cost = Number(rw.points_cost || 0);
+        const pct = cost > 0 ? Math.min(100, Math.round((state.balance / cost) * 100)) : 100;
+        const needed = Math.max(0, cost - state.balance);
+        const canRedeem = Number(rw.stock_qty || 0) > 0 && state.balance >= cost;
+        return `
+          <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-semibold text-white">${rw.name}</div>
+                <span class="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-300">${cost} pts</span>
+              </div>
+              <div class="text-xs text-slate-400">Stock: ${rw.stock_qty}${rw.pre_order_only ? ' · Pre-order' : ''}</div>
+              <div class="space-y-1">
+                <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div class="h-full rounded-full bg-sky-500" style="width:${pct}%"></div>
+                </div>
+                <div class="text-xs ${needed === 0 ? 'text-emerald-300' : 'text-slate-400'}">
+                  ${needed === 0 ? 'Ready to redeem' : `${needed} more points to unlock`}
+                </div>
+              </div>
+            </div>
+            <button onclick="redeemReward('${rw.reward_id}')" ${canRedeem ? '' : 'disabled'}
+              class="rounded-xl bg-sky-600 px-3 py-2.5 text-sm font-semibold text-white hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-40">
+              ${Number(rw.stock_qty || 0) <= 0 ? 'Out of Stock' : 'Redeem'}
+            </button>
           </div>
-          <button onclick="redeemReward('${rw.reward_id}')" ${rw.stock_qty <= 0 ? 'disabled' : ''}
-            class="rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-500 disabled:opacity-40">
-            Redeem
-          </button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     el('clockInBtn').addEventListener('click', async () => {
@@ -369,7 +540,7 @@
       });
       if (!res.ok) return showToast(res.error, true);
       el('shiftNote').value = '';
-      showToast('Meeting submitted (2 hrs · 5 pts pending approval).');
+      showToast('Meeting submitted for approval.');
       loadDashboard();
     });
 
@@ -408,7 +579,7 @@
                 </div>
                 <div class="flex gap-2">
                   <button onclick="reviewEntry('${p.entry_id}','approved')" class="rounded bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white">Approve</button>
-                  <button onclick="reviewEntry('${p.entry_id}','rejected')" class="rounded bg-red-600 px-2.5 py-1 text-xs font-semibold text-white">Reject</button>
+                  <button onclick="reviewEntry('${p.entry_id}','rejected')" class="rounded bg-rose-600 px-2.5 py-1 text-xs font-semibold text-white">Reject</button>
                 </div>
               </div>
             `).join('')
