@@ -1,330 +1,843 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#1e293b" />
-  <title>Hockessin Fire Co. — Volunteer Incentive</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hockessin Fire Co. — Volunteer Incentive Portal</title>
   <style>
     :root {
-      --navy: #1e293b;
-      --navy-2: #0f172a;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
       --crimson: #b91c1c;
       --crimson-dark: #991b1b;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-      --warn-ink: #92400e;
-      --ok: #15803d;
+      --crimson-soft: #fef2f2;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --err-bg: #fef2f2;
+      --err-ink: #991b1b;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
     .hidden { display: none !important; }
 
-    /* Auth screen */
+    /* Auth */
     .auth-wrap {
-      min-height: 100dvh;
+      min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 20px;
-      background: linear-gradient(160deg, var(--navy-2), var(--navy));
+      padding: 24px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
     }
     .auth-card {
       width: 100%;
-      max-width: 400px;
-      background: var(--card);
-      border-radius: 16px;
+      max-width: 410px;
+      background: var(--surface);
+      border-radius: var(--radius);
       padding: 28px;
-      box-shadow: 0 20px 45px rgba(0,0,0,.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
-    .brand-row { display: flex; align-items: center; gap: 12px; }
-    .crest {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: var(--crimson); color: #fff; font-weight: 800;
-      display: grid; place-items: center; font-size: 13px; letter-spacing: .04em;
-      flex: 0 0 auto;
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .auth-card h1 { margin: 0; font-size: 17px; }
-    .auth-card p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-    .field { margin-top: 14px; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
-    input, select {
-      width: 100%; padding: 10px 12px; border-radius: 9px;
-      border: 1px solid var(--border); font: inherit; font-size: 14px; background: #fff; color: var(--ink);
+    .badge-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
     }
+    .auth-title { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .auth-sub { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(185, 28, 28, 0.25);
+      border-color: var(--crimson);
+    }
+    .field { margin-bottom: 14px; }
+
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border: none; border-radius: 9px; padding: 11px 14px; font: inherit; font-size: 13px;
-      font-weight: 700; cursor: pointer; transition: opacity .15s, background .15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
     }
-    .btn:disabled { opacity: .5; cursor: not-allowed; }
-    .btn-crimson { background: var(--crimson); color: #fff; }
-    .btn-crimson:hover { background: var(--crimson-dark); }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-ghost { background: #f8fafc; color: var(--ink); border: 1px solid var(--border); }
-    .btn-ok { background: var(--ok); color: #fff; }
-
-    /* App Shell: Mobile default, Tablet/Desktop sidebar at >= 900px */
-    .shell { min-height: 100dvh; display: flex; flex-direction: column; }
-    .mobile-top {
-      background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 20;
-    }
-    .mobile-top .title { font-size: 12px; font-weight: 800; letter-spacing: .04em; line-height: 1.25; }
-    .mobile-sub {
-      background: var(--navy); color: #e2e8f0; padding: 8px 16px;
-      font-size: 12px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .sidebar { display: none; }
-    .content { flex: 1; padding: 16px 16px 88px; max-width: 1180px; width: 100%; margin: 0 auto; }
-
-    @media (min-width: 900px) {
-      .shell { flex-direction: row; }
-      .mobile-top, .mobile-sub, .bottom-nav { display: none !important; }
-      .sidebar {
-        display: flex; flex-direction: column; width: 236px; flex: 0 0 236px;
-        background: var(--navy); color: #f8fafc; padding: 20px 14px;
-        position: sticky; top: 0; height: 100dvh;
-      }
-      .sidebar .brand-box { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.12); }
-      .sidebar .crest { width: 56px; height: 56px; border-radius: 14px; font-size: 16px; }
-      .sidebar .sb-title { font-size: 12px; font-weight: 800; letter-spacing: .05em; }
-      .sidebar .sb-user { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-      .nav-list { margin-top: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-      .nav-btn {
-        width: 100%; text-align: left; background: transparent; color: #cbd5e1;
-        border: none; border-radius: 9px; padding: 10px 12px; font: inherit; font-size: 13px;
-        font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px;
-      }
-      .nav-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
-      .nav-btn.active { background: rgba(255,255,255,.14); color: #fff; }
-      .content { padding: 24px 28px 40px; }
-    }
-
-    .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
-    .page-head h2 { margin: 0; font-size: 22px; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1.05fr 1fr; } }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; margin-bottom: 16px;
-      box-shadow: 0 1px 2px rgba(15,23,42,.04);
-    }
-    .eyebrow {
-      font-size: 11px; font-weight: 800; letter-spacing: .06em;
-      text-transform: uppercase; color: var(--crimson); margin-bottom: 8px;
-      display: flex; align-items: center; gap: 6px;
-    }
-    .wallet-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
-    .pts-big { font-size: 36px; font-weight: 800; line-height: 1; }
-    .pts-big span { font-size: 16px; color: var(--muted); font-weight: 600; }
-    .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .bar { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
-    .bar > i { display: block; height: 100%; background: var(--crimson); border-radius: 999px; }
-
-    .ring {
-      width: 64px; height: 64px; border-radius: 50%;
-      display: grid; place-items: center; font-size: 13px; font-weight: 800;
-      background: conic-gradient(var(--crimson) var(--pct, 0%), #e2e8f0 0);
-      position: relative; flex: 0 0 auto;
-    }
-    .ring::before {
-      content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff;
-    }
-    .ring span { position: relative; z-index: 1; }
-
-    .callout {
-      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
-      background: var(--warn-bg); border: 1px solid var(--warn-border);
-      color: var(--warn-ink); font-size: 12px; font-weight: 500;
-    }
-    .status-line { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .pill {
-      background: #f8fafc; border: 1px solid var(--border); color: var(--ink);
-      border-radius: 9px; padding: 8px 10px; font-size: 12px; font-weight: 600;
-      text-align: center; cursor: pointer;
-    }
-    .pill.active { border-color: var(--crimson); background: #fef2f2; color: var(--crimson-dark); }
-    .pill.wide { grid-column: 1 / -1; }
-    .foot-note { font-size: 11px; color: var(--muted); margin-top: 8px; }
-
-    /* Merch Catalog Tiles */
-    .catalog-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
-    }
-    @media (min-width: 720px) { .catalog-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 1060px) { .catalog-grid { grid-template-columns: repeat(6, 1fr); } }
-    .tile {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px 10px;
-      text-align: center; background: #fff; display: flex; flex-direction: column;
-      justify-content: space-between; gap: 8px;
-    }
-    .tile-art {
-      height: 78px; border-radius: 9px; background: #f8fafc;
-      display: grid; place-items: center; font-size: 28px;
-    }
-    .tile-name { font-size: 12px; font-weight: 700; line-height: 1.25; }
-    .tile-cost { font-size: 11px; color: var(--muted); }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--crimson); color: #fff; width: 100%; }
+    .btn-primary:hover:not(:disabled) { background: var(--crimson-dark); }
+    .btn-secondary { background: var(--surface-alt); color: var(--ink); border-color: var(--border); }
+    .btn-ok { background: #047857; color: #fff; }
+    .btn-danger { background: #b91c1c; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
 
     .banner {
-      padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
     }
-    .banner.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
-    .banner.err { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+    .banner.err { background: var(--err-bg); color: var(--err-ink); border-color: #fecaca; }
+    .banner.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: #a7f3d0; }
 
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
-      background: var(--card); border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    .auth-foot {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
     }
-    .bottom-nav button {
-      background: none; border: none; color: var(--muted); font: inherit;
-      font-size: 10px; font-weight: 700; display: flex; flex-direction: column;
-      align-items: center; gap: 2px; padding: 4px 8px; cursor: pointer;
+
+    /* App Shell */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .bottom-nav button.active { color: var(--crimson); }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-pill.active {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px 18px 48px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 1rem; }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.8rem; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    .ring-wrap { display: flex; align-items: center; gap: 16px; }
+    .ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--crimson) var(--pct, 0%), #e2e8f0 0);
+      flex-shrink: 0;
+    }
+    .ring-inner {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .tile {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tile-cost { color: var(--crimson); font-weight: 800; font-size: 1.05rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e2e8f0; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    .table-wrap { overflow-x: auto; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
-  <!-- LOGIN -->
+  <!-- LOGIN VIEW -->
   <section id="authView" class="auth-wrap">
     <div class="auth-card">
       <div class="brand-row">
-        <div class="crest">HFC</div>
+        <div class="badge-mark">HFC</div>
         <div>
-          <h1>Hockessin Fire Co.</h1>
-          <p>Volunteer Incentive Portal • Active Non-Paid Members</p>
+          <h1 class="auth-title">Hockessin Fire Co.</h1>
+          <p class="auth-sub">Volunteer Incentive Portal · Active Non-Paid Members</p>
         </div>
       </div>
-      <div id="authBanner" class="banner err hidden" style="margin-top:14px;"></div>
-      <form id="loginForm">
+
+      <div id="authBanner" class="banner err hidden"></div>
+
+      <form id="loginForm" novalidate>
         <div class="field">
           <label for="loginEmail">Email</label>
-          <input id="loginEmail" type="email" required autocomplete="username" placeholder="member@hockessin19.com" />
+          <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@hockessin19.com" required />
         </div>
         <div class="field">
-          <label for="loginPass">Password</label>
-          <input id="loginPass" type="password" required autocomplete="current-password" placeholder="••••••••" />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
         </div>
-        <div class="field">
-          <button class="btn btn-crimson" type="submit" style="width:100%;">Sign In</button>
-        </div>
+        <button id="loginBtn" class="btn btn-primary" type="submit">Sign in</button>
       </form>
-      <p class="foot-note" style="text-align:center;margin-top:14px;">
-        1 pt = $1.00 budget baseline • 500 pt annual cap • Oct–Oct cycle • No rollover
-      </p>
+
+      <div class="auth-foot">
+        1 pt = $1.00 budget baseline · 500-pt annual cap · Oct–Oct cycle · No rollover
+      </div>
     </div>
   </section>
 
-  <!-- APP SHELL -->
-  <section id="appView" class="shell hidden">
-    <aside class="sidebar">
-      <div class="brand-box">
-        <div class="crest">HFC</div>
-        <div>
-          <div class="sb-title">HOCKESSIN FIRE CO. • VIP</div>
-          <div class="sb-user" id="sbUser">Loading…</div>
-        </div>
+  <!-- APP VIEW -->
+  <section id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="badge-mark" style="width:34px;height:34px;font-size:0.82rem;">HFC</div>
+        <nav id="navPills" class="nav-pills" aria-label="Main navigation"></nav>
       </div>
-      <nav class="nav-list" id="sidebarNav"></nav>
-      <button class="nav-btn" id="logoutSide" style="margin-top:auto;">Sign Out</button>
-    </aside>
+      <div class="topbar-right">
+        <span id="userBadge"></span>
+        <button id="logoutBtn" class="btn btn-secondary btn-sm" type="button">Sign out</button>
+      </div>
+    </header>
 
-    <div class="mobile-top">
-      <div class="brand-row">
-        <div class="crest" style="width:32px;height:32px;font-size:11px;">HFC</div>
-        <div class="title">HOCKESSIN FIRE CO. •<br>VOLUNTEER INCENTIVE</div>
-      </div>
-      <button class="btn btn-ghost" id="logoutMob" style="padding:6px 10px;font-size:12px;">Sign Out</button>
-    </div>
-    <div class="mobile-sub">
-      <span id="mobUser">Loading…</span>
-      <span id="mobCycle">Oct–Oct</span>
-    </div>
-
-    <main class="content">
-      <div class="page-head">
-        <h2 id="pageTitle">Dashboard</h2>
-        <span class="meta" id="cycleLabel" style="margin:0;"></span>
-      </div>
-      <div id="banner" class="banner hidden"></div>
+    <main class="container">
+      <div id="appBanner" class="banner hidden"></div>
 
       <!-- DASHBOARD -->
       <div id="view-dashboard" class="view">
-        <div class="grid-2">
+        <div class="grid-3">
           <div class="card">
-            <div class="eyebrow">Points Wallet</div>
-            <div class="wallet-row">
-              <div>
-                <div class="pts-big"><span id="ptsBalance" style="font-size:36px;color:var(--ink);">0</span> <span>PTS</span></div>
-                <div class="meta" id="capMeta">0 of 500 Pt Cap (500 pts remaining)</div>
+            <div class="kpi-label">Annual Cap Progress</div>
+            <div class="ring-wrap" style="margin-top:8px;">
+              <div id="capRing" class="ring" style="--pct:0%;">
+                <div id="capPct" class="ring-inner">0%</div>
               </div>
-              <div class="ring" id="capRing" style="--pct:0%;"><span id="capPct">0%</span></div>
-            </div>
-            <div class="bar"><i id="capBar" style="width:0%;"></i></div>
-            <div class="meta">Annual Cycle: October–October • No Rollover</div>
-            <div class="callout" id="graceBanner">
-              October hours post in November • Grace points in bucket: <strong id="gracePts">0</strong> (expires Dec 15)
+              <div>
+                <div id="capEarned" style="font-size:1.35rem;font-weight:800;">0 / 500 pts</div>
+                <div id="capCycle" class="kpi-sub">Cycle: —</div>
+                <div id="capRem" class="kpi-sub">Remaining: 500 pts</div>
+              </div>
             </div>
           </div>
 
           <div class="card">
-            <div class="eyebrow">Clock In / Out</div>
-            <div class="status-line" id="dutyStatus">Status: Off Duty</div>
-            <div class="pill-grid" id="categoryPills">
-              <button type="button" class="pill active" data-cat="operational">Operational (1 pt/hr)</button>
-              <button type="button" class="pill" data-cat="training">Training (3 pts/hr)</button>
-              <button type="button" class="pill" data-cat="admin">Admin (1 pt/hr)</button>
-              <button type="button" class="pill" data-cat="auxiliary">Auxiliary (2 pts/hr)</button>
-              <button type="button" class="pill wide" data-cat="general_meeting">General Meeting (5 pts flat)</button>
-            </div>
-            <div style="display:flex;gap:8px;margin-bottom:10px;">
-              <input id="shiftNote" placeholder="Optional shift or drill note…" />
-            </div>
-            <div id="clockActions"></div>
-            <div class="foot-note">Membership Committee approval required • No self-approval</div>
+            <div class="kpi-label">Available Balance</div>
+            <div id="availBalance" class="kpi-val">0 pts</div>
+            <div id="graceInfo" class="kpi-sub">Dec 15 grace bucket: 0 pts</div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-label">Eligibility</div>
+            <div id="eligStatus" class="kpi-val" style="font-size:1.25rem;">Checking…</div>
+            <div id="eligMeta" class="kpi-sub">Role: —</div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="eyebrow">Rewards Catalog</div>
-          <div class="catalog-grid" id="catalogGrid"></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Shift Clock &amp; Meetings</h3>
+            <div id="clockBanner" class="kpi-sub" style="margin-bottom:10px;">No active shift.</div>
+            <div class="field">
+              <label for="clockCategory">Category</label>
+              <select id="clockCategory">
+                <option value="operational">Operational</option>
+                <option value="training">Training</option>
+                <option value="admin">Admin</option>
+                <option value="auxiliary">Auxiliary</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="clockNote">Note (optional)</label>
+              <input id="clockNote" type="text" placeholder="Run number, drill topic, or detail" />
+            </div>
+            <div class="row-actions">
+              <button id="clockInBtn" class="btn btn-ok" type="button">Clock In</button>
+              <button id="clockOutBtn" class="btn btn-secondary" type="button" disabled>Clock Out</button>
+              <button id="logMeetingBtn" class="btn btn-secondary" type="button">Log General Meeting</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Recent Ledger Activity</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Type</th><th>Points</th><th>Note</th></tr>
+                </thead>
+                <tbody id="ledgerBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- CLOCK / HISTORY -->
-      <div id="view-history" class="view hidden">
+      <!-- CATALOG -->
+      <div id="view-catalog" class="view hidden">
         <div class="card">
-          <div class="eyebrow">Recent Point Ledger</div>
-          <div style="overflow:auto;">
+          <h2>Rewards Catalog</h2>
+          <div id="catalogGrid" class="catalog-grid"></div>
+        </div>
+      </div>
+
+      <!-- REVIEW QUEUE -->
+      <div id="view-queue" class="view hidden">
+        <div class="card">
+          <h2>Pending Time Entries Queue</h2>
+          <div class="table-wrap">
             <table>
-              <thead><tr><th>Type</th><th>Points</th><th>Cycle</th><th>Note</th></tr></thead>
-              <tbody id="ledgerTbody"></tbody>
+              <thead>
+                <tr><th>Member</th><th>Category</th><th>Hours</th><th>Note</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="queueBody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- COMMITTEE APPROVALS -->
-      <div id="view-queue" class="view hidden">
+      <!-- FULFILLMENT -->
+      <div id="view-fulfillment" class="view hidden">
         <div class="card">
-          <div class="eyebrow">Pending Time Entries</div>
-          <div style="overflow:auto;">
+          <h2>Redemptions Fulfillment Queue</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Order</th><th>Member</th><th>Reward</th><th>Points</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="fulfillBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOARD ADMIN -->
+      <div id="view-admin" class="view hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Provision / Reset Member Account</h3>
+            <form id="provisionForm">
+              <div class="field">
+                <label for="provName">Full Name</label>
+                <input id="provName" type="text" required />
+              </div>
+              <div class="field">
+                <label for="provEmail">Email</label>
+                <input id="provEmail" type="email" required />
+              </div>
+              <div class="field">
+                <label for="provRole">Role</label>
+                <select id="provRole">
+                  <option value="operational">operational</option>
+                  <option value="administrative">administrative</option>
+                  <option value="auxiliary">auxiliary</option>
+                  <option value="blended">blended</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="provStatus">Membership Status</label>
+                <select id="provStatus">
+                  <option value="active_volunteer">active_volunteer</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="provTempPass">Temporary Password (8+ chars)</label>
+                <input id="provTempPass" type="text" minlength="8" required />
+              </div>
+              <div class="row-actions">
+                <button id="genTempPassBtn" class="btn btn-secondary btn-sm" type="button">Generate Temp Password</button>
+                <button class="btn btn-ok btn-sm" type="submit">Provision Account</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Maintenance Actions</h3>
+            <p class="kpi-sub">Run end-of-grace sweeps or prune expired session rows.</p>
+            <div class="row-actions" style="margin-top:12px;">
+              <button id="runSweepBtn" class="btn btn-secondary" type="button">Run Dec 15 Expiry Sweep</button>
+              <button id="pruneSessionsBtn" class="btn btn-secondary" type="button">Prune Expired Sessions</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Members Roster</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Name</th><th>Email</th><th>Status</th><th>Paid</th><th>Role</th><th>Login</th></tr>
+              </thead>
+              <tbody id="rosterBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script>
+    // Replace this URL if you ever deploy a new Apps Script Web App endpoint.
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxIFx7UG8jktjDVTjnTPLNQv4cjzpEr3AalKaD3Bw3VrhtB2ksNtNGS9QSxlSjAZ7nd/exec';
+
+    let token = sessionStorage.getItem('hfc_token') || '';
+    let member = null;
+    let openEntry = null;
+    let currentView = 'dashboard';
+
+    function showBanner(msg, type, targetId) {
+      const el = document.getElementById(targetId || 'appBanner');
+      el.textContent = msg;
+      el.className = 'banner ' + (type === 'ok' ? 'ok' : 'err');
+      el.classList.remove('hidden');
+    }
+
+    function hideBanner(targetId) {
+      const el = document.getElementById(targetId || 'appBanner');
+      el.classList.add('hidden');
+    }
+
+    async function api(action, payload) {
+      const body = Object.assign({ action: action, token: token }, payload || {});
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        throw new Error('Non-JSON response from backend: ' + text.slice(0, 140));
+      }
+      if (!data.ok) {
+        throw new Error(data.error || 'Request failed.');
+      }
+      return data;
+    }
+
+    function logout(reasonMessage) {
+      token = '';
+      member = null;
+      openEntry = null;
+      sessionStorage.removeItem('hfc_token');
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+      if (reasonMessage) {
+        showBanner(reasonMessage, 'err', 'authBanner');
+      }
+    }
+
+    function buildNav(role) {
+      const tabs = [
+        { id: 'dashboard', label: 'Dashboard', roles: ['member', 'committee', 'fulfillment', 'board'] },
+        { id: 'catalog', label: 'Catalog', roles: ['member', 'committee', 'fulfillment', 'board'] },
+        { id: 'queue', label: 'Review Queue', roles: ['committee', 'board'] },
+        { id: 'fulfillment', label: 'Fulfillment', roles: ['fulfillment', 'board'] },
+        { id: 'admin', label: 'Board Admin', roles: ['board'] }
+      ];
+      const nav = document.getElementById('navPills');
+      nav.innerHTML = '';
+      tabs.filter(t => t.roles.indexOf(role) !== -1).forEach(t => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-pill' + (t.id === currentView ? ' active' : '');
+        btn.textContent = t.label;
+        btn.dataset.view = t.id;
+        btn.addEventListener('click', () => openView(t.id));
+        nav.appendChild(btn);
+      });
+    }
+
+    async function openView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('view-' + viewName).classList.remove('hidden');
+      document.querySelectorAll('.nav-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.view === viewName);
+      });
+      hideBanner('appBanner');
+
+      try {
+        if (viewName === 'dashboard' || viewName === 'catalog') {
+          const d = await api('dashboard');
+          member = d.member;
+          renderDashboard(d);
+          renderCatalog(d.rewards || []);
+        } else if (viewName === 'queue') {
+          const q = await api('queue');
+          renderQueue(q.pending || []);
+        } else if (viewName === 'fulfillment') {
+          const f = await api('redemptions_queue');
+          renderFulfillment(f.redemptions || []);
+        } else if (viewName === 'admin') {
+          const r = await api('admin_roster');
+          renderRoster(r.roster || []);
+        }
+      } catch (err) {
+        if (/unauthorized|expired/i.test(err.message)) {
+          logout(err.message);
+        } else {
+          showBanner(err.message, 'err', 'appBanner');
+        }
+      }
+    }
+
+    function renderDashboard(d) {
+      const s = d.summary || {};
+      const earned = Number(s.cycleEarned || 0);
+      const pct = Math.min(100, Math.round((earned / 500) * 100));
+
+      document.getElementById('userBadge').textContent = `${member.full_name} (${member.role})`;
+      document.getElementById('capRing').style.setProperty('--pct', pct + '%');
+      document.getElementById('capPct').textContent = pct + '%';
+      document.getElementById('capEarned').textContent = `${earned} / 500 pts`;
+      document.getElementById('capCycle').textContent = `Cycle: ${s.currentCycle || '—'}`;
+      document.getElementById('capRem').textContent = `Remaining: ${s.capRemaining ?? 500} pts`;
+      document.getElementById('availBalance').textContent = `${s.availableBalance ?? 0} pts`;
+      document.getElementById('graceInfo').textContent = `Dec 15 grace bucket: ${s.gracePoints ?? 0} pts`;
+      document.getElementById('eligStatus').textContent = member.eligible ? 'Eligible' : 'Not Eligible';
+      document.getElementById('eligMeta').textContent = `Role: ${member.raw_role || member.role} (${member.role})`;
+
+      openEntry = d.openEntry || null;
+      const clockInBtn = document.getElementById('clockInBtn');
+      const clockOutBtn = document.getElementById('clockOutBtn');
+      if (openEntry) {
+        document.getElementById('clockBanner').textContent = `Active shift: ${openEntry.category} (started ${new Date(openEntry.clock_in_at).toLocaleTimeString()})`;
+        clockInBtn.disabled = true;
+        clockOutBtn.disabled = false;
+      } else {
+        document.getElementById('clockBanner').textContent = 'No active shift.';
+        clockInBtn.disabled = !member.eligible;
+        clockOutBtn.disabled = true;
+      }
+      document.getElementById('logMeetingBtn').disabled = !member.eligible;
+
+      const tbody = document.getElementById('ledgerBody');
+      const rows = d.recentLedger || [];
+      tbody.innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td>${(r.created_at || '').slice(0, 10)}</td>
+          <td>${r.entry_type || ''}</td>
+          <td>${r.points_delta || 0}</td>
+          <td>${r.note || ''}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="4">No ledger entries yet.</td></tr>';
+    }
+
+    function renderCatalog(rewards) {
+      const grid = document.getElementById('catalogGrid');
+      if (!rewards.length) {
+        grid.innerHTML = '<p class="kpi-sub">No active rewards configured.</p>';
+        return;
+      }
+      grid.innerHTML = rewards.map(r => `
+        <div class="tile">
+          <div>
+            <div style="font-weight:700;">${r.name}</div>
+            <div class="kpi-sub">Stock: ${r.stock_qty}</div>
+          </div>
+          <div>
+            <div class="tile-cost">${r.points_cost} pts</div>
+            <button class="btn btn-primary btn-sm" style="margin-top:8px;" data-redeem="${r.reward_id}" ${!member.eligible ? 'disabled' : ''}>Redeem</button>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('[data-redeem]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            await api('redeem', { reward_id: btn.dataset.redeem });
+            showBanner('Redemption requested.', 'ok', 'appBanner');
+            await openView('dashboard');
+          } catch (err) {
+            showBanner(err.message, 'err', 'appBanner');
+          }
+        });
+      });
+    }
+
+    function renderQueue(items) {
+      const tbody = document.getElementById('queueBody');
+      tbody.innerHTML = items.length ? items.map(e => `
+        <tr>
+          <td>${e.member_name}</td>
+          <td>${e.category}</td>
+          <td>${e.hours}</td>
+          <td>${e.note || ''}</td>
+          <td class="row-actions">
+            <button class="btn btn-ok btn-sm" data-review="${e.entry_id}" data-decision="approved">Approve</button>
+            <button class="btn btn-danger btn-sm" data-review="${e.entry_id}" data-decision="rejected">Reject</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="5">No pending entries.</td></tr>';
+
+      tbody.querySelectorAll('[data-review]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            await api('review_entry', { entry_id: btn.dataset.review, decision: btn.dataset.decision });
+            showBanner('Entry ' + btn.dataset.decision + '.', 'ok', 'appBanner');
+            await openView('queue');
+          } catch (err) {
+            showBanner(err.message, 'err', 'appBanner');
+          }
+        });
+      });
+    }
+
+    function renderFulfillment(items) {
+      const tbody = document.getElementById('fulfillBody');
+      tbody.innerHTML = items.length ? items.map(r => `
+        <tr>
+          <td>${r.redemption_id}</td>
+          <td>${r.member_name}</td>
+          <td>${r.reward_id}</td>
+          <td>${r.points_spent}</td>
+          <td>${r.status}</td>
+          <td>
+            ${r.status === 'requested'
+              ? `<button class="btn btn-ok btn-sm" data-fulfill="${r.redemption_id}">Fulfill</button>`
+              : '—'}
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="6">No redemptions.</td></tr>';
+
+      tbody.querySelectorAll('[data-fulfill]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            await api('fulfill_redemption', { redemption_id: btn.dataset.fulfill });
+            showBanner('Order fulfilled.', 'ok', 'appBanner');
+            await openView('fulfillment');
+          } catch (err) {
+            showBanner(err.message, 'err', 'appBanner');
+          }
+        });
+      });
+    }
+
+    function renderRoster(rows) {
+      const tbody = document.getElementById('rosterBody');
+      tbody.innerHTML = rows.length ? rows.map(m => `
+        <tr>
+          <td>${m.member_id}</td>
+          <td>${m.full_name}</td>
+          <td>${m.email}</td>
+          <td>${m.membership_status}</td>
+          <td>${m.is_paid ? 'TRUE' : 'FALSE'}</td>
+          <td>${m.role}</td>
+          <td>${m.active_login ? 'TRUE' : 'FALSE'}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="7">No roster rows.</td></tr>';
+    }
+
+    // Event bindings
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideBanner('authBanner');
+      const btn = document.getElementById('loginBtn');
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      btn.disabled = true;
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'login', email: email, password: password })
+        });
+        const text = await res.text();
+        const data = JSON.parse(text);
+        if (!data.ok) throw new Error(data.error || 'Login failed.');
+
+        token = data.token;
+        member = data.member;
+        sessionStorage.setItem('hfc_token', token);
+        document.getElementById('authView').classList.add('hidden');
+        document.getElementById('appView').classList.remove('hidden');
+        buildNav(member.role);
+        await openView('dashboard');
+      } catch (err) {
+        showBanner(err.message || String(err), 'err', 'authBanner');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => logout());
+
+    document.getElementById('clockInBtn').addEventListener('click', async () => {
+      try {
+        await api('clock_in', {
+          category: document.getElementById('clockCategory').value,
+          note: document.getElementById('clockNote').value.trim()
+        });
+        document.getElementById('clockNote').value = '';
+        showBanner('Clocked in.', 'ok', 'appBanner');
+        await openView('dashboard');
+      } catch (err) {
+        showBanner(err.message, 'err', 'appBanner');
+      }
+    });
+
+    document.getElementById('clockOutBtn').addEventListener('click', async () => {
+      if (!openEntry) return;
+      try {
+        const out = await api('clock_out', { entry_id: openEntry.entry_id });
+        showBanner(`Clocked out (${out.hours}h pending review).`, 'ok', 'appBanner');
+        await openView('dashboard');
+      } catch (err) {
+        showBanner(err.message, 'err', 'appBanner');
+      }
+    });
+
+    document.getElementById('logMeetingBtn').addEventListener('click', async () => {
+      try {
+        await api('log_meeting', { note: document.getElementById('clockNote').value.trim() || 'General Meeting' });
+        document.getElementById('clockNote').value = '';
+        showBanner('Meeting logged for review.', 'ok', 'appBanner');
+        await openView('dashboard');
+      } catch (err) {
+        showBanner(err.message, 'err', 'appBanner');
+      }
+    });
+
+    document.getElementById('genTempPassBtn').addEventListener('click', () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#';
+      let pass = '';
+      for (let i = 0; i < 12; i++) {
+        pass += chars[Math.floor(Math.random() * chars.length)];
+      }
+      document.getElementById('provTempPass').value = pass;
+    });
+
+    document.getElementById('provisionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const out = await api('provision_member', {
+          full_name: document.getElementById('provName').value.trim(),
+          email: document.getElementById('provEmail').value.trim(),
+          role: document.getElementById('provRole').value,
+          membership_status: document.getElementById('provStatus').value,
+          is_paid: false,
+          temp_password: document.getElementById('provTempPass').value
+        });
+        showBanner(`Provisioned ${out.member_id}. Share the temp password out-of-band.`, 'ok', 'appBanner');
+        e.target.reset();
+        await openView('admin');
+      } catch (err) {
+        showBanner(err.message, 'err', 'appBanner');
+      }
+    });
+
+    document.getElementById('runSweepBtn').addEventListener('click', async () => {
+      try {
+        const out = await api('run_dec15_expiry', {});
+        showBanner(`Dec 15 sweep complete (${out.members_swept} members).`, 'ok', 'appBanner');
+      } catch (err) {
+        showBanner(err.message, 'err', 'appBanner');
+      }
+    });
+
+    document.getElementById('pruneSessionsBtn').addEventListener('click', async () => {
+      try {
+        const out = await api('prune_sessions', {});
+        showBanner(`Pruned ${out.deleted} expired sessions.`, 'ok', 'appBanner');
+      } catch (err) {
+        showBanner(err.message, 'err', 'appBanner');
+      }
+    });
+
+    // Startup session restore
+    if (token) {
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      api('dashboard').then(d => {
+        member = d.member;
+        buildNav(member.role);
+        renderDashboard(d);
+        renderCatalog(d.rewards || []);
+      }).catch(err => {
+        logout(err.message || 'Session expired. Please sign in again.');
+      });
+    }
+  </script>
+</body>
+</html>
