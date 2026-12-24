@@ -1,261 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hockessin Fire Company — Volunteer Incentive Portal</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #111827;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #ef4444;
-      --accent-2: #dc2626;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-    }
-    header {
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    header h1 { margin: 0; font-size: 1.1rem; }
-    header small { color: var(--muted); display: block; }
-    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-    .login-card { max-width: 440px; margin: 48px auto; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-    }
-    button {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 7px;
-      border: 0;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover { background: var(--accent-2); }
-    button.secondary { background: #334155; }
-    button.secondary:hover { background: #475569; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-    }
-    .kpi {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-    }
-    .kpi .label { font-size: 0.78rem; color: var(--muted); }
-    .kpi .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
-    th { color: var(--muted); font-weight: 600; }
-    .status { margin-top: 10px; font-size: 0.9rem; color: var(--warn); }
-    .status.ok { color: var(--ok); }
-    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .hidden { display: none !important; }
-    .link-btn {
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 0;
-      text-decoration: underline;
-      font-weight: 500;
-    }
-    .link-btn:hover { background: transparent; color: var(--text); }
-  </style>
+  <title>Hockessin Fire Company — Incentive Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <header>
-    <div>
-      <h1>Hockessin Fire Company — Volunteer Incentive Portal</h1>
-      <small id="headerMeta">SOP Points &amp; Hours Tracker (No Financial Payouts)</small>
-    </div>
-    <div id="headerActions" class="row hidden">
-      <span id="memberBadge" style="font-size:0.88rem;color:var(--muted);"></span>
-      <button type="button" class="secondary" id="btnSignOut" style="margin:0;">Sign out</button>
-    </div>
-  </header>
-
-  <div class="container">
-    <!-- LOGIN VIEW -->
-    <div id="loginView" class="card login-card">
-      <div id="signInBox">
-        <h2 style="margin:0 0 6px;">Member Sign In</h2>
-        <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;">Sign in with your HFC volunteer account.</p>
-        <form id="loginForm">
-          <label for="loginEmail">Email</label>
-          <input id="loginEmail" type="email" autocomplete="email" required />
-          <label for="loginPassword">Password</label>
-          <input id="loginPassword" type="password" autocomplete="current-password" required />
-          <button type="submit" style="width:100%;">Sign in</button>
-        </form>
-        <button type="button" class="link-btn" id="btnShowForgot">Forgot password?</button>
-        <div id="loginStatus" class="status"></div>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+  <!-- LOGIN VIEW -->
+  <main id="loginView" class="flex min-h-screen items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-7 shadow-2xl">
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold tracking-tight text-white">HFC Incentive Portal</h1>
       </div>
 
-      <!-- FORGOT PASSWORD (LOGIN SCREEN) -->
-      <div id="forgotPasswordPanel" class="hidden">
-        <h2 style="margin:0 0 6px;">Reset Password</h2>
-        <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;">
-          Request a 6-digit code by email, then enter your Reset ID, code, and new password.
-        </p>
-
-        <div id="resetStep1">
-          <label for="fpEmail">Account Email</label>
-          <input id="fpEmail" type="email" autocomplete="email" placeholder="name@hockessin19.com" />
-          <button type="button" id="btnSendResetCode" style="width:100%;">Send reset code</button>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-sm font-medium text-slate-300">Email</label>
+          <input id="loginEmail" type="email" required autocomplete="username"
+            class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none" />
         </div>
-
-        <div id="resetStep2" class="hidden" style="margin-top:12px;">
-          <label for="fpResetId">Reset ID</label>
-          <input id="fpResetId" type="text" placeholder="RST-xxxxxxxx" />
-          <label for="fpCode">6-Digit Code</label>
-          <input id="fpCode" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
-          <label for="fpNewPassword">New Password (10+ chars)</label>
-          <input id="fpNewPassword" type="password" autocomplete="new-password" />
-          <button type="button" id="btnConfirmReset" style="width:100%;">Set new password</button>
+        <div>
+          <div class="flex items-center justify-between">
+            <label for="loginPassword" class="block text-sm font-medium text-slate-300">Password</label>
+            <button type="button" id="forgotPasswordBtn" class="text-xs text-red-400 hover:underline">
+              Forgot password?
+            </button>
+          </div>
+          <input id="loginPassword" type="password" required autocomplete="current-password"
+            class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none" />
         </div>
+        <button type="submit"
+          class="w-full rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-500">
+          Sign in
+        </button>
+        <p id="loginMsg" class="text-sm text-red-400 min-h-[1.25rem]"></p>
+      </form>
 
-        <div id="fpStatus" class="status"></div>
-        <button type="button" class="link-btn" id="btnBackToLogin">Back to sign in</button>
+      <div id="forgotPasswordPanel" class="hidden space-y-4">
+        <div class="rounded-lg border border-slate-700 bg-slate-950/70 p-4 text-sm text-slate-300">
+          Password resets are handled by an administrator. Please email
+          <a href="mailto:memebership@hockessin19.com" class="font-medium text-red-400 underline">memebership@hockessin19.com</a>
+          for assistance.
+        </div>
+        <button type="button" id="backToLoginBtn"
+          class="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-700">
+          Back to sign in
+        </button>
       </div>
     </div>
+  </main>
 
-    <!-- APP VIEW -->
-    <div id="appView" class="hidden">
-      <div class="nav-tabs">
-        <button type="button" class="secondary" data-tab="tabDashboard" style="margin:0;">Dashboard</button>
-        <button type="button" class="secondary" data-tab="tabAccount" style="margin:0;">Account &amp; Password</button>
-        <button type="button" class="secondary hidden" id="navOwnerTab" data-tab="tabOwner" style="margin:0;">Owner Admin</button>
+  <!-- PORTAL VIEW -->
+  <div id="portalView" class="hidden min-h-screen">
+    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+        <div>
+          <span class="text-lg font-bold text-white">HFC Incentive Portal</span>
+          <span id="memberBadge" class="ml-2 rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-300"></span>
+        </div>
+        <nav class="flex flex-wrap items-center gap-2 text-sm">
+          <button data-tab="dashboard" class="nav-btn rounded-lg bg-slate-800 px-3 py-1.5 font-medium text-white">Dashboard</button>
+          <button data-tab="rewards" class="nav-btn rounded-lg px-3 py-1.5 text-slate-300 hover:bg-slate-800">Rewards</button>
+          <button data-tab="account" class="nav-btn rounded-lg px-3 py-1.5 text-slate-300 hover:bg-slate-800">Account</button>
+          <button data-tab="admin" id="adminTabBtn" class="nav-btn hidden rounded-lg px-3 py-1.5 text-amber-300 hover:bg-slate-800">Owner Admin</button>
+          <button id="logoutBtn" class="rounded-lg border border-slate-700 px-3 py-1.5 text-slate-300 hover:bg-slate-800">Sign out</button>
+        </nav>
       </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl space-y-6 p-4">
+      <div id="toast" class="hidden rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-emerald-300"></div>
 
       <!-- DASHBOARD TAB -->
-      <section id="tabDashboard" class="card">
-        <div class="grid" id="kpiGrid">
-          <div class="kpi"><div class="label">Available Points</div><div class="val" id="kpiBalance">0</div></div>
-          <div class="kpi"><div class="label">Cycle Earned / Cap</div><div class="val" id="kpiCycleCap">0 / 500</div></div>
-          <div class="kpi"><div class="label">Points Earned (All)</div><div class="val" id="kpiEarned">0</div></div>
-          <div class="kpi"><div class="label">Points Redeemed</div><div class="val" id="kpiSpent">0</div></div>
-          <div class="kpi"><div class="label">Cycle Hours</div><div class="val" id="kpiCycleHours">0</div></div>
-          <div class="kpi"><div class="label">Pending Hours</div><div class="val" id="kpiPendingHours">0</div></div>
-          <div class="kpi"><div class="label">Total Hours</div><div class="val" id="kpiTotalHours">0</div></div>
-        </div>
-
-        <div class="card" style="margin-top:16px;background:var(--panel-2);">
-          <h3 style="margin:0 0 8px;">Shift &amp; Meeting Tracker</h3>
-          <div id="openShiftBanner" style="color:var(--muted);margin-bottom:8px;">No open shift.</div>
-          <div class="row">
-            <select id="shiftCategory" style="max-width:220px;">
-              <option value="operational">Operational</option>
-              <option value="training">Training</option>
-              <option value="detail">Detail</option>
-            </select>
-            <input id="shiftNote" type="text" placeholder="Optional note" style="max-width:280px;" />
-            <button type="button" id="btnClockIn" style="margin:0;">Clock In</button>
-            <button type="button" id="btnClockOut" class="hidden" style="margin:0;">Clock Out</button>
-            <button type="button" id="btnLogMeeting" class="secondary" style="margin:0;">Log Meeting (1 hr)</button>
+      <section id="tab-dashboard" class="space-y-6">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
+            <div class="text-xs text-slate-400">Available Balance</div>
+            <div id="kpiBalance" class="mt-1 text-2xl font-bold text-white">0</div>
           </div>
-          <div id="shiftStatus" class="status"></div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
+            <div class="text-xs text-slate-400">Cycle Earned / Cap</div>
+            <div id="kpiCap" class="mt-1 text-2xl font-bold text-white">0 / 500</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
+            <div class="text-xs text-slate-400">Cycle Hours</div>
+            <div id="kpiHours" class="mt-1 text-2xl font-bold text-white">0</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
+            <div class="text-xs text-slate-400">Pending Hours</div>
+            <div id="kpiPending" class="mt-1 text-2xl font-bold text-amber-300">0</div>
+          </div>
         </div>
 
-        <h3>Recent Shifts</h3>
-        <table>
-          <thead>
-            <tr><th>Date</th><th>Category</th><th>Hours</th><th>Est. Pts</th><th>Status</th><th>Note</th></tr>
-          </thead>
-          <tbody id="recentTimeBody"></tbody>
-        </table>
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 space-y-4">
+            <h2 class="text-base font-semibold text-white">Time Tracker</h2>
+            <div id="openShiftBanner" class="hidden rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-200"></div>
+            <div class="flex flex-wrap gap-2">
+              <select id="shiftCategory" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white">
+                <option value="operational">Operational</option>
+                <option value="administrative">Administrative</option>
+                <option value="auxiliary">Auxiliary</option>
+              </select>
+              <input id="shiftNote" type="text" placeholder="Shift / detail note"
+                class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+              <button id="clockInBtn" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500">Clock In</button>
+              <button id="clockOutBtn" class="hidden rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500">Clock Out</button>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-slate-800">
+              <input id="meetingNote" type="text" placeholder="Meeting name (e.g., Monthly Business Meeting)"
+                class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+              <button id="logMeetingBtn" class="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Log Meeting</button>
+            </div>
+          </div>
 
-        <h3 style="margin-top:20px;">Rewards Catalog</h3>
-        <table>
-          <thead>
-            <tr><th>Reward</th><th>Cost</th><th>Stock</th><th>Action</th></tr>
-          </thead>
-          <tbody id="rewardsBody"></tbody>
-        </table>
+          <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+            <h2 class="mb-3 text-base font-semibold text-white">Recent Ledger</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-800 text-xs text-slate-400">
+                  <tr><th class="py-2">Type</th><th class="py-2">Points</th><th class="py-2">Note</th></tr>
+                </thead>
+                <tbody id="ledgerBody" class="divide-y divide-slate-800/70"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- ACCOUNT & CHANGE PASSWORD TAB -->
-      <section id="tabAccount" class="card hidden" style="max-width:520px;">
-        <h2 style="margin:0 0 8px;">Account &amp; Password</h2>
-        <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;">
-          Changing your password revokes all active sessions and signs you out.
-        </p>
-        <form id="changePasswordForm">
-          <label for="cpCurrent">Current Password</label>
-          <input id="cpCurrent" type="password" autocomplete="current-password" required />
-          <label for="cpNew">New Password (10+ chars)</label>
-          <input id="cpNew" type="password" autocomplete="new-password" required />
-          <button type="submit">Update password</button>
-        </form>
-        <div id="cpStatus" class="status"></div>
+      <!-- REWARDS TAB -->
+      <section id="tab-rewards" class="hidden">
+        <div id="rewardsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <!-- ACCOUNT TAB -->
+      <section id="tab-account" class="hidden max-w-lg">
+        <div class="rounded-xl border border-slate-800 bg-slate-900 p-6 space-y-4">
+          <h2 class="text-lg font-semibold text-white">Change Password</h2>
+          <form id="changePasswordForm" class="space-y-3">
+            <div>
+              <label class="block text-sm text-slate-300">Current Password</label>
+              <input id="currentPassword" type="password" required
+                class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-sm text-slate-300">New Password (10+ chars)</label>
+              <input id="newPassword" type="password" minlength="10" required
+                class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+            </div>
+            <button type="submit" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500">
+              Update Password
+            </button>
+          </form>
+        </div>
       </section>
 
       <!-- OWNER ADMIN TAB -->
-      <section id="tabOwner" class="card hidden">
-        <h2 style="margin:0 0 8px;">Owner Administration</h2>
-        <div class="row">
-          <button type="button" id="btnLoadQueue" style="margin:0;">Load Pending Hours</button>
-          <button type="button" id="btnLoadRoster" class="secondary" style="margin:0;">Load Roster</button>
+      <section id="tab-admin" class="hidden space-y-6">
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+            <h2 class="mb-3 text-base font-semibold text-white">Pending Time Approvals</h2>
+            <div id="queueList" class="space-y-2 text-sm"></div>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+            <h2 class="mb-3 text-base font-semibold text-white">Provision / Reset Member Password</h2>
+            <form id="provisionForm" class="grid gap-3 sm:grid-cols-2">
+              <input id="provName" type="text" placeholder="Full Name" required class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+              <input id="provEmail" type="email" placeholder="Email" required class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+              <input id="provPassword" type="password" minlength="10" placeholder="Password (10+ chars)" required class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+              <select id="provRole" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white">
+                <option value="operational">operational</option>
+                <option value="administrative">administrative</option>
+                <option value="auxiliary">auxiliary</option>
+                <option value="blended">blended</option>
+                <option value="owner">owner</option>
+              </select>
+              <button type="submit" class="sm:col-span-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500">
+                Save Member / Reset Password
+              </button>
+            </form>
+          </div>
         </div>
-        <div id="ownerStatus" class="status"></div>
-        <table>
-          <thead>
-            <tr><th>Member</th><th>Category</th><th>Hours</th><th>Note</th><th>Actions</th></tr>
-          </thead>
-          <tbody id="queueBody"></tbody>
-        </table>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+          <h2 class="mb-3 text-base font-semibold text-white">Roster</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="border-b border-slate-800 text-xs text-slate-400">
+                <tr><th class="py-2">ID</th><th class="py-2">Name</th><th class="py-2">Email</th><th class="py-2">Role</th><th class="py-2">Active</th></tr>
+              </thead>
+              <tbody id="rosterBody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
-    </div>
+    </main>
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxIFx7UG8jktjDVTjnTPLNQv4cjzpEr3AalKaD3Bw3VrhtB2ksNtNGS9QSxlSjAZ7nd/exec';
-    let currentOpenEntry = null;
-    let currentMember = null;
+    let state = { token: '', member: null, openEntry: null };
 
-    function getToken() { return localStorage.getItem('hfc_token') || ''; }
-    function setToken(t) {
-      if (t) localStorage.setItem('hfc_token', t);
-      else localStorage.removeItem('hfc_token');
-    }
+    const el = (id) => document.getElementById(id);
+    const showToast = (msg, isErr = false) => {
+      const t = el('toast');
+      t.textContent = msg;
+      t.className = `rounded-lg border px-4 py-2.5 text-sm ${isErr ? 'border-red-500/50 bg-red-950/60 text-red-200' : 'border-emerald-500/40 bg-emerald-950/50 text-emerald-200'}`;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 4000);
+    };
 
-    async function postApi(payload) {
+    async function api(payload) {
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -264,252 +221,234 @@
       return res.json();
     }
 
-    function showLoginView(message) {
-      setToken('');
-      currentMember = null;
-      document.getElementById('appView').classList.add('hidden');
-      document.getElementById('headerActions').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
-      document.getElementById('signInBox').classList.remove('hidden');
-      document.getElementById('forgotPasswordPanel').classList.add('hidden');
-      const status = document.getElementById('loginStatus');
-      status.textContent = message || '';
-      status.classList.remove('ok');
+    function setAuthenticatedView(isAuth) {
+      el('loginView').classList.toggle('hidden', isAuth);
+      el('portalView').classList.toggle('hidden', !isAuth);
     }
 
-    function showAppView() {
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('appView').classList.remove('hidden');
-      document.getElementById('headerActions').classList.remove('hidden');
-    }
-
-    function switchTab(tabId) {
-      ['tabDashboard', 'tabAccount', 'tabOwner'].forEach(id => {
-        document.getElementById(id).classList.toggle('hidden', id !== tabId);
+    function switchTab(tab) {
+      document.querySelectorAll('[id^="tab-"]').forEach((sec) => sec.classList.add('hidden'));
+      el(`tab-${tab}`)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('bg-slate-800', active);
+        btn.classList.toggle('text-white', active);
       });
+      if (tab === 'admin' && state.member?.is_owner) loadAdmin();
     }
 
-    async function loadDashboard() {
-      const token = getToken();
-      if (!token) return showLoginView('');
+    el('forgotPasswordBtn').addEventListener('click', () => {
+      el('loginForm').classList.add('hidden');
+      el('forgotPasswordPanel').classList.remove('hidden');
+      el('loginMsg').textContent = '';
+    });
 
-      const data = await postApi({ action: 'dashboard', token });
-      if (!data.ok) {
-        return showLoginView(data.error || 'Session revoked or expired.');
-      }
+    el('backToLoginBtn').addEventListener('click', () => {
+      el('forgotPasswordPanel').classList.add('hidden');
+      el('loginForm').classList.remove('hidden');
+    });
 
-      currentMember = data.member;
-      showAppView();
-      document.getElementById('memberBadge').textContent =
-        `${data.member.full_name} (${data.member.role})`;
-      document.getElementById('navOwnerTab').classList.toggle('hidden', !data.member.is_owner);
-
-      const s = data.summary || {};
-      document.getElementById('kpiBalance').textContent = s.availableBalance ?? 0;
-      document.getElementById('kpiCycleCap').textContent = `${s.cycleEarned ?? 0} / ${s.annualCap ?? 500}`;
-      document.getElementById('kpiEarned').textContent = s.totalPointsEarned ?? 0;
-      document.getElementById('kpiSpent').textContent = s.pointsSpent ?? 0;
-      document.getElementById('kpiCycleHours').textContent = s.cycleHours ?? 0;
-      document.getElementById('kpiPendingHours').textContent = s.pendingHours ?? 0;
-      document.getElementById('kpiTotalHours').textContent = s.totalHours ?? 0;
-
-      currentOpenEntry = data.openEntry;
-      const banner = document.getElementById('openShiftBanner');
-      const btnIn = document.getElementById('btnClockIn');
-      const btnOut = document.getElementById('btnClockOut');
-      if (currentOpenEntry) {
-        banner.textContent = `Open ${currentOpenEntry.category} shift since ${currentOpenEntry.clock_in_at}`;
-        btnIn.classList.add('hidden');
-        btnOut.classList.remove('hidden');
-      } else {
-        banner.textContent = 'No open shift.';
-        btnIn.classList.remove('hidden');
-        btnOut.classList.add('hidden');
-      }
-
-      const timeBody = document.getElementById('recentTimeBody');
-      timeBody.innerHTML = (data.recentTime || []).map(r => `
-        <tr>
-          <td>${r.date || ''}</td>
-          <td>${r.category || ''}</td>
-          <td>${r.hours ?? 0}</td>
-          <td>${r.estimated_points ?? 0}</td>
-          <td>${r.status || ''}</td>
-          <td>${r.note || ''}</td>
-        </tr>
-      `).join('') || '<tr><td colspan="6">No completed shifts yet.</td></tr>';
-
-      const rewardsBody = document.getElementById('rewardsBody');
-      rewardsBody.innerHTML = (data.rewards || []).map(rw => `
-        <tr>
-          <td>${rw.name}</td>
-          <td>${rw.points_cost}</td>
-          <td>${rw.stock_qty}</td>
-          <td><button type="button" style="margin:0;" onclick="redeemReward('${rw.reward_id}')">Redeem</button></td>
-        </tr>
-      `).join('') || '<tr><td colspan="4">No active rewards.</td></tr>';
-    }
-
-    async function redeemReward(rewardId) {
-      const data = await postApi({ action: 'redeem', token: getToken(), reward_id: rewardId });
-      const st = document.getElementById('shiftStatus');
-      st.textContent = data.ok ? `Redeemed (${data.redemption_id}).` : (data.error || 'Redemption failed.');
-      st.classList.toggle('ok', !!data.ok);
-      if (data.ok) loadDashboard();
-    }
-
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    el('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim();
-      const password = document.getElementById('loginPassword').value;
-      const st = document.getElementById('loginStatus');
-      st.textContent = 'Signing in...';
-      st.classList.remove('ok');
-
-      const data = await postApi({ action: 'login', email, password });
+      el('loginMsg').textContent = '';
+      const data = await api({
+        action: 'login',
+        email: el('loginEmail').value.trim(),
+        password: el('loginPassword').value
+      });
       if (!data.ok) {
-        st.textContent = data.error || 'Sign in failed.';
+        el('loginMsg').textContent = data.error || 'Sign in failed.';
         return;
       }
-      setToken(data.token);
+      state.token = data.token;
+      state.member = data.member;
+      sessionStorage.setItem('hfc_token', data.token);
+      setAuthenticatedView(true);
       await loadDashboard();
     });
 
-    document.getElementById('btnShowForgot').addEventListener('click', () => {
-      document.getElementById('signInBox').classList.add('hidden');
-      document.getElementById('forgotPasswordPanel').classList.remove('hidden');
-      document.getElementById('fpEmail').value = document.getElementById('loginEmail').value.trim();
-      document.getElementById('fpStatus').textContent = '';
+    el('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('hfc_token');
+      state = { token: '', member: null, openEntry: null };
+      setAuthenticatedView(false);
     });
 
-    document.getElementById('btnBackToLogin').addEventListener('click', () => {
-      document.getElementById('forgotPasswordPanel').classList.add('hidden');
-      document.getElementById('signInBox').classList.remove('hidden');
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    document.getElementById('btnSendResetCode').addEventListener('click', async () => {
-      const email = document.getElementById('fpEmail').value.trim();
-      const st = document.getElementById('fpStatus');
-      st.textContent = 'Sending code...';
-      try {
-        const data = await postApi({ action: 'request_password_reset', email });
-        st.textContent = data.message || data.error || 'Request sent.';
-        st.classList.toggle('ok', !!data.ok);
-        if (data.ok) document.getElementById('resetStep2').classList.remove('hidden');
-      } catch (err) {
-        st.textContent = 'Network error sending code. Check deployment access and console.';
-        st.classList.remove('ok');
-      }
-    });
-
-    document.getElementById('btnConfirmReset').addEventListener('click', async () => {
-      const email = document.getElementById('fpEmail').value.trim();
-      const reset_id = document.getElementById('fpResetId').value.trim();
-      const code = document.getElementById('fpCode').value.trim();
-      const new_password = document.getElementById('fpNewPassword').value;
-      const st = document.getElementById('fpStatus');
-
-      const data = await postApi({ action: 'confirm_password_reset', email, reset_id, code, new_password });
-      st.textContent = data.message || data.error || 'Reset failed.';
-      st.classList.toggle('ok', !!data.ok);
-      if (data.ok) {
-        setToken('');
-        document.getElementById('resetStep2').classList.add('hidden');
-        document.getElementById('loginEmail').value = email;
-        document.getElementById('loginPassword').value = '';
-      }
-    });
-
-    document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const current_password = document.getElementById('cpCurrent').value;
-      const new_password = document.getElementById('cpNew').value;
-      const st = document.getElementById('cpStatus');
-
-      const data = await postApi({
-        action: 'change_password',
-        token: getToken(),
-        current_password,
-        new_password
-      });
+    async function loadDashboard() {
+      const data = await api({ action: 'dashboard', token: state.token });
       if (!data.ok) {
-        st.textContent = data.error || 'Could not update password.';
-        st.classList.remove('ok');
+        showToast(data.error || 'Session expired.', true);
+        el('logoutBtn').click();
         return;
       }
-      document.getElementById('changePasswordForm').reset();
-      showLoginView('Password updated. Please sign in with your new password.');
-    });
+      state.member = data.member;
+      state.openEntry = data.openEntry;
 
-    document.getElementById('btnClockIn').addEventListener('click', async () => {
-      const category = document.getElementById('shiftCategory').value;
-      const note = document.getElementById('shiftNote').value.trim();
-      const data = await postApi({ action: 'clock_in', token: getToken(), category, note });
-      const st = document.getElementById('shiftStatus');
-      st.textContent = data.ok ? `Clocked in (${data.entry_id}).` : (data.error || 'Clock in failed.');
-      st.classList.toggle('ok', !!data.ok);
-      if (data.ok) loadDashboard();
-    });
+      el('memberBadge').textContent = `${data.member.full_name} · ${data.member.role}`;
+      el('adminTabBtn').classList.toggle('hidden', !data.member.is_owner);
 
-    document.getElementById('btnClockOut').addEventListener('click', async () => {
-      if (!currentOpenEntry) return;
-      const data = await postApi({ action: 'clock_out', token: getToken(), entry_id: currentOpenEntry.entry_id });
-      const st = document.getElementById('shiftStatus');
-      st.textContent = data.ok
-        ? `Clocked out: ${data.hours} hrs (~${data.estimated_points} pts pending approval).`
-        : (data.error || 'Clock out failed.');
-      st.classList.toggle('ok', !!data.ok);
-      if (data.ok) loadDashboard();
-    });
+      el('kpiBalance').textContent = data.summary.availableBalance;
+      el('kpiCap').textContent = `${data.summary.cycleEarned} / ${data.summary.annualCap}`;
+      el('kpiHours').textContent = data.summary.cycleHours;
+      el('kpiPending').textContent = data.summary.pendingHours;
 
-    document.getElementById('btnLogMeeting').addEventListener('click', async () => {
-      const note = document.getElementById('shiftNote').value.trim() || 'General Meeting';
-      const data = await postApi({ action: 'log_meeting', token: getToken(), note });
-      const st = document.getElementById('shiftStatus');
-      st.textContent = data.ok ? `Meeting logged (${data.entry_id}).` : (data.error || 'Failed.');
-      st.classList.toggle('ok', !!data.ok);
-      if (data.ok) loadDashboard();
-    });
+      if (data.openEntry) {
+        el('openShiftBanner').textContent = `Open ${data.openEntry.category} shift since ${new Date(data.openEntry.clock_in_at).toLocaleTimeString()}`;
+        el('openShiftBanner').classList.remove('hidden');
+        el('clockInBtn').classList.add('hidden');
+        el('clockOutBtn').classList.remove('hidden');
+      } else {
+        el('openShiftBanner').classList.add('hidden');
+        el('clockInBtn').classList.remove('hidden');
+        el('clockOutBtn').classList.add('hidden');
+      }
 
-    document.getElementById('btnLoadQueue').addEventListener('click', async () => {
-      const data = await postApi({ action: 'queue', token: getToken() });
-      const st = document.getElementById('ownerStatus');
-      if (!data.ok) { st.textContent = data.error; return; }
-      st.textContent = `Pending entries: ${(data.pending || []).length}`;
-      document.getElementById('queueBody').innerHTML = (data.pending || []).map(p => `
+      el('ledgerBody').innerHTML = (data.recentLedger || []).map((r) => `
         <tr>
-          <td>${p.member_name}</td>
-          <td>${p.category}</td>
-          <td>${p.hours}</td>
-          <td>${p.note}</td>
-          <td>
-            <button type="button" style="margin:0 4px 0 0;" onclick="reviewEntry('${p.entry_id}','approved')">Approve</button>
-            <button type="button" class="secondary" style="margin:0;" onclick="reviewEntry('${p.entry_id}','rejected')">Reject</button>
-          </td>
+          <td class="py-2 text-slate-300">${r.entry_type}</td>
+          <td class="py-2 font-semibold ${r.points_delta >= 0 ? 'text-emerald-400' : 'text-red-400'}">${r.points_delta}</td>
+          <td class="py-2 text-slate-400">${r.note || ''}</td>
         </tr>
-      `).join('') || '<tr><td colspan="5">No pending entries.</td></tr>';
-    });
+      `).join('');
 
-    async function reviewEntry(entryId, decision) {
-      const data = await postApi({ action: 'review_entry', token: getToken(), entry_id: entryId, decision });
-      document.getElementById('ownerStatus').textContent = data.ok ? `Marked ${decision}.` : data.error;
-      document.getElementById('btnLoadQueue').click();
-      loadDashboard();
+      el('rewardsGrid').innerHTML = (data.rewards || []).map((rw) => `
+        <div class="rounded-xl border border-slate-800 bg-slate-900 p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="font-semibold text-white">${rw.name}</div>
+            <div class="mt-1 text-sm text-slate-400">${rw.points_cost} pts · Stock: ${rw.stock_qty}</div>
+          </div>
+          <button onclick="redeemReward('${rw.reward_id}')" ${rw.stock_qty <= 0 ? 'disabled' : ''}
+            class="rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-500 disabled:opacity-40">
+            Redeem
+          </button>
+        </div>
+      `).join('');
     }
 
-    document.getElementById('btnLoadRoster').addEventListener('click', async () => {
-      const data = await postApi({ action: 'admin_roster', token: getToken() });
-      const st = document.getElementById('ownerStatus');
-      st.textContent = data.ok ? `Roster loaded: ${(data.roster || []).length} members.` : data.error;
+    el('clockInBtn').addEventListener('click', async () => {
+      const res = await api({
+        action: 'clock_in',
+        token: state.token,
+        category: el('shiftCategory').value,
+        note: el('shiftNote').value.trim()
+      });
+      if (!res.ok) return showToast(res.error, true);
+      el('shiftNote').value = '';
+      showToast('Clocked in.');
+      loadDashboard();
     });
 
-    document.querySelectorAll('[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    el('clockOutBtn').addEventListener('click', async () => {
+      if (!state.openEntry) return;
+      const res = await api({
+        action: 'clock_out',
+        token: state.token,
+        entry_id: state.openEntry.entry_id
+      });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(`Clocked out (${res.hours} hrs · ~${res.estimated_points} pts pending).`);
+      loadDashboard();
     });
 
-    document.getElementById('btnSignOut').addEventListener('click', () => showLoginView('Signed out.'));
+    el('logMeetingBtn').addEventListener('click', async () => {
+      const res = await api({
+        action: 'log_meeting',
+        token: state.token,
+        note: el('meetingNote').value.trim()
+      });
+      if (!res.ok) return showToast(res.error, true);
+      el('meetingNote').value = '';
+      showToast('Meeting logged for approval.');
+      loadDashboard();
+    });
 
-    loadDashboard();
+    window.redeemReward = async (rewardId) => {
+      const res = await api({ action: 'redeem', token: state.token, reward_id: rewardId });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(`Redeemed (${res.redemption_id}).`);
+      loadDashboard();
+    };
+
+    el('changePasswordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await api({
+        action: 'change_password',
+        token: state.token,
+        current_password: el('currentPassword').value,
+        new_password: el('newPassword').value
+      });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(res.message || 'Password updated.');
+      el('logoutBtn').click();
+    });
+
+    async function loadAdmin() {
+      const [qRes, rRes] = await Promise.all([
+        api({ action: 'queue', token: state.token }),
+        api({ action: 'admin_roster', token: state.token })
+      ]);
+      if (qRes.ok) {
+        el('queueList').innerHTML = (qRes.pending || []).length
+          ? qRes.pending.map((p) => `
+              <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950 p-3">
+                <div>
+                  <div class="font-medium text-white">${p.member_name} · ${p.hours} hrs</div>
+                  <div class="text-xs text-slate-400">${p.category} — ${p.note}</div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="reviewEntry('${p.entry_id}','approved')" class="rounded bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white">Approve</button>
+                  <button onclick="reviewEntry('${p.entry_id}','rejected')" class="rounded bg-red-600 px-2.5 py-1 text-xs font-semibold text-white">Reject</button>
+                </div>
+              </div>
+            `).join('')
+          : '<div class="text-slate-400">No pending entries.</div>';
+      }
+      if (rRes.ok) {
+        el('rosterBody').innerHTML = (rRes.roster || []).map((m) => `
+          <tr>
+            <td class="py-2 text-slate-400">${m.member_id}</td>
+            <td class="py-2 text-white">${m.full_name}</td>
+            <td class="py-2 text-slate-300">${m.email}</td>
+            <td class="py-2 text-amber-300">${m.role}</td>
+            <td class="py-2">${m.active_login ? 'Yes' : 'No'}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    window.reviewEntry = async (entryId, decision) => {
+      const res = await api({ action: 'review_entry', token: state.token, entry_id: entryId, decision });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(`Entry ${decision}.`);
+      loadAdmin();
+      loadDashboard();
+    };
+
+    el('provisionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await api({
+        action: 'provision_member',
+        token: state.token,
+        full_name: el('provName').value.trim(),
+        email: el('provEmail').value.trim(),
+        temp_password: el('provPassword').value,
+        role: el('provRole').value
+      });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(res.updated ? `Updated ${res.member_id} and reset password.` : `Created ${res.member_id}.`);
+      el('provisionForm').reset();
+      loadAdmin();
+    });
+
+    const savedToken = sessionStorage.getItem('hfc_token');
+    if (savedToken) {
+      state.token = savedToken;
+      setAuthenticatedView(true);
+      loadDashboard();
+    }
   </script>
 </body>
 </html>
