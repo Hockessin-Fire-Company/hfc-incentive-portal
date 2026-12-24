@@ -283,8 +283,8 @@
     <main class="container">
       <div id="appBanner" class="banner hidden"></div>
 
-      <!-- DASHBOARD -->
-      <div id="view-dashboard" class="view">
+      <!-- DASHowner -->
+      <div id="view-dashowner" class="view">
         <div class="grid-3">
           <div class="card">
             <div class="kpi-label">Annual Cap Progress</div>
@@ -389,7 +389,7 @@
         </div>
       </div>
 
-      <!-- BOARD ADMIN -->
+      <!-- owner ADMIN -->
       <div id="view-admin" class="view hidden">
         <div class="grid-2">
           <div class="card">
@@ -460,7 +460,7 @@
     let token = sessionStorage.getItem('hfc_token') || '';
     let member = null;
     let openEntry = null;
-    let currentView = 'dashboard';
+    let currentView = 'dashowner';
 
     function showBanner(msg, type, targetId) {
       const el = document.getElementById(targetId || 'appBanner');
@@ -508,11 +508,11 @@
 
     function buildNav(role) {
       const tabs = [
-        { id: 'dashboard', label: 'Dashboard', roles: ['member', 'committee', 'fulfillment', 'board'] },
-        { id: 'catalog', label: 'Catalog', roles: ['member', 'committee', 'fulfillment', 'board'] },
-        { id: 'queue', label: 'Review Queue', roles: ['committee', 'board'] },
-        { id: 'fulfillment', label: 'Fulfillment', roles: ['fulfillment', 'board'] },
-        { id: 'admin', label: 'Board Admin', roles: ['board'] }
+        { id: 'dashowner', label: 'Dashowner', roles: ['member', 'committee', 'fulfillment', 'owner'] },
+        { id: 'catalog', label: 'Catalog', roles: ['member', 'committee', 'fulfillment', 'owner'] },
+        { id: 'queue', label: 'Review Queue', roles: ['committee', 'owner'] },
+        { id: 'fulfillment', label: 'Fulfillment', roles: ['fulfillment', 'owner'] },
+        { id: 'admin', label: 'owner Admin', roles: ['owner'] }
       ];
       const nav = document.getElementById('navPills');
       nav.innerHTML = '';
@@ -537,10 +537,10 @@
       hideBanner('appBanner');
 
       try {
-        if (viewName === 'dashboard' || viewName === 'catalog') {
-          const d = await api('dashboard');
+        if (viewName === 'dashowner' || viewName === 'catalog') {
+          const d = await api('dashowner');
           member = d.member;
-          renderDashboard(d);
+          renderDashowner(d);
           renderCatalog(d.rewards || []);
         } else if (viewName === 'queue') {
           const q = await api('queue');
@@ -561,7 +561,7 @@
       }
     }
 
-    function renderDashboard(d) {
+    function renderDashowner(d) {
       const s = d.summary || {};
       const earned = Number(s.cycleEarned || 0);
       const pct = Math.min(100, Math.round((earned / 500) * 100));
@@ -627,7 +627,7 @@
           try {
             await api('redeem', { reward_id: btn.dataset.redeem });
             showBanner('Redemption requested.', 'ok', 'appBanner');
-            await openView('dashboard');
+            await openView('dashowner');
           } catch (err) {
             showBanner(err.message, 'err', 'appBanner');
           }
@@ -731,7 +731,7 @@
         document.getElementById('authView').classList.add('hidden');
         document.getElementById('appView').classList.remove('hidden');
         buildNav(member.role);
-        await openView('dashboard');
+        await openView('dashowner');
       } catch (err) {
         showBanner(err.message || String(err), 'err', 'authBanner');
       } finally {
@@ -749,7 +749,7 @@
         });
         document.getElementById('clockNote').value = '';
         showBanner('Clocked in.', 'ok', 'appBanner');
-        await openView('dashboard');
+        await openView('dashowner');
       } catch (err) {
         showBanner(err.message, 'err', 'appBanner');
       }
@@ -760,7 +760,7 @@
       try {
         const out = await api('clock_out', { entry_id: openEntry.entry_id });
         showBanner(`Clocked out (${out.hours}h pending review).`, 'ok', 'appBanner');
-        await openView('dashboard');
+        await openView('dashowner');
       } catch (err) {
         showBanner(err.message, 'err', 'appBanner');
       }
@@ -771,7 +771,7 @@
         await api('log_meeting', { note: document.getElementById('clockNote').value.trim() || 'General Meeting' });
         document.getElementById('clockNote').value = '';
         showBanner('Meeting logged for review.', 'ok', 'appBanner');
-        await openView('dashboard');
+        await openView('dashowner');
       } catch (err) {
         showBanner(err.message, 'err', 'appBanner');
       }
@@ -826,10 +826,10 @@
     if (token) {
       document.getElementById('authView').classList.add('hidden');
       document.getElementById('appView').classList.remove('hidden');
-      api('dashboard').then(d => {
+      api('dashowner').then(d => {
         member = d.member;
         buildNav(member.role);
-        renderDashboard(d);
+        renderDashowner(d);
         renderCatalog(d.rewards || []);
       }).catch(err => {
         logout(err.message || 'Session expired. Please sign in again.');
