@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#1e293b" />
+  <title>Hockessin Fire Co. — Volunteer Incentive</title>
+  <style>
+    :root {
+      --navy: #1e293b;
+      --navy-2: #0f172a;
+      --crimson: #b91c1c;
+      --crimson-dark: #991b1b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-ink: #92400e;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+
+    /* Auth screen */
+    .auth-wrap {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(160deg, var(--navy-2), var(--navy));
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 45px rgba(0,0,0,.28);
+    }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .crest {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--crimson); color: #fff; font-weight: 800;
+      display: grid; place-items: center; font-size: 13px; letter-spacing: .04em;
+      flex: 0 0 auto;
+    }
+    .auth-card h1 { margin: 0; font-size: 17px; }
+    .auth-card p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .field { margin-top: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border); font: inherit; font-size: 14px; background: #fff; color: var(--ink);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 9px; padding: 11px 14px; font: inherit; font-size: 13px;
+      font-weight: 700; cursor: pointer; transition: opacity .15s, background .15s;
+    }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-crimson { background: var(--crimson); color: #fff; }
+    .btn-crimson:hover { background: var(--crimson-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-ghost { background: #f8fafc; color: var(--ink); border: 1px solid var(--border); }
+    .btn-ok { background: var(--ok); color: #fff; }
+
+    /* App Shell: Mobile default, Tablet/Desktop sidebar at >= 900px */
+    .shell { min-height: 100dvh; display: flex; flex-direction: column; }
+    .mobile-top {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .mobile-top .title { font-size: 12px; font-weight: 800; letter-spacing: .04em; line-height: 1.25; }
+    .mobile-sub {
+      background: var(--navy); color: #e2e8f0; padding: 8px 16px;
+      font-size: 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .sidebar { display: none; }
+    .content { flex: 1; padding: 16px 16px 88px; max-width: 1180px; width: 100%; margin: 0 auto; }
+
+    @media (min-width: 900px) {
+      .shell { flex-direction: row; }
+      .mobile-top, .mobile-sub, .bottom-nav { display: none !important; }
+      .sidebar {
+        display: flex; flex-direction: column; width: 236px; flex: 0 0 236px;
+        background: var(--navy); color: #f8fafc; padding: 20px 14px;
+        position: sticky; top: 0; height: 100dvh;
+      }
+      .sidebar .brand-box { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .sidebar .crest { width: 56px; height: 56px; border-radius: 14px; font-size: 16px; }
+      .sidebar .sb-title { font-size: 12px; font-weight: 800; letter-spacing: .05em; }
+      .sidebar .sb-user { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+      .nav-list { margin-top: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+      .nav-btn {
+        width: 100%; text-align: left; background: transparent; color: #cbd5e1;
+        border: none; border-radius: 9px; padding: 10px 12px; font: inherit; font-size: 13px;
+        font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px;
+      }
+      .nav-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
+      .nav-btn.active { background: rgba(255,255,255,.14); color: #fff; }
+      .content { padding: 24px 28px 40px; }
+    }
+
+    .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+    .page-head h2 { margin: 0; font-size: 22px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1.05fr 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 800; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--crimson); margin-bottom: 8px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .wallet-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .pts-big { font-size: 36px; font-weight: 800; line-height: 1; }
+    .pts-big span { font-size: 16px; color: var(--muted); font-weight: 600; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .bar { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .bar > i { display: block; height: 100%; background: var(--crimson); border-radius: 999px; }
+
+    .ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 13px; font-weight: 800;
+      background: conic-gradient(var(--crimson) var(--pct, 0%), #e2e8f0 0);
+      position: relative; flex: 0 0 auto;
+    }
+    .ring::before {
+      content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff;
+    }
+    .ring span { position: relative; z-index: 1; }
+
+    .callout {
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      background: var(--warn-bg); border: 1px solid var(--warn-border);
+      color: var(--warn-ink); font-size: 12px; font-weight: 500;
+    }
+    .status-line { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .pill {
+      background: #f8fafc; border: 1px solid var(--border); color: var(--ink);
+      border-radius: 9px; padding: 8px 10px; font-size: 12px; font-weight: 600;
+      text-align: center; cursor: pointer;
+    }
+    .pill.active { border-color: var(--crimson); background: #fef2f2; color: var(--crimson-dark); }
+    .pill.wide { grid-column: 1 / -1; }
+    .foot-note { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+    /* Merch Catalog Tiles */
+    .catalog-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    }
+    @media (min-width: 720px) { .catalog-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1060px) { .catalog-grid { grid-template-columns: repeat(6, 1fr); } }
+    .tile {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 10px;
+      text-align: center; background: #fff; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 8px;
+    }
+    .tile-art {
+      height: 78px; border-radius: 9px; background: #f8fafc;
+      display: grid; place-items: center; font-size: 28px;
+    }
+    .tile-name { font-size: 12px; font-weight: 700; line-height: 1.25; }
+    .tile-cost { font-size: 11px; color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+
+    .banner {
+      padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 600;
+    }
+    .banner.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .banner.err { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav button {
+      background: none; border: none; color: var(--muted); font: inherit;
+      font-size: 10px; font-weight: 700; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; padding: 4px 8px; cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--crimson); }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand-row">
+        <div class="crest">HFC</div>
+        <div>
+          <h1>Hockessin Fire Co.</h1>
+          <p>Volunteer Incentive Portal • Active Non-Paid Members</p>
+        </div>
+      </div>
+      <div id="authBanner" class="banner err hidden" style="margin-top:14px;"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" required autocomplete="username" placeholder="member@hockessin19.com" />
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div class="field">
+          <button class="btn btn-crimson" type="submit" style="width:100%;">Sign In</button>
+        </div>
+      </form>
+      <p class="foot-note" style="text-align:center;margin-top:14px;">
+        1 pt = $1.00 budget baseline • 500 pt annual cap • Oct–Oct cycle • No rollover
+      </p>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <section id="appView" class="shell hidden">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="crest">HFC</div>
+        <div>
+          <div class="sb-title">HOCKESSIN FIRE CO. • VIP</div>
+          <div class="sb-user" id="sbUser">Loading…</div>
+        </div>
+      </div>
+      <nav class="nav-list" id="sidebarNav"></nav>
+      <button class="nav-btn" id="logoutSide" style="margin-top:auto;">Sign Out</button>
+    </aside>
+
+    <div class="mobile-top">
+      <div class="brand-row">
+        <div class="crest" style="width:32px;height:32px;font-size:11px;">HFC</div>
+        <div class="title">HOCKESSIN FIRE CO. •<br>VOLUNTEER INCENTIVE</div>
+      </div>
+      <button class="btn btn-ghost" id="logoutMob" style="padding:6px 10px;font-size:12px;">Sign Out</button>
+    </div>
+    <div class="mobile-sub">
+      <span id="mobUser">Loading…</span>
+      <span id="mobCycle">Oct–Oct</span>
+    </div>
+
+    <main class="content">
+      <div class="page-head">
+        <h2 id="pageTitle">Dashboard</h2>
+        <span class="meta" id="cycleLabel" style="margin:0;"></span>
+      </div>
+      <div id="banner" class="banner hidden"></div>
+
+      <!-- DASHBOARD -->
+      <div id="view-dashboard" class="view">
+        <div class="grid-2">
+          <div class="card">
+            <div class="eyebrow">Points Wallet</div>
+            <div class="wallet-row">
+              <div>
+                <div class="pts-big"><span id="ptsBalance" style="font-size:36px;color:var(--ink);">0</span> <span>PTS</span></div>
+                <div class="meta" id="capMeta">0 of 500 Pt Cap (500 pts remaining)</div>
+              </div>
+              <div class="ring" id="capRing" style="--pct:0%;"><span id="capPct">0%</span></div>
+            </div>
+            <div class="bar"><i id="capBar" style="width:0%;"></i></div>
+            <div class="meta">Annual Cycle: October–October • No Rollover</div>
+            <div class="callout" id="graceBanner">
+              October hours post in November • Grace points in bucket: <strong id="gracePts">0</strong> (expires Dec 15)
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="eyebrow">Clock In / Out</div>
+            <div class="status-line" id="dutyStatus">Status: Off Duty</div>
+            <div class="pill-grid" id="categoryPills">
+              <button type="button" class="pill active" data-cat="operational">Operational (1 pt/hr)</button>
+              <button type="button" class="pill" data-cat="training">Training (3 pts/hr)</button>
+              <button type="button" class="pill" data-cat="admin">Admin (1 pt/hr)</button>
+              <button type="button" class="pill" data-cat="auxiliary">Auxiliary (2 pts/hr)</button>
+              <button type="button" class="pill wide" data-cat="general_meeting">General Meeting (5 pts flat)</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input id="shiftNote" placeholder="Optional shift or drill note…" />
+            </div>
+            <div id="clockActions"></div>
+            <div class="foot-note">Membership Committee approval required • No self-approval</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">Rewards Catalog</div>
+          <div class="catalog-grid" id="catalogGrid"></div>
+        </div>
+      </div>
+
+      <!-- CLOCK / HISTORY -->
+      <div id="view-history" class="view hidden">
+        <div class="card">
+          <div class="eyebrow">Recent Point Ledger</div>
+          <div style="overflow:auto;">
+            <table>
+              <thead><tr><th>Type</th><th>Points</th><th>Cycle</th><th>Note</th></tr></thead>
+              <tbody id="ledgerTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMITTEE APPROVALS -->
+      <div id="view-queue" class="view hidden">
+        <div class="card">
+          <div class="eyebrow">Pending Time Entries</div>
+          <div style="overflow:auto;">
