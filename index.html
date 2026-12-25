@@ -86,7 +86,7 @@
   </main>
 
   <!-- PORTAL VIEW -->
-  <div id="portalView" class="hidden min-h-screen w-full max-w-full overflow-x-hidden md:flex">
+  <div id="portalView" style="display:none" class="hidden min-h-screen w-full max-w-full overflow-x-hidden md:flex">
     <!-- DESKTOP SIDEBAR -->
     <aside class="hidden w-60 shrink-0 flex-col bg-[#131d2e] text-white md:flex">
       <div class="flex flex-col items-center border-b border-white/15 px-5 py-6 text-center">
@@ -223,6 +223,7 @@
                         <span id="ringPct" class="text-sm font-black text-white">0%</span>
                       </span>
                     </div>
+                    <span id="ringCapLabel" class="text-[11px] font-extrabold text-white">0/500</span>
                   </div>
                 </div>
 
@@ -596,8 +597,15 @@
     }
 
     function setAuthenticatedView(isAuth) {
-      el('loginView').classList.toggle('hidden', isAuth);
-      el('portalView').classList.toggle('hidden', !isAuth);
+      const loginView = el('loginView');
+      const portalView = el('portalView');
+      loginView.classList.toggle('hidden', isAuth);
+      loginView.style.display = isAuth ? 'none' : '';
+      portalView.classList.toggle('hidden', !isAuth);
+      portalView.style.display = isAuth ? '' : 'none';
+      if (!isAuth) {
+        window.scrollTo(0, 0);
+      }
     }
 
     function formatElapsed(ms) {
@@ -1025,6 +1033,7 @@
       el('kpiCapLine').textContent = isCapped
         ? `${cap}/${cap} yearly limit`
         : `${formatPts(earned)} of ${cap} yearly limit`;
+      el('ringCapLabel').textContent = `${formatPts(earned)}/${cap}`;
       el('capBar').style.width = `${pct}%`;
       el('ringPct').textContent = `${pct}%`;
       el('ringWrap').style.background = `conic-gradient(#ffffff ${pct * 3.6}deg, rgba(255,255,255,0.28) 0deg)`;
