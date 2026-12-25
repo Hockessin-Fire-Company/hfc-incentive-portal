@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Hockessin Fire Co. — Volunteer Incentive</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .mobile-bottom-nav {
+      padding-bottom: calc(0.625rem + env(safe-area-inset-bottom));
+    }
+    .portal-main-pad {
+      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-[#f4f5f7] text-slate-900 antialiased">
   <!-- LOGIN VIEW -->
@@ -96,7 +104,7 @@
     </aside>
 
     <!-- MAIN COLUMN -->
-    <div class="flex min-w-0 flex-1 flex-col pb-20 md:pb-8">
+    <div class="portal-main-pad flex min-w-0 flex-1 flex-col md:pb-8">
       <!-- MOBILE HEADER -->
       <header class="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 md:hidden">
         <div class="flex items-center gap-2.5">
@@ -107,8 +115,8 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button data-tab="account" class="nav-btn rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700">Account</button>
-          <button id="mobileLogoutBtn" class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700">Out</button>
+          <button data-tab="account" class="nav-btn whitespace-nowrap rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700">Account</button>
+          <button id="mobileLogoutBtn" class="whitespace-nowrap rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-800 ring-1 ring-slate-300">Sign out</button>
         </div>
       </header>
 
@@ -162,15 +170,15 @@
             </div>
 
             <!-- CLOCK IN / OUT CARD -->
-            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6">
               <div>
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Clock In / Out</span>
                   <span id="liveTimerBadge" class="hidden rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">00:00:00</span>
                 </div>
-                <div id="trackerStatusLine" class="mt-1 text-xs font-medium text-slate-500">Status: Off Duty</div>
+                <div id="trackerStatusLine" class="mt-1 min-h-[1rem] text-xs font-medium text-slate-500"></div>
 
-                <div id="openShiftBanner" class="hidden mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900"></div>
+                <div id="openShiftBanner" class="mt-3 hidden rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900"></div>
 
                 <div id="activityChips" class="mt-3 flex flex-wrap gap-2">
                   <button type="button" data-cat="fire_ems_staffing" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Fire/EMS Staffing</button>
@@ -233,7 +241,7 @@
 
         <!-- HISTORY & LEDGER TAB -->
         <section id="tab-history" class="hidden space-y-4">
-          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+          <div class="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">History &amp; Ledger</h2>
               <select id="historyActivityFilter" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
@@ -275,7 +283,7 @@
 
         <!-- ACCOUNT TAB -->
         <section id="tab-account" class="hidden max-w-lg">
-          <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+          <div class="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 class="text-base font-bold text-slate-900">Change Password</h2>
             <form id="changePasswordForm" class="space-y-3">
               <div>
@@ -318,7 +326,7 @@
                   <option value="blended">blended</option>
                   <option value="owner">owner</option>
                 </select>
-                <button type="submit" class="sm:col-span-2 rounded-lg bg-[#131d2e] px-4 py-2 text-sm font-bold text-white hover:bg-[#1e2c44]">
+                <button type="submit" class="rounded-lg bg-[#131d2e] px-4 py-2 text-sm font-bold text-white hover:bg-[#1e2c44] sm:col-span-2">
                   Save Member / Reset Password
                 </button>
               </form>
@@ -348,10 +356,10 @@
     </div>
 
     <!-- MOBILE BOTTOM NAV -->
-    <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden">
-      <button data-tab="dashboard" class="nav-btn flex flex-col items-center py-2.5 text-[11px] font-semibold text-[#b91c1c]">Home</button>
-      <button data-tab="rewards" class="nav-btn flex flex-col items-center py-2.5 text-[11px] font-medium text-slate-600">Rewards</button>
-      <button data-tab="history" class="nav-btn flex flex-col items-center py-2.5 text-[11px] font-medium text-slate-600">History</button>
+    <nav class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 gap-2 border-t border-slate-300 bg-white px-3 pt-2.5 shadow-[0_-6px_20px_rgba(15,23,42,0.12)] md:hidden">
+      <button data-tab="dashboard" class="nav-btn flex items-center justify-center rounded-xl bg-[#b91c1c] py-3 text-xs font-bold text-white">Home</button>
+      <button data-tab="rewards" class="nav-btn flex items-center justify-center rounded-xl bg-slate-100 py-3 text-xs font-semibold text-slate-800 ring-1 ring-slate-200">Rewards</button>
+      <button data-tab="history" class="nav-btn flex items-center justify-center rounded-xl bg-slate-100 py-3 text-xs font-semibold text-slate-800 ring-1 ring-slate-200">History</button>
     </nav>
   </div>
 
@@ -484,9 +492,7 @@
         el('openShiftBanner').textContent = `Active ${label} shift since ${new Date(state.openEntry.clock_in_at).toLocaleTimeString()}`;
         el('openShiftBanner').classList.remove('hidden');
       } else {
-        el('trackerStatusLine').textContent = isMeeting
-          ? `Status: ${formatActivity(cat)} selected (flat log, no timer)`
-          : 'Status: Off Duty';
+        el('trackerStatusLine').textContent = '';
         el('openShiftBanner').classList.add('hidden');
       }
       syncChips();
@@ -564,11 +570,16 @@
         btn.classList.toggle('bg-white/10', active);
         btn.classList.toggle('text-white', active);
       });
-      document.querySelectorAll('nav.fixed .nav-btn').forEach((btn) => {
+      document.querySelectorAll('.mobile-bottom-nav .nav-btn').forEach((btn) => {
         const active = btn.dataset.tab === tab;
-        btn.classList.toggle('text-[#b91c1c]', active);
-        btn.classList.toggle('font-semibold', active);
-        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('bg-[#b91c1c]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('bg-slate-100', !active);
+        btn.classList.toggle('text-slate-800', !active);
+        btn.classList.toggle('font-semibold', !active);
+        btn.classList.toggle('ring-1', !active);
+        btn.classList.toggle('ring-slate-200', !active);
       });
       if (tab === 'history') renderHistoryTable();
       if (tab === 'admin' && state.member?.is_owner) loadAdmin();
