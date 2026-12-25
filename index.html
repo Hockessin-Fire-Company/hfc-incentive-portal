@@ -241,25 +241,49 @@
         <section id="tab-history" class="hidden space-y-4">
           <div class="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">History &amp; Ledger</h2>
-              <select id="historyActivityFilter" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
-                <option value="all">All Activities</option>
-                <option value="fire_ems_staffing">Fire/EMS Staffing</option>
-                <option value="training">Training</option>
-                <option value="admin">Admin</option>
-                <option value="auxiliary">Auxiliary</option>
-                <option value="general_meeting">General Meeting</option>
-                <option value="board_meeting">Board Meeting</option>
-                <option value="company_meeting">Company Meeting</option>
-                <option value="redemption">Redemption</option>
-              </select>
+              <div>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">History &amp; Ledger</h2>
+                <p id="historySummaryLine" class="mt-0.5 text-xs text-slate-500">0 entries · 0 hrs · 0 pts</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="historyMonthFilter" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
+                  <option value="all">All Months</option>
+                </select>
+                <select id="historyActivityFilter" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
+                  <option value="all">All Activities</option>
+                  <option value="fire_ems_staffing">Fire/EMS Staffing</option>
+                  <option value="training">Training</option>
+                  <option value="admin">Admin</option>
+                  <option value="auxiliary">Auxiliary</option>
+                  <option value="general_meeting">General Meeting</option>
+                  <option value="board_meeting">Board Meeting</option>
+                  <option value="company_meeting">Company Meeting</option>
+                  <option value="redemption">Redemption</option>
+                </select>
+                <select id="historyStatusFilter" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
+                  <option value="all">All Statuses</option>
+                  <option value="approved">Approved</option>
+                  <option value="pending">Pending</option>
+                  <option value="posted">Posted</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- HOURS PER MONTH SUMMARY -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700">Hours per Month</span>
+                <button type="button" id="clearHistoryFiltersBtn" class="text-xs font-semibold text-[#b91c1c] hover:underline">Reset filters</button>
+              </div>
+              <div id="monthlyHoursGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"></div>
             </div>
 
             <div class="flex flex-wrap gap-2" id="historyFilterChips">
               <button type="button" data-filter="all" class="hist-filter rounded-full bg-[#131d2e] px-3 py-1 text-xs font-semibold text-white">All</button>
-              <button type="button" data-filter="time" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Shifts &amp; Meetings</button>
               <button type="button" data-filter="approved" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Approved</button>
               <button type="button" data-filter="pending" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Pending</button>
+              <button type="button" data-filter="rejected" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Rejected</button>
               <button type="button" data-filter="redemption" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Redemptions</button>
             </div>
 
@@ -391,7 +415,9 @@
       history: [],
       roster: [],
       historyFilter: 'all',
+      historyMonth: 'all',
       historyActivity: 'all',
+      historyStatus: 'all',
       rewardsKey: '',
       timerInterval: null
     };
@@ -431,10 +457,30 @@
       account: 'Account'
     };
 
-    function formatDate(val) {
-      if (!val) return '—';
+    function parseDateSafe(val) {
+      if (!val) return null;
       const d = new Date(val);
-      if (isNaN(d.getTime())) return String(val);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function getMonthKey(val) {
+      const d = parseDateSafe(val);
+      if (!d) return '';
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      return `${y}-${m}`;
+    }
+
+    function formatMonthLabel(key) {
+      if (!key || !/^\d{4}-\d{2}$/.test(key)) return key || 'Unknown';
+      const [y, m] = key.split('-').map(Number);
+      const d = new Date(y, m - 1, 1);
+      return d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+    }
+
+    function formatDate(val) {
+      const d = parseDateSafe(val);
+      if (!d) return val ? String(val) : '—';
       return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
@@ -526,6 +572,100 @@
       return '<span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">Pending</span>';
     }
 
+    function syncMonthFilterOptions() {
+      const sel = el('historyMonthFilter');
+      if (!sel) return;
+      const months = Array.from(new Set(
+        (state.history || []).map((row) => getMonthKey(row.date)).filter(Boolean)
+      )).sort((a, b) => b.localeCompare(a));
+
+      if (state.historyMonth !== 'all' && !months.includes(state.historyMonth)) {
+        state.historyMonth = 'all';
+      }
+
+      sel.innerHTML = '<option value="all">All Months</option>' + months.map((m) => (
+        `<option value="${m}">${formatMonthLabel(m)}</option>`
+      )).join('');
+      sel.value = state.historyMonth;
+    }
+
+    function syncHistoryChipStyles() {
+      document.querySelectorAll('.hist-filter').forEach((b) => {
+        const active = b.dataset.filter === state.historyFilter;
+        b.className = active
+          ? 'hist-filter rounded-full bg-[#131d2e] px-3 py-1 text-xs font-semibold text-white'
+          : 'hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700';
+      });
+    }
+
+    function matchesActivityFilter(row) {
+      if (state.historyActivity === 'all') return true;
+      const act = String(row.activity || '').toLowerCase().replace(/[\s/]+/g, '_');
+      if (state.historyActivity === 'fire_ems_staffing') {
+        return act === 'fire_ems_staffing' || act === 'operational';
+      }
+      return act.indexOf(state.historyActivity) !== -1;
+    }
+
+    function matchesStatusFilter(row) {
+      const st = String(row.status || '').toLowerCase();
+      if (state.historyStatus !== 'all' && st !== state.historyStatus) return false;
+      if (state.historyFilter === 'approved') return st === 'approved';
+      if (state.historyFilter === 'pending') return st === 'pending';
+      if (state.historyFilter === 'rejected') return st === 'rejected';
+      return true;
+    }
+
+    function matchesKindFilter(row) {
+      const kind = String(row.kind || '').toLowerCase();
+      const act = String(row.activity || '').toLowerCase().replace(/[\s/]+/g, '_');
+      if (state.historyFilter === 'redemption') return act.indexOf('redemption') !== -1 || kind === 'redemption';
+      return true;
+    }
+
+    function renderMonthlyHours(rowsForMonthSummary) {
+      const grid = el('monthlyHoursGrid');
+      if (!grid) return;
+      const totals = new Map();
+      (rowsForMonthSummary || []).forEach((row) => {
+        const mk = getMonthKey(row.date);
+        if (!mk) return;
+        const hrs = Number(row.hours || 0);
+        if (!Number.isFinite(hrs) || hrs <= 0) return;
+        totals.set(mk, (totals.get(mk) || 0) + hrs);
+      });
+
+      const entries = Array.from(totals.entries()).sort((a, b) => b[0].localeCompare(a[0]));
+      if (!entries.length) {
+        grid.innerHTML = '<div class="col-span-full text-xs text-slate-500">No logged hours for the current activity/status filters.</div>';
+        return;
+      }
+
+      grid.innerHTML = entries.map(([mk, hrs]) => {
+        const selected = state.historyMonth === mk;
+        const formattedHrs = Number.isInteger(hrs) ? String(hrs) : hrs.toFixed(2).replace(/\.?0+$/, '');
+        return `
+          <button type="button" data-month="${mk}" class="month-card flex flex-col items-start rounded-lg border px-3 py-2 text-left transition ${
+            selected
+              ? 'border-[#b91c1c] bg-rose-50 text-[#991b1b]'
+              : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
+          }">
+            <span class="text-[11px] font-semibold uppercase tracking-wide ${selected ? 'text-[#b91c1c]' : 'text-slate-500'}">${formatMonthLabel(mk)}</span>
+            <span class="mt-0.5 text-base font-black">${formattedHrs} hrs</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.month-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const mk = card.dataset.month;
+          state.historyMonth = state.historyMonth === mk ? 'all' : mk;
+          el('historyMonthFilter').value = state.historyMonth;
+          renderHistoryTable();
+        });
+      });
+    }
+
     function renderHistoryTable() {
       const isOwner = Boolean(state.member?.is_owner);
       el('historyHeadRow').innerHTML = `
@@ -537,24 +677,21 @@
         ${isOwner ? '<th class="py-2">Approved By</th>' : ''}
       `;
 
-      const filtered = (state.history || []).filter((row) => {
-        const act = String(row.activity || '').toLowerCase().replace(/[\s/]+/g, '_');
-        const st = String(row.status || '').toLowerCase();
-        const kind = String(row.kind || '').toLowerCase();
+      const baseRows = (state.history || []).filter((row) => (
+        matchesActivityFilter(row) && matchesStatusFilter(row) && matchesKindFilter(row)
+      ));
 
-        if (state.historyActivity !== 'all') {
-          if (state.historyActivity === 'fire_ems_staffing') {
-            if (act !== 'fire_ems_staffing' && act !== 'operational') return false;
-          } else if (act.indexOf(state.historyActivity) === -1) {
-            return false;
-          }
-        }
-        if (state.historyFilter === 'time') return kind === 'time';
-        if (state.historyFilter === 'approved') return st === 'approved';
-        if (state.historyFilter === 'pending') return st === 'pending';
-        if (state.historyFilter === 'redemption') return act.indexOf('redemption') !== -1;
-        return true;
-      });
+      renderMonthlyHours(baseRows);
+
+      const filtered = state.historyMonth === 'all'
+        ? baseRows
+        : baseRows.filter((row) => getMonthKey(row.date) === state.historyMonth);
+
+      const totalHrs = filtered.reduce((sum, r) => sum + (Number(r.hours) > 0 ? Number(r.hours) : 0), 0);
+      const totalPts = filtered.reduce((sum, r) => sum + (Number.isFinite(Number(r.points)) ? Number(r.points) : 0), 0);
+      const hrsText = Number.isInteger(totalHrs) ? String(totalHrs) : totalHrs.toFixed(2).replace(/\.?0+$/, '');
+      const ptsText = totalPts > 0 ? `+${totalPts}` : `${totalPts}`;
+      el('historySummaryLine').textContent = `${filtered.length} entries · ${hrsText} hrs · ${ptsText} pts`;
 
       const colSpan = isOwner ? 6 : 5;
       el('historyBody').innerHTML = filtered.length
@@ -601,7 +738,10 @@
         btn.classList.toggle('ring-1', !active);
         btn.classList.toggle('ring-slate-200', !active);
       });
-      if (tab === 'history') renderHistoryTable();
+      if (tab === 'history') {
+        syncMonthFilterOptions();
+        renderHistoryTable();
+      }
       if (tab === 'admin' && state.member?.is_owner) loadAdmin();
     }
 
@@ -626,18 +766,35 @@
     document.querySelectorAll('.hist-filter').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.historyFilter = btn.dataset.filter;
-        document.querySelectorAll('.hist-filter').forEach((b) => {
-          const active = b.dataset.filter === state.historyFilter;
-          b.className = active
-            ? 'hist-filter rounded-full bg-[#131d2e] px-3 py-1 text-xs font-semibold text-white'
-            : 'hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700';
-        });
+        syncHistoryChipStyles();
         renderHistoryTable();
       });
     });
 
+    el('historyMonthFilter').addEventListener('change', (e) => {
+      state.historyMonth = e.target.value;
+      renderHistoryTable();
+    });
+
     el('historyActivityFilter').addEventListener('change', (e) => {
       state.historyActivity = e.target.value;
+      renderHistoryTable();
+    });
+
+    el('historyStatusFilter').addEventListener('change', (e) => {
+      state.historyStatus = e.target.value;
+      renderHistoryTable();
+    });
+
+    el('clearHistoryFiltersBtn').addEventListener('click', () => {
+      state.historyFilter = 'all';
+      state.historyMonth = 'all';
+      state.historyActivity = 'all';
+      state.historyStatus = 'all';
+      el('historyMonthFilter').value = 'all';
+      el('historyActivityFilter').value = 'all';
+      el('historyStatusFilter').value = 'all';
+      syncHistoryChipStyles();
       renderHistoryTable();
     });
 
@@ -659,7 +816,7 @@
     const handleLogout = () => {
       if (state.timerInterval) clearInterval(state.timerInterval);
       sessionStorage.removeItem('hfc_token');
-      state = { token: '', member: null, openEntry: null, balance: 0, history: [], roster: [], historyFilter: 'all', historyActivity: 'all', rewardsKey: '', timerInterval: null };
+      state = { token: '', member: null, openEntry: null, balance: 0, history: [], roster: [], historyFilter: 'all', historyMonth: 'all', historyActivity: 'all', historyStatus: 'all', rewardsKey: '', timerInterval: null };
       setAuthenticatedView(false);
     };
     el('logoutBtn').addEventListener('click', handleLogout);
@@ -748,6 +905,7 @@
       el('kpiPending').textContent = data.summary.pendingHours;
 
       syncTrackerControls();
+      syncMonthFilterOptions();
       renderHistoryTable();
 
       const rewards = (data.rewards || []).filter((rw) => {
