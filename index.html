@@ -961,9 +961,8 @@
       el('mobileAdminBtn').classList.toggle('hidden', !data.member.is_owner);
 
       const cap = Number(data.summary.annualCap || 500);
-      const rawEarned = Number(data.summary.cycleEarned ?? state.balance ?? 0);
-      const clampedEarned = cap > 0 ? Math.min(cap, Math.max(0, rawEarned)) : Math.max(0, rawEarned);
-      const pct = cap > 0 ? Math.min(100, Math.round((clampedEarned / cap) * 100)) : 0;
+      const currentPts = Math.max(0, Number(state.balance || 0));
+      const pct = cap > 0 ? Math.min(100, Math.round((currentPts / cap) * 100)) : 0;
       const formatPts = (val) => Number(Number(val || 0).toFixed(2)).toString();
 
       el('kpiBalance').textContent = formatPts(state.balance);
