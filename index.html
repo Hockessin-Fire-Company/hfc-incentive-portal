@@ -1041,8 +1041,18 @@
             return isPending && pts > 0 ? sum + pts : sum;
           }, 0);
 
+      const isCapped = cap > 0 && earned >= cap;
+      const remainingCap = cap > 0 ? Math.max(0, cap - earned) : Infinity;
+      const eligiblePendingPts = cap > 0 ? Math.min(pendingPts, remainingCap) : pendingPts;
+
       el('kpiBalance').textContent = formatPts(state.balance);
-      el('kpiPendingPoints').textContent = `${formatPts(pendingPts)} pts pending`;
+      if (!isCapped) {
+        el('kpiPendingPoints').textContent = `${formatPts(eligiblePendingPts)} pts pending`;
+      } else if (pendingPts > 0) {
+        el('kpiPendingPoints').textContent = `0 pts eligible · ${formatPts(pendingPts)} pending (cap reached)`;
+      } else {
+        el('kpiPendingPoints').textContent = '0 pts pending';
+      }
       el('rewardsBalance').textContent = formatPts(state.balance);
       el('ringCapLabel').textContent = `${formatPts(cappedEarned)}/${cap}`;
       el('capBar').style.width = `${pct}%`;
