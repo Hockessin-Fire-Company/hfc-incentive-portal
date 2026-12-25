@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Hockessin Fire Co. — Volunteer Incentive</title>
+  <title>Hockessin Fire Co. — Volunteer Hours Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .mobile-bottom-nav {
@@ -22,7 +22,7 @@
         <img src="./HFC.png" alt="Hockessin Fire Co. logo" class="h-12 w-12 shrink-0 object-contain" />
         <div>
           <h1 class="text-lg font-extrabold tracking-tight text-slate-900">Hockessin Fire Co.</h1>
-          <p class="text-xs font-semibold uppercase tracking-wider text-[#b91c1c]">Volunteer Incentive</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#b91c1c]">Volunteer Hours Portal</p>
         </div>
       </div>
 
@@ -42,8 +42,8 @@
           <input id="loginPassword" type="password" required autocomplete="current-password"
             class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#b91c1c] focus:outline-none" />
         </div>
-        <button type="submit"
-          class="w-full rounded-lg bg-[#b91c1c] px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#991b1b]">
+        <button id="loginSubmitBtn" type="submit"
+          class="w-full rounded-lg bg-[#b91c1c] px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#991b1b] disabled:cursor-not-allowed disabled:opacity-50">
           Sign In
         </button>
         <p id="loginMsg" class="min-h-[1.25rem] text-sm text-rose-600"></p>
@@ -52,7 +52,7 @@
       <div id="forgotPasswordPanel" class="hidden space-y-4">
         <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
           Password resets are handled by an administrator. Please email
-          <a href="mailto:memebership@hockessin19.com" class="font-semibold text-[#b91c1c] underline">memebership@hockessin19.com</a>
+          <a href="mailto:membership@hockessin19.com" class="font-semibold text-[#b91c1c] underline">membership@hockessin19.com</a>
           for assistance.
         </div>
         <button type="button" id="backToLoginBtn"
@@ -70,7 +70,7 @@
       <div class="flex flex-col items-center border-b border-white/10 px-5 py-6 text-center">
         <img src="./HFC.png" alt="Hockessin Fire Co. logo" class="h-16 w-16 object-contain drop-shadow-[0_0_6px_rgba(255,255,255,0.22)]" />
         <div class="mt-3 text-xs font-bold uppercase tracking-widest text-white">Hockessin Fire Co.</div>
-        <div class="text-[11px] font-medium text-slate-400">Volunteer Incentive</div>
+        <div class="text-[11px] font-medium text-slate-400">Volunteer Hours Portal</div>
       </div>
 
       <nav class="flex-1 space-y-1 p-3 text-sm">
@@ -107,7 +107,7 @@
           <img src="./HFC.png" alt="Hockessin Fire Co. logo" class="h-9 w-9 shrink-0 object-contain" />
           <div class="leading-tight">
             <div class="text-xs font-extrabold uppercase tracking-wide text-slate-900">Hockessin Fire Co.</div>
-            <div class="text-[11px] text-slate-500">Volunteer Incentive</div>
+            <div class="text-[11px] text-slate-500">Volunteer Hours Portal</div>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -118,7 +118,7 @@
 
       <!-- DESKTOP TOP BAR -->
       <header class="hidden items-center justify-between border-b border-slate-200 bg-white px-6 py-4 md:flex">
-        <h1 id="pageTitle" class="text-xl font-bold text-slate-900">Dashboard</h1>
+        <h1 id="pageTitle" class="text-xl font-bold text-slate-900">Volunteer Hours Portal</h1>
         <div id="mobileMemberSub" class="text-xs font-medium text-slate-500"></div>
       </header>
 
@@ -166,13 +166,13 @@
               </div>
 
               <div>
-                <button id="clockInBtn" class="w-full rounded-lg bg-[#b91c1c] px-4 py-3 text-sm font-bold uppercase tracking-wider text-white hover:bg-[#991b1b]">
+                <button id="clockInBtn" class="w-full rounded-lg bg-[#b91c1c] px-4 py-3 text-sm font-bold uppercase tracking-wider text-white hover:bg-[#991b1b] disabled:cursor-not-allowed disabled:opacity-50">
                   Clock In
                 </button>
-                <button id="logMeetingBtn" class="hidden w-full rounded-lg bg-[#131d2e] px-4 py-3 text-sm font-bold uppercase tracking-wider text-white hover:bg-[#1e2c44]">
+                <button id="logMeetingBtn" class="hidden w-full rounded-lg bg-[#131d2e] px-4 py-3 text-sm font-bold uppercase tracking-wider text-white hover:bg-[#1e2c44] disabled:cursor-not-allowed disabled:opacity-50">
                   Log Meeting
                 </button>
-                <button id="clockOutBtn" class="hidden w-full rounded-lg bg-amber-500 px-4 py-3 text-sm font-bold uppercase tracking-wider text-slate-950 hover:bg-amber-400">
+                <button id="clockOutBtn" class="hidden w-full rounded-lg bg-amber-500 px-4 py-3 text-sm font-bold uppercase tracking-wider text-slate-950 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50">
                   Clock Out
                 </button>
                 <p class="mt-2 text-center text-[11px] text-slate-500">Approval Required for Time Submissions</p>
@@ -331,7 +331,7 @@
                 <input id="newPassword" type="password" minlength="10" required
                   class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900" />
               </div>
-              <button type="submit" class="rounded-lg bg-[#b91c1c] px-4 py-2 text-sm font-bold text-white hover:bg-[#991b1b]">
+              <button type="submit" class="rounded-lg bg-[#b91c1c] px-4 py-2 text-sm font-bold text-white hover:bg-[#991b1b] disabled:cursor-not-allowed disabled:opacity-50">
                 Update Password
               </button>
             </form>
@@ -362,7 +362,7 @@
                     <option value="blended">blended</option>
                     <option value="owner">owner</option>
                   </select>
-                  <button type="submit" class="rounded-lg bg-[#131d2e] px-4 py-2 text-sm font-bold text-white hover:bg-[#1e2c44] sm:col-span-2">
+                  <button type="submit" class="rounded-lg bg-[#131d2e] px-4 py-2 text-sm font-bold text-white hover:bg-[#1e2c44] disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-2">
                     Provision Member
                   </button>
                 </form>
@@ -379,7 +379,7 @@
                     <option value="true">Keep login active</option>
                     <option value="false">Disable login</option>
                   </select>
-                  <button type="submit" class="rounded-lg bg-[#b91c1c] px-4 py-2 text-sm font-bold text-white hover:bg-[#991b1b] sm:col-span-2">
+                  <button type="submit" class="rounded-lg bg-[#b91c1c] px-4 py-2 text-sm font-bold text-white hover:bg-[#991b1b] disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-2">
                     Reset Member Password
                   </button>
                 </form>
@@ -419,6 +419,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxIFx7UG8jktjDVTjnTPLNQv4cjzpEr3AalKaD3Bw3VrhtB2ksNtNGS9QSxlSjAZ7nd/exec';
+    const ROSTER_CACHE_TTL_MS = 60000;
     let state = {
       token: '',
       member: null,
@@ -426,6 +427,9 @@
       balance: 0,
       history: [],
       roster: [],
+      rosterLoadedAt: 0,
+      dashboardDirty: false,
+      busyAction: false,
       historyFilter: 'all',
       historyMonth: 'all',
       historyActivity: 'all',
@@ -462,7 +466,7 @@
     };
 
     const PAGE_TITLES = {
-      dashboard: 'Dashboard',
+      dashboard: 'Volunteer Hours Portal',
       rewards: 'Rewards Catalog',
       history: 'History & Ledger',
       admin: 'Approvals Queue',
@@ -593,6 +597,13 @@
       }
       syncChips();
       syncLiveTimer();
+    }
+
+    function setTrackerBusy(busy) {
+      state.busyAction = busy;
+      el('clockInBtn').disabled = busy;
+      el('clockOutBtn').disabled = busy;
+      el('logMeetingBtn').disabled = busy;
     }
 
     function statusBadge(status) {
@@ -749,7 +760,7 @@
     function switchTab(tab) {
       document.querySelectorAll('[id^="tab-"]').forEach((sec) => sec.classList.add('hidden'));
       el(`tab-${tab}`)?.classList.remove('hidden');
-      if (el('pageTitle')) el('pageTitle').textContent = PAGE_TITLES[tab] || 'Dashboard';
+      if (el('pageTitle')) el('pageTitle').textContent = PAGE_TITLES[tab] || 'Volunteer Hours Portal';
 
       document.querySelectorAll('aside .nav-btn').forEach((btn) => {
         const active = btn.dataset.tab === tab;
@@ -767,6 +778,9 @@
         btn.classList.toggle('ring-1', !active);
         btn.classList.toggle('ring-slate-200', !active);
       });
+      if (tab === 'dashboard' && state.dashboardDirty) {
+        loadDashboard();
+      }
       if (tab === 'history') {
         syncMonthFilterOptions();
         renderHistoryTable();
@@ -829,23 +843,45 @@
 
     el('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const submitBtn = el('loginSubmitBtn');
+      submitBtn.disabled = true;
       el('loginMsg').textContent = '';
-      const data = await api({ action: 'login', email: el('loginEmail').value.trim(), password: el('loginPassword').value });
-      if (!data.ok) {
-        el('loginMsg').textContent = data.error || 'Sign in failed.';
-        return;
+      try {
+        const data = await api({ action: 'login', email: el('loginEmail').value.trim(), password: el('loginPassword').value });
+        if (!data.ok) {
+          el('loginMsg').textContent = data.error || 'Sign in failed.';
+          return;
+        }
+        state.token = data.token;
+        state.member = data.member;
+        sessionStorage.setItem('hfc_token', data.token);
+        setAuthenticatedView(true);
+        await loadDashboard();
+      } finally {
+        submitBtn.disabled = false;
       }
-      state.token = data.token;
-      state.member = data.member;
-      sessionStorage.setItem('hfc_token', data.token);
-      setAuthenticatedView(true);
-      await loadDashboard();
     });
 
     const handleLogout = () => {
       if (state.timerInterval) clearInterval(state.timerInterval);
       sessionStorage.removeItem('hfc_token');
-      state = { token: '', member: null, openEntry: null, balance: 0, history: [], roster: [], historyFilter: 'all', historyMonth: 'all', historyActivity: 'all', historyStatus: 'all', rewardsKey: '', timerInterval: null };
+      state = {
+        token: '',
+        member: null,
+        openEntry: null,
+        balance: 0,
+        history: [],
+        roster: [],
+        rosterLoadedAt: 0,
+        dashboardDirty: false,
+        busyAction: false,
+        historyFilter: 'all',
+        historyMonth: 'all',
+        historyActivity: 'all',
+        historyStatus: 'all',
+        rewardsKey: '',
+        timerInterval: null
+      };
       setAuthenticatedView(false);
     };
     el('logoutBtn').addEventListener('click', handleLogout);
@@ -911,6 +947,7 @@
       state.openEntry = data.openEntry;
       state.balance = Number(data.summary.availableBalance || 0);
       state.history = data.history || [];
+      state.dashboardDirty = false;
 
       const nameText = data.member.full_name;
       el('memberBadge').textContent = nameText;
@@ -945,51 +982,79 @@
     }
 
     el('clockInBtn').addEventListener('click', async () => {
+      if (state.busyAction) return;
       const category = el('shiftCategory').value;
       if (isMeetingCat(category)) return;
       const prevOpen = state.openEntry;
       state.openEntry = { entry_id: '', category, clock_in_at: new Date().toISOString() };
       syncTrackerControls();
-
-      const res = await api({ action: 'clock_in', token: state.token, category });
-      if (!res.ok) {
-        state.openEntry = prevOpen;
-        syncTrackerControls();
-        return showToast(res.error, true);
+      setTrackerBusy(true);
+      try {
+        const res = await api({ action: 'clock_in', token: state.token, category });
+        if (!res.ok) {
+          state.openEntry = prevOpen;
+          syncTrackerControls();
+          return showToast(res.error, true);
+        }
+        showToast(`Clocked in (${formatActivity(category)}).`);
+        await loadDashboard();
+      } finally {
+        setTrackerBusy(false);
       }
-      showToast(`Clocked in (${formatActivity(category)}).`);
-      loadDashboard();
     });
 
     el('clockOutBtn').addEventListener('click', async () => {
-      if (!state.openEntry) return;
-      const res = await api({ action: 'clock_out', token: state.token, entry_id: state.openEntry.entry_id });
-      if (!res.ok) return showToast(res.error, true);
-      showToast(`Clocked out (${res.hours} hrs submitted for approval).`);
-      loadDashboard();
+      if (state.busyAction || !state.openEntry) return;
+      setTrackerBusy(true);
+      try {
+        const res = await api({ action: 'clock_out', token: state.token, entry_id: state.openEntry.entry_id });
+        if (!res.ok) return showToast(res.error, true);
+        showToast(`Clocked out (${res.hours} hrs submitted for approval).`);
+        await loadDashboard();
+      } finally {
+        setTrackerBusy(false);
+      }
     });
 
     el('logMeetingBtn').addEventListener('click', async () => {
+      if (state.busyAction) return;
       const category = el('shiftCategory').value;
-      const res = await api({ action: 'log_meeting', token: state.token, category });
-      if (!res.ok) return showToast(res.error, true);
-      showToast(`${formatActivity(category)} submitted for approval.`);
-      loadDashboard();
+      setTrackerBusy(true);
+      try {
+        const res = await api({ action: 'log_meeting', token: state.token, category });
+        if (!res.ok) return showToast(res.error, true);
+        showToast(`${formatActivity(category)} submitted for approval.`);
+        await loadDashboard();
+      } finally {
+        setTrackerBusy(false);
+      }
     });
 
     window.redeemReward = async (rewardId) => {
-      const res = await api({ action: 'redeem', token: state.token, reward_id: rewardId });
-      if (!res.ok) return showToast(res.error, true);
-      showToast(`Redeemed (${res.redemption_id}).`);
-      loadDashboard();
+      if (state.busyAction) return;
+      state.busyAction = true;
+      try {
+        const res = await api({ action: 'redeem', token: state.token, reward_id: rewardId });
+        if (!res.ok) return showToast(res.error, true);
+        showToast(`Redeemed (${res.redemption_id}).`);
+        await loadDashboard();
+      } finally {
+        state.busyAction = false;
+      }
     };
 
     el('changePasswordForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const res = await api({ action: 'change_password', token: state.token, current_password: el('currentPassword').value, new_password: el('newPassword').value });
-      if (!res.ok) return showToast(res.error, true);
-      showToast(res.message || 'Password updated.');
-      handleLogout();
+      const btn = e.currentTarget.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      try {
+        const res = await api({ action: 'change_password', token: state.token, current_password: el('currentPassword').value, new_password: el('newPassword').value });
+        if (!res.ok) return showToast(res.error, true);
+        showToast(res.message || 'Password updated.');
+        handleLogout();
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     function populateResetMemberSelect(roster) {
@@ -1004,11 +1069,26 @@
       if (current) sel.value = current;
     }
 
-    async function loadAdmin() {
-      const [qRes, rRes] = await Promise.all([
-        api({ action: 'queue', token: state.token }),
-        api({ action: 'admin_roster', token: state.token })
-      ]);
+    function renderRosterTable(roster) {
+      populateResetMemberSelect(roster);
+      el('rosterBody').innerHTML = (roster || []).map((m) => `
+        <tr>
+          <td class="py-2 text-slate-500">${m.member_id}</td>
+          <td class="py-2 font-medium text-slate-900">${m.full_name}</td>
+          <td class="py-2 text-slate-600">${m.email}</td>
+          <td class="py-2 font-semibold text-[#b91c1c]">${m.role}</td>
+          <td class="py-2">${m.active_login ? 'Yes' : 'No'}</td>
+          <td class="py-2 text-slate-500">${m.created_by || '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadAdmin(forceRoster = false) {
+      const rosterFresh = !forceRoster && state.roster.length > 0 && (Date.now() - state.rosterLoadedAt) < ROSTER_CACHE_TTL_MS;
+      const qPromise = api({ action: 'queue', token: state.token });
+      const rPromise = rosterFresh ? Promise.resolve(null) : api({ action: 'admin_roster', token: state.token });
+      const [qRes, rRes] = await Promise.all([qPromise, rPromise]);
+
       if (qRes.ok) {
         el('queueList').innerHTML = (qRes.pending || []).length
           ? qRes.pending.map((p) => `
@@ -1025,73 +1105,84 @@
             `).join('')
           : '<div class="text-slate-500">No pending entries.</div>';
       }
-      if (rRes.ok) {
+      if (rRes && rRes.ok) {
         state.roster = rRes.roster || [];
-        populateResetMemberSelect(state.roster);
-        el('rosterBody').innerHTML = state.roster.map((m) => `
-          <tr>
-            <td class="py-2 text-slate-500">${m.member_id}</td>
-            <td class="py-2 font-medium text-slate-900">${m.full_name}</td>
-            <td class="py-2 text-slate-600">${m.email}</td>
-            <td class="py-2 font-semibold text-[#b91c1c]">${m.role}</td>
-            <td class="py-2">${m.active_login ? 'Yes' : 'No'}</td>
-            <td class="py-2 text-slate-500">${m.created_by || '—'}</td>
-          </tr>
-        `).join('');
+        state.rosterLoadedAt = Date.now();
+        renderRosterTable(state.roster);
+      } else if (rosterFresh) {
+        renderRosterTable(state.roster);
       }
     }
 
     window.reviewEntry = async (entryId, decision) => {
-      const res = await api({ action: 'review_entry', token: state.token, entry_id: entryId, decision });
-      if (!res.ok) return showToast(res.error, true);
-      showToast(`Entry ${decision}.`);
-      loadAdmin();
-      loadDashboard();
+      if (state.busyAction) return;
+      state.busyAction = true;
+      try {
+        const res = await api({ action: 'review_entry', token: state.token, entry_id: entryId, decision });
+        if (!res.ok) return showToast(res.error, true);
+        state.dashboardDirty = true;
+        showToast(`Entry ${decision}.`);
+        await loadAdmin(false);
+      } finally {
+        state.busyAction = false;
+      }
     };
 
     el('provisionForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = e.currentTarget.querySelector('button[type="submit"]');
       const email = el('provEmail').value.trim();
       const exists = (state.roster || []).some((m) => String(m.email || '').toLowerCase() === email.toLowerCase());
       if (exists) {
         return showToast(`${email} is already on the roster. Use Reset Existing Member Password below.`, true);
       }
-      const res = await api({
-        action: 'provision_member',
-        token: state.token,
-        mode: 'create',
-        full_name: el('provName').value.trim(),
-        email,
-        temp_password: el('provPassword').value,
-        role: el('provRole').value
-      });
-      if (!res.ok) return showToast(res.error, true);
-      showToast(`Created ${res.member_id}.`);
-      el('provisionForm').reset();
-      loadAdmin();
+      btn.disabled = true;
+      try {
+        const res = await api({
+          action: 'provision_member',
+          token: state.token,
+          mode: 'create',
+          full_name: el('provName').value.trim(),
+          email,
+          temp_password: el('provPassword').value,
+          role: el('provRole').value
+        });
+        if (!res.ok) return showToast(res.error, true);
+        showToast(`Created ${res.member_id}.`);
+        el('provisionForm').reset();
+        await loadAdmin(true);
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     el('resetPasswordForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = e.currentTarget.querySelector('button[type="submit"]');
       const sel = el('resetMemberSelect');
       const email = sel.value.trim();
       const opt = sel.selectedOptions[0];
       if (!email) return showToast('Select a member first.', true);
 
-      const res = await api({
-        action: 'provision_member',
-        token: state.token,
-        mode: 'reset_password',
-        email,
-        full_name: opt?.dataset.name || '',
-        role: opt?.dataset.role || 'operational',
-        active_login: el('resetActiveSelect').value === 'true',
-        temp_password: el('resetPasswordInput').value
-      });
-      if (!res.ok) return showToast(res.error || 'Password reset failed.', true);
-      showToast(`Password reset for ${email}.`);
-      el('resetPasswordForm').reset();
-      loadAdmin();
+      btn.disabled = true;
+      try {
+        const res = await api({
+          action: 'provision_member',
+          token: state.token,
+          mode: 'reset_password',
+          email,
+          full_name: opt?.dataset.name || '',
+          role: opt?.dataset.role || 'operational',
+          active_login: el('resetActiveSelect').value === 'true',
+          temp_password: el('resetPasswordInput').value
+        });
+        if (!res.ok) return showToast(res.error || 'Password reset failed.', true);
+        showToast(`Password reset for ${email}.`);
+        el('resetPasswordForm').reset();
+        await loadAdmin(true);
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     syncTrackerControls();
