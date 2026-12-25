@@ -173,23 +173,22 @@
                 <div id="openShiftBanner" class="hidden mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900"></div>
 
                 <div id="activityChips" class="mt-3 flex flex-wrap gap-2">
-                  <button type="button" data-cat="operational" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Operational</button>
+                  <button type="button" data-cat="fire_ems_staffing" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Fire/EMS Staffing</button>
                   <button type="button" data-cat="training" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Training</button>
                   <button type="button" data-cat="admin" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Admin</button>
                   <button type="button" data-cat="auxiliary" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Auxiliary</button>
-                  <button type="button" data-cat="meeting" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">General Meeting</button>
+                  <button type="button" data-cat="general_meeting" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">General Meeting</button>
+                  <button type="button" data-cat="board_meeting" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Board Meeting</button>
                 </div>
 
                 <select id="shiftCategory" class="sr-only">
-                  <option value="operational">Operational</option>
+                  <option value="fire_ems_staffing">Fire/EMS Staffing</option>
                   <option value="training">Training</option>
                   <option value="admin">Admin</option>
                   <option value="auxiliary">Auxiliary</option>
-                  <option value="meeting">General Meeting</option>
+                  <option value="general_meeting">General Meeting</option>
+                  <option value="board_meeting">Board Meeting</option>
                 </select>
-
-                <input id="shiftNote" type="text" placeholder="Optional shift note"
-                  class="mt-3 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-[#b91c1c] focus:bg-white focus:outline-none" />
               </div>
 
               <div>
@@ -202,7 +201,7 @@
                 <button id="clockOutBtn" class="hidden w-full rounded-lg bg-amber-500 px-4 py-3 text-sm font-bold uppercase tracking-wider text-slate-950 hover:bg-amber-400">
                   Clock Out
                 </button>
-                <p class="mt-2 text-center text-[11px] text-slate-500">Leadership approval required · Owners may self-approve</p>
+                <p class="mt-2 text-center text-[11px] text-slate-500">Approval Required for Time Submissions</p>
               </div>
             </div>
           </div>
@@ -239,11 +238,12 @@
               <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">History &amp; Ledger</h2>
               <select id="historyActivityFilter" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
                 <option value="all">All Activities</option>
-                <option value="operational">Operational</option>
+                <option value="fire_ems_staffing">Fire/EMS Staffing</option>
                 <option value="training">Training</option>
                 <option value="admin">Admin</option>
                 <option value="auxiliary">Auxiliary</option>
-                <option value="meeting">Meeting</option>
+                <option value="general_meeting">General Meeting</option>
+                <option value="board_meeting">Board Meeting</option>
                 <option value="redemption">Redemption</option>
               </select>
             </div>
@@ -301,7 +301,6 @@
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div class="mb-3 flex items-center justify-between gap-2">
                 <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Approvals Queue</h2>
-                <span class="text-[11px] text-slate-500">Self-approval enabled for owners</span>
               </div>
               <div id="queueList" class="space-y-2 text-sm"></div>
             </div>
@@ -368,6 +367,23 @@
       historyActivity: 'all',
       rewardsKey: '',
       timerInterval: null
+    };
+
+    const CATEGORY_LABELS = {
+      fire_ems_staffing: 'Fire/EMS Staffing',
+      operational: 'Fire/EMS Staffing',
+      training: 'Training',
+      admin: 'Admin',
+      auxiliary: 'Auxiliary',
+      general_meeting: 'General Meeting',
+      board_meeting: 'Board Meeting',
+      meeting: 'General Meeting'
+    };
+
+    const isMeetingCat = (cat) => ['general_meeting', 'board_meeting', 'meeting'].includes(String(cat || '').toLowerCase());
+    const formatActivity = (act) => {
+      const key = String(act || '').toLowerCase().replace(/[\s/]+/g, '_');
+      return CATEGORY_LABELS[key] || String(act || '').replace(/_/g, ' ');
     };
 
     const el = (id) => document.getElementById(id);
@@ -454,21 +470,22 @@
     }
 
     function syncTrackerControls() {
-      const isMeeting = el('shiftCategory').value === 'meeting';
+      const cat = el('shiftCategory').value;
+      const isMeeting = isMeetingCat(cat);
       const hasOpenShift = Boolean(state.openEntry);
-      el('shiftNote').placeholder = isMeeting ? 'Optional meeting label' : 'Optional shift note';
       el('activityChips').classList.toggle('hidden', hasOpenShift);
       el('clockOutBtn').classList.toggle('hidden', !hasOpenShift);
       el('clockInBtn').classList.toggle('hidden', hasOpenShift || isMeeting);
       el('logMeetingBtn').classList.toggle('hidden', hasOpenShift || !isMeeting);
 
       if (hasOpenShift) {
-        el('trackerStatusLine').textContent = `Status: On Duty (${state.openEntry.category})`;
-        el('openShiftBanner').textContent = `Active ${state.openEntry.category} shift since ${new Date(state.openEntry.clock_in_at).toLocaleTimeString()}`;
+        const label = formatActivity(state.openEntry.category);
+        el('trackerStatusLine').textContent = `Status: On Duty (${label})`;
+        el('openShiftBanner').textContent = `Active ${label} shift since ${new Date(state.openEntry.clock_in_at).toLocaleTimeString()}`;
         el('openShiftBanner').classList.remove('hidden');
       } else {
         el('trackerStatusLine').textContent = isMeeting
-          ? 'Status: Meeting selected (flat log, no timer)'
+          ? `Status: ${formatActivity(cat)} selected (flat log, no timer)`
           : 'Status: Off Duty';
         el('openShiftBanner').classList.add('hidden');
       }
@@ -495,11 +512,17 @@
       `;
 
       const filtered = (state.history || []).filter((row) => {
-        const act = String(row.activity || '').toLowerCase();
+        const act = String(row.activity || '').toLowerCase().replace(/[\s/]+/g, '_');
         const st = String(row.status || '').toLowerCase();
         const kind = String(row.kind || '').toLowerCase();
 
-        if (state.historyActivity !== 'all' && act.indexOf(state.historyActivity) === -1) return false;
+        if (state.historyActivity !== 'all') {
+          if (state.historyActivity === 'fire_ems_staffing') {
+            if (act !== 'fire_ems_staffing' && act !== 'operational') return false;
+          } else if (act.indexOf(state.historyActivity) === -1) {
+            return false;
+          }
+        }
         if (state.historyFilter === 'time') return kind === 'time';
         if (state.historyFilter === 'approved') return st === 'approved';
         if (state.historyFilter === 'pending') return st === 'pending';
@@ -520,7 +543,7 @@
             return `
               <tr>
                 <td class="py-2.5 text-slate-600">${formatDate(row.date)}</td>
-                <td class="py-2.5 font-semibold capitalize text-slate-900">${row.activity || ''}</td>
+                <td class="py-2.5 font-semibold text-slate-900">${formatActivity(row.activity)}</td>
                 <td class="py-2.5 text-slate-700">${hrsLabel}</td>
                 <td class="py-2.5 font-bold ${ptsClass}">${ptsLabel}</td>
                 <td class="py-2.5">${statusBadge(row.status)}</td>
@@ -672,10 +695,10 @@
       state.balance = Number(data.summary.availableBalance || 0);
       state.history = data.history || [];
 
-      const badgeText = `${data.member.full_name} · ${data.member.role}`;
-      el('memberBadge').textContent = badgeText;
-      el('mobileMemberBadge').textContent = badgeText;
-      el('mobileMemberSub').textContent = badgeText;
+      const nameText = data.member.full_name;
+      el('memberBadge').textContent = nameText;
+      el('mobileMemberBadge').textContent = nameText;
+      el('mobileMemberSub').textContent = nameText;
 
       el('adminTabBtn').classList.toggle('hidden', !data.member.is_owner);
       el('mobileAdminBtn').classList.toggle('hidden', !data.member.is_owner);
@@ -705,20 +728,18 @@
 
     el('clockInBtn').addEventListener('click', async () => {
       const category = el('shiftCategory').value;
-      if (category === 'meeting') return;
-      const note = el('shiftNote').value.trim();
+      if (isMeetingCat(category)) return;
       const prevOpen = state.openEntry;
       state.openEntry = { entry_id: '', category, clock_in_at: new Date().toISOString() };
       syncTrackerControls();
 
-      const res = await api({ action: 'clock_in', token: state.token, category, note });
+      const res = await api({ action: 'clock_in', token: state.token, category });
       if (!res.ok) {
         state.openEntry = prevOpen;
         syncTrackerControls();
         return showToast(res.error, true);
       }
-      el('shiftNote').value = '';
-      showToast(`Clocked in (${category}).`);
+      showToast(`Clocked in (${formatActivity(category)}).`);
       loadDashboard();
     });
 
@@ -731,10 +752,10 @@
     });
 
     el('logMeetingBtn').addEventListener('click', async () => {
-      const res = await api({ action: 'log_meeting', token: state.token, note: el('shiftNote').value.trim() });
+      const category = el('shiftCategory').value;
+      const res = await api({ action: 'log_meeting', token: state.token, category });
       if (!res.ok) return showToast(res.error, true);
-      el('shiftNote').value = '';
-      showToast('Meeting submitted for approval.');
+      showToast(`${formatActivity(category)} submitted for approval.`);
       loadDashboard();
     });
 
@@ -764,7 +785,7 @@
               <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-3">
                 <div>
                   <div class="font-semibold text-slate-900">${p.member_name} · ${p.hours} hrs (${p.estimated_points} pts)</div>
-                  <div class="text-xs text-slate-500">${p.category}${p.note ? ' — ' + p.note : ''}</div>
+                  <div class="text-xs text-slate-500">${formatActivity(p.category)}</div>
                 </div>
                 <div class="flex gap-2">
                   <button onclick="reviewEntry('${p.entry_id}','approved')" class="rounded bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white">Approve</button>
