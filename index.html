@@ -303,6 +303,8 @@
                   <tr id="historyHeadRow">
                     <th class="py-2">Date</th>
                     <th class="py-2">Activity</th>
+                    <th class="py-2">Clock In</th>
+                    <th class="py-2">Clock Out</th>
                     <th class="py-2">Hours</th>
                     <th class="py-2">Points</th>
                     <th class="py-2">Status</th>
@@ -494,6 +496,24 @@
       return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
+    function formatTimeOnly(val) {
+      if (!val) return '—';
+      const d = parseDateSafe(val);
+      if (d) {
+        return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      }
+      return String(val);
+    }
+
+    function getClockTimes(row) {
+      const clockInRaw = row?.clock_in_at ?? row?.clockInAt ?? row?.clock_in ?? row?.start_at ?? row?.startAt ?? '';
+      const clockOutRaw = row?.clock_out_at ?? row?.clockOutAt ?? row?.clock_out ?? row?.end_at ?? row?.endAt ?? '';
+      return {
+        clockIn: formatTimeOnly(clockInRaw),
+        clockOut: formatTimeOnly(clockOutRaw)
+      };
+    }
+
     function itemThumbSvg(name) {
       const n = String(name || '').toLowerCase();
       if (n.includes('hat') || n.includes('cap')) {
@@ -681,6 +701,8 @@
       el('historyHeadRow').innerHTML = `
         <th class="py-2">Date</th>
         <th class="py-2">Activity</th>
+        <th class="py-2">Clock In</th>
+        <th class="py-2">Clock Out</th>
         <th class="py-2">Hours</th>
         <th class="py-2">Points</th>
         <th class="py-2">Status</th>
@@ -697,9 +719,10 @@
         ? baseRows
         : baseRows.filter((row) => getMonthKey(row.date) === state.historyMonth);
 
-      const colSpan = isOwner ? 6 : 5;
+      const colSpan = isOwner ? 8 : 7;
       el('historyBody').innerHTML = filtered.length
         ? filtered.map((row) => {
+            const { clockIn, clockOut } = getClockTimes(row);
             const pts = Number(row.points || 0);
             const ptsClass = pts > 0 ? 'text-emerald-700' : (pts < 0 ? 'text-rose-700' : 'text-slate-500');
             const ptsLabel = pts > 0 ? `+${pts}` : `${pts}`;
@@ -709,11 +732,13 @@
               : '';
             return `
               <tr>
-                <td class="py-2.5 text-slate-600">${formatDate(row.date)}</td>
+                <td class="whitespace-nowrap py-2.5 text-slate-600">${formatDate(row.date)}</td>
                 <td class="py-2.5 font-semibold text-slate-900">${formatActivity(row.activity)}</td>
-                <td class="py-2.5 text-slate-700">${hrsLabel}</td>
-                <td class="py-2.5 font-bold ${ptsClass}">${ptsLabel}</td>
-                <td class="py-2.5">${statusBadge(row.status)}</td>
+                <td class="whitespace-nowrap py-2.5 text-slate-600">${clockIn}</td>
+                <td class="whitespace-nowrap py-2.5 text-slate-600">${clockOut}</td>
+                <td class="whitespace-nowrap py-2.5 text-slate-700">${hrsLabel}</td>
+                <td class="whitespace-nowrap py-2.5 font-bold ${ptsClass}">${ptsLabel}</td>
+                <td class="whitespace-nowrap py-2.5">${statusBadge(row.status)}</td>
                 ${approverCell}
               </tr>
             `;
