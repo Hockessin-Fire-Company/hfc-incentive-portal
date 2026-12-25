@@ -430,6 +430,7 @@
       openEntry: null,
       balance: 0,
       history: [],
+      rewards: [],
       roster: [],
       rosterLoadedAt: 0,
       dashboardDirty: false,
@@ -455,7 +456,36 @@
     };
 
     const isMeetingCat = (cat) => ['general_meeting', 'board_meeting', 'company_meeting', 'meeting'].includes(String(cat || '').toLowerCase());
-    const formatActivity = (act) => {
+    const isRedemptionRow = (row) => {
+      const kind = String(row?.kind || '').toLowerCase();
+      const act = String(row?.activity || '').toLowerCase().replace(/[\s/]+/g, '_');
+      return kind === 'redemption' || act.startsWith('redemption') || act.indexOf('redemption') !== -1;
+    };
+
+    function resolveRedemptionRewardName(row) {
+      const direct = row?.reward_name ?? row?.rewardName ?? row?.item_name ?? row?.itemName ?? row?.reward_title ?? row?.description ?? row?.notes ?? row?.memo ?? '';
+      if (String(direct).trim()) return String(direct).trim();
+
+      const rewards = state.rewards || [];
+      const rewardId = row?.reward_id ?? row?.rewardId ?? '';
+      if (rewardId) {
+        const byId = rewards.find((rw) => String(rw.reward_id || '') === String(rewardId));
+        if (byId?.name) return byId.name;
+      }
+
+      const cost = Math.abs(Number(row?.points || 0));
+      if (cost > 0) {
+        const byCost = rewards.filter((rw) => Number(rw.points_cost || 0) === cost);
+        if (byCost.length === 1 && byCost[0]?.name) return byCost[0].name;
+      }
+      return '';
+    }
+
+    const formatActivity = (act, row = null) => {
+      if (row && isRedemptionRow(row)) {
+        const rewardName = resolveRedemptionRewardName(row);
+        return rewardName ? `Redemption — ${rewardName}` : 'Redemption';
+      }
       const key = String(act || '').toLowerCase().replace(/[\s/]+/g, '_');
       return CATEGORY_LABELS[key] || String(act || '').replace(/_/g, ' ');
     };
@@ -645,6 +675,7 @@
 
     function matchesActivityFilter(row) {
       if (state.historyActivity === 'all') return true;
+      if (state.historyActivity === 'redemption') return isRedemptionRow(row);
       const act = String(row.activity || '').toLowerCase().replace(/[\s/]+/g, '_');
       if (state.historyActivity === 'fire_ems_staffing') {
         return act === 'fire_ems_staffing' || act === 'operational';
@@ -662,9 +693,7 @@
     }
 
     function matchesKindFilter(row) {
-      const kind = String(row.kind || '').toLowerCase();
-      const act = String(row.activity || '').toLowerCase().replace(/[\s/]+/g, '_');
-      if (state.historyFilter === 'redemption') return act.indexOf('redemption') !== -1 || kind === 'redemption';
+      if (state.historyFilter === 'redemption') return isRedemptionRow(row);
       return true;
     }
 
@@ -748,7 +777,7 @@
             return `
               <tr>
                 <td class="whitespace-nowrap py-2.5 text-slate-600">${formatDate(row.date)}</td>
-                <td class="py-2.5 font-semibold text-slate-900">${formatActivity(row.activity)}</td>
+                <td class="py-2.5 font-semibold text-slate-900">${formatActivity(row.activity, row)}</td>
                 <td class="whitespace-nowrap py-2.5 text-slate-600">${clockIn}</td>
                 <td class="whitespace-nowrap py-2.5 text-slate-600">${clockOut}</td>
                 <td class="whitespace-nowrap py-2.5 text-slate-700">${hrsLabel}</td>
@@ -875,6 +904,7 @@
         openEntry: null,
         balance: 0,
         history: [],
+        rewards: [],
         roster: [],
         rosterLoadedAt: 0,
         dashboardDirty: false,
@@ -978,14 +1008,15 @@
       el('kpiHours').textContent = data.summary.totalHours;
       el('kpiPending').textContent = data.summary.pendingHours;
 
-      syncTrackerControls();
-      syncMonthFilterOptions();
-      renderHistoryTable();
-
       const rewards = (data.rewards || []).filter((rw) => {
         const name = String(rw.name || '').toLowerCase();
         return name && !name.includes('0-point exchange') && Number(rw.points_cost || 0) > 0;
       });
+      state.rewards = rewards;
+
+      syncTrackerControls();
+      syncMonthFilterOptions();
+      renderHistoryTable();
       renderRewards(rewards);
     }
 
