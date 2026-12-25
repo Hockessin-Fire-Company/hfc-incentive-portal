@@ -1,539 +1,478 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Hockessin Fire Co. — Volunteer Incentive Portal</title>
-  <style>
-    :root {
-      --bg: #f4f5f7;
-      --surface: #ffffff;
-      --ink: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --brand: #b91c1c;
-      --brand-dark: #991b1b;
-      --brand-soft: rgba(185, 28, 28, 0.1);
-      --nav-bg: #ffffff;
-      --nav-border: #d1d5db;
-      --radius: 16px;
-      --nav-height: 68px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .hidden { display: none !important; }
-
-    .auth-wrap {
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      background: radial-gradient(circle at top, rgba(185, 28, 28, 0.08), transparent 55%), var(--bg);
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 24px;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
-    }
-
-    .auth-badge {
-      display: inline-block;
-      background: var(--brand-soft);
-      color: var(--brand);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .auth-card h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      letter-spacing: -0.02em;
-    }
-
-    .auth-card p {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.01em;
-    }
-
-    .pts-pill {
-      background: var(--brand-soft);
-      color: var(--brand);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .app-shell {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 16px 16px calc(var(--nav-height) + env(safe-area-inset-bottom) + 28px);
-      contain: layout style;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #374151;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #d1d5db;
-      border-radius: 11px;
-      font-size: 15px;
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      border-color: var(--brand);
-      background: var(--brand-soft);
-      color: var(--brand);
-    }
-
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.08s ease;
-    }
-
-    .btn:active { transform: scale(0.99); }
-    .btn-primary { background: var(--brand); color: #fff; }
-    .btn-primary:hover { background: var(--brand-dark); }
-    .btn-secondary { background: #1f2937; color: #fff; }
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      width: auto;
-      padding: 8px 12px;
-      font-size: 13px;
-      border-radius: 10px;
-    }
-
-    .banner {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: var(--brand-dark);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .status-line {
-      font-size: 13px;
-      color: var(--muted);
-      min-height: 18px;
-      margin-top: 8px;
-    }
-
-    .footer-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 10px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .rewards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .reward-tile {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .reward-name { font-weight: 700; font-size: 14px; }
-    .reward-pts { color: var(--muted); font-size: 13px; }
-
-    .list-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 14px;
-      gap: 12px;
-    }
-    .list-row:last-child { border-bottom: 0; }
-
-    .toast {
-      position: fixed;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 100;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    }
-
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 60;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      background: var(--nav-bg);
-      border-top: 1px solid var(--nav-border);
-      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
-    }
-
-    .bottom-nav button {
-      border: 1px solid transparent;
-      background: #f3f4f6;
-      color: #374151;
-      border-radius: 12px;
-      min-height: 46px;
-      padding: 8px 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .bottom-nav button.active {
-      background: var(--brand);
-      color: #ffffff;
-    }
-
-    @media (min-width: 769px) {
-      .rewards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hockessin Fire Co. — Volunteer Incentive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <div id="toast" class="toast hidden"></div>
-
-  <!-- Sign-In View -->
-  <section id="authView" class="auth-wrap">
-    <div class="auth-card">
-      <div class="auth-badge">Member Portal</div>
-      <h1>Hockessin Fire Co.</h1>
-      <p>Sign in with your volunteer account to track hours and rewards.</p>
-      <form id="loginForm">
-        <div class="field">
-          <label for="loginEmail">Email</label>
-          <input id="loginEmail" type="email" autocomplete="username" required />
+<body class="min-h-screen bg-[#f4f5f7] text-slate-900 antialiased">
+  <!-- LOGIN VIEW -->
+  <main id="loginView" class="flex min-h-screen items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-xl">
+      <div class="mb-6 flex items-center gap-3.5">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#131d2e] text-xs font-extrabold tracking-wider text-white ring-2 ring-[#b91c1c]">
+          HFC
         </div>
-        <div class="field">
-          <label for="loginPassword">Password</label>
-          <input id="loginPassword" type="password" autocomplete="current-password" required />
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-900">Hockessin Fire Co.</h1>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#b91c1c]">Volunteer Incentive</p>
         </div>
-        <button class="btn btn-primary" type="submit">Sign In</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Main App View -->
-  <div id="appView" class="hidden">
-    <header class="topbar">
-      <div class="brand-title">Hockessin Fire Co.</div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span id="pointsBadge" class="pts-pill">0 pts</span>
-        <button id="logoutBtn" class="btn btn-ghost" type="button">Sign Out</button>
       </div>
-    </header>
 
-    <main class="app-shell">
-      <!-- Home Tab -->
-      <section id="tab-home">
-        <div class="card">
-          <div id="openShiftBanner" class="banner hidden"></div>
-
-          <div id="activityChips" class="chips" role="group" aria-label="Activity categories">
-            <button type="button" class="chip active" data-cat="fire_ems_staffing">Fire/EMS Staffing</button>
-            <button type="button" class="chip" data-cat="general_meeting">General Meeting</button>
-            <button type="button" class="chip" data-cat="board_meeting">Board Meeting</button>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Email</label>
+          <input id="loginEmail" type="email" required autocomplete="username"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#b91c1c] focus:outline-none" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Password</label>
+            <button type="button" id="forgotPasswordBtn" class="text-xs font-medium text-[#b91c1c] hover:underline">
+              Forgot password?
+            </button>
           </div>
+          <input id="loginPassword" type="password" required autocomplete="current-password"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#b91c1c] focus:outline-none" />
+        </div>
+        <button type="submit"
+          class="w-full rounded-lg bg-[#b91c1c] px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#991b1b]">
+          Sign In
+        </button>
+        <p id="loginMsg" class="min-h-[1.25rem] text-sm text-rose-600"></p>
+      </form>
 
-          <select id="shiftCategory" class="hidden" aria-hidden="true">
-            <option value="fire_ems_staffing">fire_ems_staffing</option>
-            <option value="general_meeting">general_meeting</option>
-            <option value="board_meeting">board_meeting</option>
-          </select>
+      <div id="forgotPasswordPanel" class="hidden space-y-4">
+        <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+          Password resets are handled by an administrator. Please email
+          <a href="mailto:memebership@hockessin19.com" class="font-semibold text-[#b91c1c] underline">memebership@hockessin19.com</a>
+          for assistance.
+        </div>
+        <button type="button" id="backToLoginBtn"
+          class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          Back to sign in
+        </button>
+      </div>
+    </div>
+  </main>
 
-          <button id="clockInBtn" class="btn btn-primary" type="button">CLOCK IN</button>
-          <button id="clockOutBtn" class="btn btn-secondary hidden" type="button">CLOCK OUT</button>
-          <button id="logMeetingBtn" class="btn btn-primary hidden" type="button">LOG MEETING</button>
+  <!-- PORTAL VIEW -->
+  <div id="portalView" class="hidden min-h-screen md:flex">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="hidden w-60 shrink-0 flex-col bg-[#131d2e] text-slate-200 md:flex">
+      <div class="flex flex-col items-center border-b border-white/10 px-5 py-6 text-center">
+        <div class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#dc2626] bg-[#1e2c44] text-base font-black tracking-wider text-white shadow">
+          HFC
+        </div>
+        <div class="mt-3 text-xs font-bold uppercase tracking-widest text-white">Hockessin Fire Co.</div>
+        <div class="text-[11px] font-medium text-slate-400">Volunteer Incentive</div>
+      </div>
 
-          <div id="trackerStatusLine" class="status-line"></div>
-          <div id="liveTimer" class="status-line" style="font-weight:700;color:var(--ink);"></div>
-          <div class="footer-note">Approval Required for Time Submissions</div>
+      <nav class="flex-1 space-y-1 p-3 text-sm">
+        <button data-tab="dashboard" class="nav-btn flex w-full items-center gap-2.5 rounded-lg bg-white/10 px-3.5 py-2.5 font-medium text-white">
+          <span>Dashboard</span>
+        </button>
+        <button data-tab="rewards" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">
+          <span>Rewards Catalog</span>
+        </button>
+        <button data-tab="history" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">
+          <span>History &amp; Ledger</span>
+        </button>
+        <button data-tab="admin" id="adminTabBtn" class="nav-btn hidden flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-amber-300 hover:bg-white/5">
+          <span>Approvals Queue</span>
+        </button>
+        <button data-tab="account" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">
+          <span>Account</span>
+        </button>
+      </nav>
+
+      <div class="border-t border-white/10 p-3">
+        <div id="memberBadge" class="mb-2 truncate px-2 text-xs text-slate-400"></div>
+        <button id="logoutBtn" class="w-full rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10">
+          Sign out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex min-w-0 flex-1 flex-col pb-20 md:pb-8">
+      <!-- MOBILE HEADER -->
+      <header class="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 md:hidden">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-[#131d2e] text-xs font-extrabold text-white ring-2 ring-[#b91c1c]">HFC</div>
+          <div class="leading-tight">
+            <div class="text-xs font-extrabold uppercase tracking-wide text-slate-900">Hockessin Fire Co.</div>
+            <div class="text-[11px] text-slate-500">Volunteer Incentive</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button data-tab="account" class="nav-btn rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700">Account</button>
+          <button id="mobileLogoutBtn" class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700">Out</button>
+        </div>
+      </header>
+
+      <!-- DESKTOP TOP BAR -->
+      <header class="hidden items-center justify-between border-b border-slate-200 bg-white px-6 py-4 md:flex">
+        <h1 id="pageTitle" class="text-xl font-bold text-slate-900">Dashboard</h1>
+        <div id="mobileMemberSub" class="text-xs font-medium text-slate-500"></div>
+      </header>
+
+      <main class="mx-auto w-full max-w-6xl space-y-5 p-4 md:p-6">
+        <div class="flex items-center justify-between text-xs text-slate-600 md:hidden">
+          <span id="mobileMemberBadge" class="font-semibold text-slate-800"></span>
+          <button data-tab="admin" id="mobileAdminBtn" class="nav-btn hidden font-semibold text-amber-700 underline">Approvals Queue</button>
         </div>
 
-        <div class="card">
-          <div class="section-head">
-            <h2>Rewards Catalog</h2>
-            <button id="viewAllRewardsBtn" class="btn btn-ghost" type="button">View all</button>
-          </div>
-          <div id="homeRewardsGrid" class="rewards-grid"></div>
-        </div>
-      </section>
+        <div id="toast" class="hidden rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800"></div>
 
-      <!-- Rewards Tab -->
-      <section id="tab-rewards" class="hidden">
-        <div class="card">
-          <div class="section-head">
-            <h2>All Rewards</h2>
-          </div>
-          <div id="allRewardsGrid" class="rewards-grid"></div>
-        </div>
-      </section>
+        <!-- DASHBOARD TAB -->
+        <section id="tab-dashboard" class="space-y-5">
+          <div class="grid gap-5 lg:grid-cols-12">
+            <!-- POINTS WALLET CARD -->
+            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6">
+              <div class="flex items-start justify-between gap-4">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#b91c1c]">
+                    <span>Points Wallet</span>
+                  </div>
+                  <div class="mt-2 flex items-baseline gap-2">
+                    <span id="kpiBalance" class="text-4xl font-black tracking-tight text-slate-900">0</span>
+                    <span class="text-sm font-bold uppercase text-slate-500">PTS</span>
+                  </div>
+                  <div id="kpiCapLine" class="mt-1 text-xs text-slate-600">0 of 500 Points This Year / Limit</div>
+                </div>
+                <div class="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-100" id="ringWrap">
+                  <span id="ringPct" class="text-xs font-extrabold text-slate-800">0%</span>
+                </div>
+              </div>
 
-      <!-- History Tab -->
-      <section id="tab-history" class="hidden">
-        <div class="card">
-          <div class="section-head">
-            <h2>Submissions &amp; Activity</h2>
-          </div>
-          <div id="historyList"></div>
-        </div>
+              <div class="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+                <div id="capBar" class="h-full rounded-full bg-[#b91c1c] transition-all" style="width:0%"></div>
+              </div>
 
-        <div id="approvalsCard" class="card hidden">
-          <div class="section-head">
-            <h2>Pending Approvals</h2>
-          </div>
-          <div id="approvalsList"></div>
-        </div>
-      </section>
-    </main>
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span>Total Hours: <strong id="kpiHours" class="text-slate-800">0</strong></span>
+                <span>Hours Awaiting Approval: <strong id="kpiPending" class="text-amber-700">0</strong></span>
+              </div>
 
-    <nav class="bottom-nav" aria-label="Bottom navigation">
-      <button type="button" data-tab="home" class="active">Home</button>
-      <button type="button" data-tab="rewards">Rewards</button>
-      <button type="button" data-tab="history">History</button>
+              <div class="mt-3 rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs text-amber-900">
+                Approved shifts post to your wallet. Grace-window items expire Dec 15 with no rollover.
+              </div>
+            </div>
+
+            <!-- CLOCK IN / OUT CARD -->
+            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Clock In / Out</span>
+                  <span id="liveTimerBadge" class="hidden rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">00:00:00</span>
+                </div>
+                <div id="trackerStatusLine" class="mt-1 text-xs font-medium text-slate-500">Status: Off Duty</div>
+
+                <div id="openShiftBanner" class="hidden mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900"></div>
+
+                <div id="activityChips" class="mt-3 flex flex-wrap gap-2">
+                  <button type="button" data-cat="fire_ems_staffing" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Fire/EMS Staffing</button>
+                  <button type="button" data-cat="training" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Training</button>
+                  <button type="button" data-cat="admin" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Admin</button>
+                  <button type="button" data-cat="auxiliary" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Auxiliary</button>
+                  <button type="button" data-cat="general_meeting" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">General Meeting</button>
+                  <button type="button" data-cat="board_meeting" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Board Meeting</button>
+                </div>
+
+                <select id="shiftCategory" class="sr-only">
+                  <option value="fire_ems_staffing">Fire/EMS Staffing</option>
+                  <option value="training">Training</option>
+                  <option value="admin">Admin</option>
+                  <option value="auxiliary">Auxiliary</option>
+                  <option value="general_meeting">General Meeting</option>
+                  <option value="board_meeting">Board Meeting</option>
+                </select>
+              </div>
+
+              <div>
+                <button id="clockInBtn" class="w-full rounded-lg bg-[#b91c1c] px-4 py-3 text-sm font-bold uppercase tracking-wider text-white hover:bg-[#991b1b]">
+                  Clock In
+                </button>
+                <button id="logMeetingBtn" class="hidden w-full rounded-lg bg-[#131d2e] px-4 py-3 text-sm font-bold uppercase tracking-wider text-white hover:bg-[#1e2c44]">
+                  Log Meeting
+                </button>
+                <button id="clockOutBtn" class="hidden w-full rounded-lg bg-amber-500 px-4 py-3 text-sm font-bold uppercase tracking-wider text-slate-950 hover:bg-amber-400">
+                  Clock Out
+                </button>
+                <p class="mt-2 text-center text-[11px] text-slate-500">Approval Required for Time Submissions</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- REWARDS CATALOG STRIP -->
+          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Rewards Catalog</h2>
+              <button type="button" data-tab="rewards" class="nav-btn text-xs font-semibold text-[#b91c1c] hover:underline">View all</button>
+            </div>
+            <div id="dashRewardsGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></div>
+          </div>
+        </section>
+
+        <!-- REWARDS TAB -->
+        <section id="tab-rewards" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Rewards Catalog</h2>
+              <p class="text-xs text-slate-500">Redeem approved points for station apparel and gear.</p>
+            </div>
+            <div class="rounded-lg bg-slate-100 px-4 py-2 text-right">
+              <div class="text-[11px] font-semibold uppercase text-slate-500">Available Points</div>
+              <div id="rewardsBalance" class="text-xl font-black text-slate-900">0</div>
+            </div>
+          </div>
+          <div id="rewardsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </section>
+
+        <!-- HISTORY & LEDGER TAB -->
+        <section id="tab-history" class="hidden space-y-4">
+          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">History &amp; Ledger</h2>
+              <select id="historyActivityFilter" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
+                <option value="all">All Activities</option>
+                <option value="fire_ems_staffing">Fire/EMS Staffing</option>
+                <option value="training">Training</option>
+                <option value="admin">Admin</option>
+                <option value="auxiliary">Auxiliary</option>
+                <option value="general_meeting">General Meeting</option>
+                <option value="board_meeting">Board Meeting</option>
+                <option value="redemption">Redemption</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="historyFilterChips">
+              <button type="button" data-filter="all" class="hist-filter rounded-full bg-[#131d2e] px-3 py-1 text-xs font-semibold text-white">All</button>
+              <button type="button" data-filter="time" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Shifts &amp; Meetings</button>
+              <button type="button" data-filter="approved" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Approved</button>
+              <button type="button" data-filter="pending" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Pending</button>
+              <button type="button" data-filter="redemption" class="hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700">Redemptions</button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
+                  <tr id="historyHeadRow">
+                    <th class="py-2">Date</th>
+                    <th class="py-2">Activity</th>
+                    <th class="py-2">Hours</th>
+                    <th class="py-2">Points</th>
+                    <th class="py-2">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="historyBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACCOUNT TAB -->
+        <section id="tab-account" class="hidden max-w-lg">
+          <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+            <h2 class="text-base font-bold text-slate-900">Change Password</h2>
+            <form id="changePasswordForm" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600">Current Password</label>
+                <input id="currentPassword" type="password" required
+                  class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600">New Password (10+ chars)</label>
+                <input id="newPassword" type="password" minlength="10" required
+                  class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+              </div>
+              <button type="submit" class="rounded-lg bg-[#b91c1c] px-4 py-2 text-sm font-bold text-white hover:bg-[#991b1b]">
+                Update Password
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- OWNER ADMIN TAB -->
+        <section id="tab-admin" class="hidden space-y-5">
+          <div class="grid gap-5 lg:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Approvals Queue</h2>
+              </div>
+              <div id="queueList" class="space-y-2 text-sm"></div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-800">Provision / Reset Member Password</h2>
+              <form id="provisionForm" class="grid gap-3 sm:grid-cols-2">
+                <input id="provName" type="text" placeholder="Full Name" required class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input id="provEmail" type="email" placeholder="Email" required class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input id="provPassword" type="password" minlength="10" placeholder="Password (10+ chars)" required class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <select id="provRole" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                  <option value="operational">operational</option>
+                  <option value="administrative">administrative</option>
+                  <option value="auxiliary">auxiliary</option>
+                  <option value="blended">blended</option>
+                  <option value="owner">owner</option>
+                </select>
+                <button type="submit" class="sm:col-span-2 rounded-lg bg-[#131d2e] px-4 py-2 text-sm font-bold text-white hover:bg-[#1e2c44]">
+                  Save Member / Reset Password
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-800">Roster</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
+                  <tr>
+                    <th class="py-2">ID</th>
+                    <th class="py-2">Name</th>
+                    <th class="py-2">Email</th>
+                    <th class="py-2">Role</th>
+                    <th class="py-2">Active</th>
+                    <th class="py-2">Created By</th>
+                  </tr>
+                </thead>
+                <tbody id="rosterBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden">
+      <button data-tab="dashboard" class="nav-btn flex flex-col items-center py-2.5 text-[11px] font-semibold text-[#b91c1c]">Home</button>
+      <button data-tab="rewards" class="nav-btn flex flex-col items-center py-2.5 text-[11px] font-medium text-slate-600">Rewards</button>
+      <button data-tab="history" class="nav-btn flex flex-col items-center py-2.5 text-[11px] font-medium text-slate-600">History</button>
     </nav>
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxIFx7UG8jktjDVTjnTPLNQv4cjzpEr3AalKaD3Bw3VrhtB2ksNtNGS9QSxlSjAZ7nd/exec';
-    const STORAGE_KEY = 'hfc_session_v1';
-
-    const state = {
+    let state = {
       token: '',
-      user: null,
-      balance: 0,
-      rates: {},
-      rewards: [],
+      member: null,
       openEntry: null,
-      entries: [],
-      ledger: [],
-      pendingApprovals: [],
-      activeTab: 'home',
-      timerHandle: null
+      balance: 0,
+      history: [],
+      historyFilter: 'all',
+      historyActivity: 'all',
+      rewardsKey: '',
+      timerInterval: null
     };
 
-    const el = id => document.getElementById(id);
+    const CATEGORY_LABELS = {
+      fire_ems_staffing: 'Fire/EMS Staffing',
+      operational: 'Fire/EMS Staffing',
+      training: 'Training',
+      admin: 'Admin',
+      auxiliary: 'Auxiliary',
+      general_meeting: 'General Meeting',
+      board_meeting: 'Board Meeting',
+      meeting: 'General Meeting'
+    };
 
-    function isMeetingCat(cat) {
-      return cat === 'general_meeting' || cat === 'board_meeting' || cat === 'meeting';
-    }
+    const isMeetingCat = (cat) => ['general_meeting', 'board_meeting', 'meeting'].includes(String(cat || '').toLowerCase());
+    const formatActivity = (act) => {
+      const key = String(act || '').toLowerCase().replace(/[\s/]+/g, '_');
+      return CATEGORY_LABELS[key] || String(act || '').replace(/_/g, ' ');
+    };
 
-    function formatActivity(cat) {
-      if (cat === 'general_meeting') return 'General Meeting';
-      if (cat === 'board_meeting') return 'Board Meeting';
-      if (cat === 'meeting') return 'Meeting';
-      return 'Fire/EMS Staffing';
-    }
-
-    function showToast(msg) {
+    const el = (id) => document.getElementById(id);
+    const showToast = (msg, isErr = false) => {
       const t = el('toast');
       t.textContent = msg;
+      t.className = `rounded-lg border px-4 py-2.5 text-sm font-medium ${isErr ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800'}`;
       t.classList.remove('hidden');
-      clearTimeout(showToast._h);
-      showToast._h = setTimeout(() => t.classList.add('hidden'), 2600);
+      setTimeout(() => t.classList.add('hidden'), 4000);
+    };
+
+    const PAGE_TITLES = {
+      dashboard: 'Dashboard',
+      rewards: 'Rewards Catalog',
+      history: 'History & Ledger',
+      admin: 'Approvals Queue',
+      account: 'Account'
+    };
+
+    function formatDate(val) {
+      if (!val) return '—';
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
-    async function api(action, payload = {}, timeoutMs = 15000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(Object.assign({ action, token: state.token }, payload)),
-          signal: controller.signal
-        });
-        return await res.json();
-      } finally {
-        clearTimeout(timer);
+    function itemThumbSvg(name) {
+      const n = String(name || '').toLowerCase();
+      if (n.includes('hat') || n.includes('cap')) {
+        return `<svg viewBox="0 0 80 60" class="h-14 w-14 text-[#131d2e]" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 38c0-13 10-22 22-22s22 9 22 22H18z" fill="#1e2c44"/><path d="M12 41c14 5 42 5 56 0" stroke-linecap="round"/></svg>`;
       }
+      if (n.includes('jacket') || n.includes('carhartt')) {
+        return `<svg viewBox="0 0 80 60" class="h-14 w-14 text-amber-800" fill="currentColor"><path d="M26 12h28l10 14-7 7-5-6v27H28V27l-5 6-7-7 10-14z" opacity="0.85"/></svg>`;
+      }
+      return `<svg viewBox="0 0 80 60" class="h-14 w-14 text-[#1e2c44]" fill="currentColor"><path d="M25 13h30l11 12-7 8-6-5v26H27V27l-6 5-7-8 11-11z"/></svg>`;
     }
 
-    function persistSession(token, user) {
-      state.token = token;
-      state.user = user;
-      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ token, user })); } catch (_) {}
-    }
-
-    function clearSession() {
-      state.token = '';
-      state.user = null;
-      try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
-    }
-
-    function setTab(tab) {
-      state.activeTab = tab;
-      ['home', 'rewards', 'history'].forEach(t => {
-        el('tab-' + t).classList.toggle('hidden', t !== tab);
+    async function api(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
       });
-      document.querySelectorAll('.bottom-nav button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      return res.json();
     }
 
-    function syncChips() {
-      const current = el('shiftCategory').value;
-      document.querySelectorAll('#activityChips .chip').forEach(chip => {
-        chip.classList.toggle('active', chip.dataset.cat === current);
-      });
+    function setAuthenticatedView(isAuth) {
+      el('loginView').classList.toggle('hidden', isAuth);
+      el('portalView').classList.toggle('hidden', !isAuth);
+    }
+
+    function formatElapsed(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
     }
 
     function syncLiveTimer() {
-      clearInterval(state.timerHandle);
-      const timerEl = el('liveTimer');
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
       if (!state.openEntry || !state.openEntry.clock_in_at) {
-        timerEl.textContent = '';
+        el('liveTimerBadge').classList.add('hidden');
         return;
       }
-      const start = new Date(state.openEntry.clock_in_at).getTime();
-      const tick = () => {
-        const sec = Math.max(0, Math.floor((Date.now() - start) / 1000));
-        const h = String(Math.floor(sec / 3600)).padStart(2, '0');
-        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
-        const s = String(sec % 60).padStart(2, '0');
-        timerEl.textContent = `Elapsed: ${h}:${m}:${s}`;
-      };
+      const startMs = new Date(state.openEntry.clock_in_at).getTime();
+      const tick = () => { el('liveTimerBadge').textContent = formatElapsed(Date.now() - startMs); };
       tick();
-      state.timerHandle = setInterval(tick, 1000);
+      el('liveTimerBadge').classList.remove('hidden');
+      state.timerInterval = setInterval(tick, 1000);
+    }
+
+    function syncChips() {
+      const activeCat = el('shiftCategory').value;
+      document.querySelectorAll('.chip-btn').forEach((btn) => {
+        const isSel = btn.dataset.cat === activeCat;
+        btn.classList.toggle('border-[#b91c1c]', isSel);
+        btn.classList.toggle('bg-rose-50', isSel);
+        btn.classList.toggle('text-[#991b1b]', isSel);
+      });
     }
 
     function syncTrackerControls() {
       const cat = el('shiftCategory').value;
       const isMeeting = isMeetingCat(cat);
       const hasOpenShift = Boolean(state.openEntry);
-
       el('activityChips').classList.toggle('hidden', hasOpenShift);
       el('clockOutBtn').classList.toggle('hidden', !hasOpenShift);
       el('clockInBtn').classList.toggle('hidden', hasOpenShift || isMeeting);
@@ -545,184 +484,362 @@
         el('openShiftBanner').textContent = `Active ${label} shift since ${new Date(state.openEntry.clock_in_at).toLocaleTimeString()}`;
         el('openShiftBanner').classList.remove('hidden');
       } else {
-        el('trackerStatusLine').textContent = '';
+        el('trackerStatusLine').textContent = isMeeting
+          ? `Status: ${formatActivity(cat)} selected (flat log, no timer)`
+          : 'Status: Off Duty';
         el('openShiftBanner').classList.add('hidden');
       }
       syncChips();
       syncLiveTimer();
     }
 
-    function renderRewards() {
-      const makeCard = r => `
-        <div class="reward-tile">
-          <div class="reward-name">${escapeHtml(r.name)}</div>
-          <div class="reward-pts">${Number(r.points) || 0} pts</div>
-          <button type="button" class="btn btn-ghost" style="width:100%;" onclick="redeemReward('${escapeAttr(r.id || r.name)}')">Redeem</button>
-        </div>`;
-      el('homeRewardsGrid').innerHTML = state.rewards.slice(0, 6).map(makeCard).join('') || '<div class="status-line">No rewards available.</div>';
-      el('allRewardsGrid').innerHTML = state.rewards.map(makeCard).join('') || '<div class="status-line">No rewards available.</div>';
+    function statusBadge(status) {
+      const s = String(status || '').toLowerCase();
+      if (s === 'approved' || s === 'posted') return '<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 capitalize">' + s + '</span>';
+      if (s === 'rejected') return '<span class="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-800">Rejected</span>';
+      return '<span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">Pending</span>';
     }
 
-    function renderHistory() {
-      const rows = state.entries.map(e => `
-        <div class="list-row">
-          <div>
-            <strong>${escapeHtml(formatActivity(e.category))}</strong>
-            <div class="status-line" style="margin:2px 0 0;">${escapeHtml(e.status)} ${e.hours ? `· ${e.hours}h` : ''}</div>
-          </div>
-          <strong>${Number(e.points) || 0} pts</strong>
-        </div>`).join('');
-      el('historyList').innerHTML = rows || '<div class="status-line">No time submissions yet.</div>';
+    function renderHistoryTable() {
+      const isOwner = Boolean(state.member?.is_owner);
+      el('historyHeadRow').innerHTML = `
+        <th class="py-2">Date</th>
+        <th class="py-2">Activity</th>
+        <th class="py-2">Hours</th>
+        <th class="py-2">Points</th>
+        <th class="py-2">Status</th>
+        ${isOwner ? '<th class="py-2">Approved By</th>' : ''}
+      `;
 
-      const canApprove = ['admin', 'officer', 'approver', 'owner'].includes((state.user?.role || '').toLowerCase());
-      el('approvalsCard').classList.toggle('hidden', !canApprove);
-      if (canApprove) {
-        const pendingHtml = state.pendingApprovals.map(p => `
-          <div class="list-row">
-            <div>
-              <strong>${escapeHtml(p.name || p.email)}</strong>
-              <div class="status-line" style="margin:2px 0 0;">${escapeHtml(formatActivity(p.category))} · ${Number(p.points) || 0} pts</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn btn-ghost" onclick="decideEntry('${escapeAttr(p.id)}','approved')">Approve</button>
-              <button type="button" class="btn btn-ghost" onclick="decideEntry('${escapeAttr(p.id)}','rejected')">Deny</button>
-            </div>
-          </div>`).join('');
-        el('approvalsList').innerHTML = pendingHtml || '<div class="status-line">No pending submissions.</div>';
-      }
+      const filtered = (state.history || []).filter((row) => {
+        const act = String(row.activity || '').toLowerCase().replace(/[\s/]+/g, '_');
+        const st = String(row.status || '').toLowerCase();
+        const kind = String(row.kind || '').toLowerCase();
+
+        if (state.historyActivity !== 'all') {
+          if (state.historyActivity === 'fire_ems_staffing') {
+            if (act !== 'fire_ems_staffing' && act !== 'operational') return false;
+          } else if (act.indexOf(state.historyActivity) === -1) {
+            return false;
+          }
+        }
+        if (state.historyFilter === 'time') return kind === 'time';
+        if (state.historyFilter === 'approved') return st === 'approved';
+        if (state.historyFilter === 'pending') return st === 'pending';
+        if (state.historyFilter === 'redemption') return act.indexOf('redemption') !== -1;
+        return true;
+      });
+
+      const colSpan = isOwner ? 6 : 5;
+      el('historyBody').innerHTML = filtered.length
+        ? filtered.map((row) => {
+            const pts = Number(row.points || 0);
+            const ptsClass = pts > 0 ? 'text-emerald-700' : (pts < 0 ? 'text-rose-700' : 'text-slate-500');
+            const ptsLabel = pts > 0 ? `+${pts}` : `${pts}`;
+            const hrsLabel = row.hours !== null && row.hours !== undefined ? `${row.hours}h` : '—';
+            const approverCell = isOwner
+              ? `<td class="py-2.5 text-slate-600">${row.approved_by_name || row.approved_by || '—'}</td>`
+              : '';
+            return `
+              <tr>
+                <td class="py-2.5 text-slate-600">${formatDate(row.date)}</td>
+                <td class="py-2.5 font-semibold text-slate-900">${formatActivity(row.activity)}</td>
+                <td class="py-2.5 text-slate-700">${hrsLabel}</td>
+                <td class="py-2.5 font-bold ${ptsClass}">${ptsLabel}</td>
+                <td class="py-2.5">${statusBadge(row.status)}</td>
+                ${approverCell}
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="${colSpan}" class="py-3 text-slate-500">No matching history items.</td></tr>`;
     }
 
-    function escapeHtml(str) {
-      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    function switchTab(tab) {
+      document.querySelectorAll('[id^="tab-"]').forEach((sec) => sec.classList.add('hidden'));
+      el(`tab-${tab}`)?.classList.remove('hidden');
+      if (el('pageTitle')) el('pageTitle').textContent = PAGE_TITLES[tab] || 'Dashboard';
+
+      document.querySelectorAll('aside .nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('bg-white/10', active);
+        btn.classList.toggle('text-white', active);
+      });
+      document.querySelectorAll('nav.fixed .nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('text-[#b91c1c]', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-slate-600', !active);
+      });
+      if (tab === 'history') renderHistoryTable();
+      if (tab === 'admin' && state.member?.is_owner) loadAdmin();
     }
 
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/`/g, '&#96;');
-    }
-
-    function renderAll() {
-      el('pointsBadge').textContent = `${state.balance} pts`;
-      syncTrackerControls();
-      renderRewards();
-      renderHistory();
-    }
-
-    async function bootstrap(silent = false) {
-      const data = await api('bootstrap');
-      if (!data.ok) {
-        if (!silent) showToast(data.error || 'Could not load portal.');
-        clearSession();
-        showAuth();
-        return;
-      }
-      state.user = data.user;
-      state.balance = data.balance;
-      state.rates = data.rates || {};
-      state.rewards = data.rewards || [];
-      state.openEntry = data.openEntry || null;
-      state.entries = data.entries || [];
-      state.ledger = data.ledger || [];
-      state.pendingApprovals = data.pendingApprovals || [];
-      renderAll();
-    }
-
-    function showAuth() {
-      el('appView').classList.add('hidden');
-      el('authView').classList.remove('hidden');
-    }
-
-    function showApp() {
-      el('authView').classList.add('hidden');
-      el('appView').classList.remove('hidden');
-    }
-
-    window.redeemReward = async function(rewardId) {
-      const res = await api('redeemReward', { rewardId });
-      if (!res.ok) return showToast(res.error || 'Redemption failed.');
-      showToast(`Redeemed ${res.reward.name}`);
-      bootstrap(true);
-    };
-
-    window.decideEntry = async function(entryId, decision) {
-      const res = await api('approveTimeEntry', { entryId, decision });
-      if (!res.ok) return showToast(res.error || 'Action failed.');
-      showToast(`Submission ${decision}`);
-      bootstrap(true);
-    };
-
-    el('loginForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const email = el('loginEmail').value.trim();
-      const password = el('loginPassword').value;
-      const res = await api('login', { email, password });
-      if (!res.ok) return showToast(res.error || 'Sign in failed.');
-      persistSession(res.token, res.user);
-      showApp();
-      await bootstrap();
+    el('forgotPasswordBtn').addEventListener('click', () => {
+      el('loginForm').classList.add('hidden');
+      el('forgotPasswordPanel').classList.remove('hidden');
+      el('loginMsg').textContent = '';
     });
 
-    el('logoutBtn').addEventListener('click', async () => {
-      try { await api('logout'); } catch (_) {}
-      clearSession();
-      showAuth();
+    el('backToLoginBtn').addEventListener('click', () => {
+      el('forgotPasswordPanel').classList.add('hidden');
+      el('loginForm').classList.remove('hidden');
     });
 
-    document.querySelectorAll('#activityChips .chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        el('shiftCategory').value = chip.dataset.cat;
+    document.querySelectorAll('.chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        el('shiftCategory').value = btn.dataset.cat;
         syncTrackerControls();
       });
     });
 
+    document.querySelectorAll('.hist-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.historyFilter = btn.dataset.filter;
+        document.querySelectorAll('.hist-filter').forEach((b) => {
+          const active = b.dataset.filter === state.historyFilter;
+          b.className = active
+            ? 'hist-filter rounded-full bg-[#131d2e] px-3 py-1 text-xs font-semibold text-white'
+            : 'hist-filter rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700';
+        });
+        renderHistoryTable();
+      });
+    });
+
+    el('historyActivityFilter').addEventListener('change', (e) => {
+      state.historyActivity = e.target.value;
+      renderHistoryTable();
+    });
+
+    el('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      el('loginMsg').textContent = '';
+      const data = await api({ action: 'login', email: el('loginEmail').value.trim(), password: el('loginPassword').value });
+      if (!data.ok) {
+        el('loginMsg').textContent = data.error || 'Sign in failed.';
+        return;
+      }
+      state.token = data.token;
+      state.member = data.member;
+      sessionStorage.setItem('hfc_token', data.token);
+      setAuthenticatedView(true);
+      await loadDashboard();
+    });
+
+    const handleLogout = () => {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      sessionStorage.removeItem('hfc_token');
+      state = { token: '', member: null, openEntry: null, balance: 0, history: [], historyFilter: 'all', historyActivity: 'all', rewardsKey: '', timerInterval: null };
+      setAuthenticatedView(false);
+    };
+    el('logoutBtn').addEventListener('click', handleLogout);
+    el('mobileLogoutBtn').addEventListener('click', handleLogout);
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function renderRewards(rewards) {
+      const nextKey = JSON.stringify({ balance: state.balance, rewards });
+      if (nextKey === state.rewardsKey) return;
+      state.rewardsKey = nextKey;
+
+      el('dashRewardsGrid').innerHTML = rewards.slice(0, 6).map((rw) => `
+        <button type="button" onclick="switchTab('rewards')" class="group flex flex-col items-center rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-center hover:border-[#b91c1c]">
+          <div class="flex h-16 w-full items-center justify-center rounded bg-white">${itemThumbSvg(rw.name)}</div>
+          <div class="mt-2 line-clamp-1 text-xs font-bold text-slate-900">${rw.name}</div>
+          <div class="text-[11px] text-slate-500">${rw.points_cost} pts</div>
+        </button>
+      `).join('') || '<div class="col-span-full text-xs text-slate-500">No active rewards.</div>';
+
+      el('rewardsGrid').innerHTML = rewards.map((rw) => {
+        const cost = Number(rw.points_cost || 0);
+        const rPct = cost > 0 ? Math.min(100, Math.round((state.balance / cost) * 100)) : 100;
+        const needed = Math.max(0, cost - state.balance);
+        const canRedeem = Number(rw.stock_qty || 0) > 0 && state.balance >= cost;
+        return `
+          <div class="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="space-y-3">
+              <div class="flex h-24 items-center justify-center rounded-lg bg-slate-50">${itemThumbSvg(rw.name)}</div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-slate-900">${rw.name}</div>
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">${cost} pts</span>
+              </div>
+              <div class="text-xs text-slate-500">Stock: ${rw.stock_qty}</div>
+              <div class="space-y-1">
+                <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                  <div class="h-full rounded-full bg-[#b91c1c]" style="width:${rPct}%"></div>
+                </div>
+                <div class="text-xs ${needed === 0 ? 'font-semibold text-emerald-700' : 'text-slate-500'}">
+                  ${needed === 0 ? 'Ready to redeem' : `${needed} more points to unlock`}
+                </div>
+              </div>
+            </div>
+            <button onclick="redeemReward('${rw.reward_id}')" ${canRedeem ? '' : 'disabled'}
+              class="rounded-lg bg-[#b91c1c] px-3 py-2.5 text-sm font-bold text-white hover:bg-[#991b1b] disabled:cursor-not-allowed disabled:opacity-40">
+              ${Number(rw.stock_qty || 0) <= 0 ? 'Out of Stock' : 'Redeem'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadDashboard() {
+      const data = await api({ action: 'dashboard', token: state.token });
+      if (!data.ok) {
+        showToast(data.error || 'Session expired.', true);
+        handleLogout();
+        return;
+      }
+      state.member = data.member;
+      state.openEntry = data.openEntry;
+      state.balance = Number(data.summary.availableBalance || 0);
+      state.history = data.history || [];
+
+      const nameText = data.member.full_name;
+      el('memberBadge').textContent = nameText;
+      el('mobileMemberBadge').textContent = nameText;
+      el('mobileMemberSub').textContent = nameText;
+
+      el('adminTabBtn').classList.toggle('hidden', !data.member.is_owner);
+      el('mobileAdminBtn').classList.toggle('hidden', !data.member.is_owner);
+
+      const cap = Number(data.summary.annualCap || 500);
+      const earned = Number(data.summary.cycleEarned || 0);
+      const pct = cap > 0 ? Math.min(100, Math.round((earned / cap) * 100)) : 0;
+
+      el('kpiBalance').textContent = state.balance;
+      el('rewardsBalance').textContent = state.balance;
+      el('kpiCapLine').textContent = `${earned} of ${cap} Points This Year / Limit`;
+      el('capBar').style.width = `${pct}%`;
+      el('ringPct').textContent = `${pct}%`;
+      el('ringWrap').style.background = `conic-gradient(#b91c1c ${pct * 3.6}deg, #e2e8f0 0deg)`;
+      el('kpiHours').textContent = data.summary.totalHours;
+      el('kpiPending').textContent = data.summary.pendingHours;
+
+      syncTrackerControls();
+      renderHistoryTable();
+
+      const rewards = (data.rewards || []).filter((rw) => {
+        const name = String(rw.name || '').toLowerCase();
+        return name && !name.includes('0-point exchange') && Number(rw.points_cost || 0) > 0;
+      });
+      renderRewards(rewards);
+    }
+
     el('clockInBtn').addEventListener('click', async () => {
       const category = el('shiftCategory').value;
-      const res = await api('clockIn', { category });
-      if (!res.ok) return showToast(res.error || 'Clock in failed.');
-      state.openEntry = res.openEntry;
+      if (isMeetingCat(category)) return;
+      const prevOpen = state.openEntry;
+      state.openEntry = { entry_id: '', category, clock_in_at: new Date().toISOString() };
       syncTrackerControls();
-      showToast('Clocked in');
-      bootstrap(true);
+
+      const res = await api({ action: 'clock_in', token: state.token, category });
+      if (!res.ok) {
+        state.openEntry = prevOpen;
+        syncTrackerControls();
+        return showToast(res.error, true);
+      }
+      showToast(`Clocked in (${formatActivity(category)}).`);
+      loadDashboard();
     });
 
     el('clockOutBtn').addEventListener('click', async () => {
-      const res = await api('clockOut');
-      if (!res.ok) return showToast(res.error || 'Clock out failed.');
-      state.openEntry = null;
-      syncTrackerControls();
-      showToast(`Logged ${res.hours}h (${res.points} pts pending)`);
-      bootstrap(true);
+      if (!state.openEntry) return;
+      const res = await api({ action: 'clock_out', token: state.token, entry_id: state.openEntry.entry_id });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(`Clocked out (${res.hours} hrs submitted for approval).`);
+      loadDashboard();
     });
 
     el('logMeetingBtn').addEventListener('click', async () => {
       const category = el('shiftCategory').value;
-      const res = await api('logMeeting', { category });
-      if (!res.ok) return showToast(res.error || 'Meeting log failed.');
-      showToast('Meeting submitted for approval');
-      bootstrap(true);
+      const res = await api({ action: 'log_meeting', token: state.token, category });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(`${formatActivity(category)} submitted for approval.`);
+      loadDashboard();
     });
 
-    document.querySelectorAll('.bottom-nav button').forEach(btn => {
-      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    window.redeemReward = async (rewardId) => {
+      const res = await api({ action: 'redeem', token: state.token, reward_id: rewardId });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(`Redeemed (${res.redemption_id}).`);
+      loadDashboard();
+    };
+
+    el('changePasswordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await api({ action: 'change_password', token: state.token, current_password: el('currentPassword').value, new_password: el('newPassword').value });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(res.message || 'Password updated.');
+      handleLogout();
     });
 
-    el('viewAllRewardsBtn').addEventListener('click', () => setTab('rewards'));
+    async function loadAdmin() {
+      const [qRes, rRes] = await Promise.all([
+        api({ action: 'queue', token: state.token }),
+        api({ action: 'admin_roster', token: state.token })
+      ]);
+      if (qRes.ok) {
+        el('queueList').innerHTML = (qRes.pending || []).length
+          ? qRes.pending.map((p) => `
+              <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <div>
+                  <div class="font-semibold text-slate-900">${p.member_name} · ${p.hours} hrs (${p.estimated_points} pts)</div>
+                  <div class="text-xs text-slate-500">${formatActivity(p.category)}</div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="reviewEntry('${p.entry_id}','approved')" class="rounded bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white">Approve</button>
+                  <button onclick="reviewEntry('${p.entry_id}','rejected')" class="rounded bg-rose-600 px-2.5 py-1 text-xs font-semibold text-white">Reject</button>
+                </div>
+              </div>
+            `).join('')
+          : '<div class="text-slate-500">No pending entries.</div>';
+      }
+      if (rRes.ok) {
+        el('rosterBody').innerHTML = (rRes.roster || []).map((m) => `
+          <tr>
+            <td class="py-2 text-slate-500">${m.member_id}</td>
+            <td class="py-2 font-medium text-slate-900">${m.full_name}</td>
+            <td class="py-2 text-slate-600">${m.email}</td>
+            <td class="py-2 font-semibold text-[#b91c1c]">${m.role}</td>
+            <td class="py-2">${m.active_login ? 'Yes' : 'No'}</td>
+            <td class="py-2 text-slate-500">${m.created_by || '—'}</td>
+          </tr>
+        `).join('');
+      }
+    }
 
-    (function init() {
-      try {
-        const raw = sessionStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.token) {
-            state.token = parsed.token;
-            state.user = parsed.user;
-            showApp();
-            bootstrap(true);
-            return;
-          }
-        }
-      } catch (_) {}
-      showAuth();
-    })();
+    window.reviewEntry = async (entryId, decision) => {
+      const res = await api({ action: 'review_entry', token: state.token, entry_id: entryId, decision });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(`Entry ${decision}.`);
+      loadAdmin();
+      loadDashboard();
+    };
+
+    el('provisionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await api({
+        action: 'provision_member',
+        token: state.token,
+        full_name: el('provName').value.trim(),
+        email: el('provEmail').value.trim(),
+        temp_password: el('provPassword').value,
+        role: el('provRole').value
+      });
+      if (!res.ok) return showToast(res.error, true);
+      showToast(res.updated ? `Updated ${res.member_id} and reset password.` : `Created ${res.member_id}.`);
+      el('provisionForm').reset();
+      loadAdmin();
+    });
+
+    syncTrackerControls();
+    const savedToken = sessionStorage.getItem('hfc_token');
+    if (savedToken) {
+      state.token = savedToken;
+      setAuthenticatedView(true);
+      loadDashboard();
+    }
   </script>
 </body>
 </html>
