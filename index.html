@@ -196,7 +196,6 @@
                       <span id="kpiBalance" class="text-4xl font-black tracking-tight text-slate-900">0</span>
                       <span class="text-sm font-bold uppercase text-slate-500">PTS</span>
                     </div>
-                    <div id="kpiCapLine" class="mt-1 text-xs text-slate-600">0 of 500 yearly limit</div>
                   </div>
                   <div class="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-100" id="ringWrap">
                     <span id="ringPct" class="text-xs font-extrabold text-slate-800">0%</span>
@@ -962,16 +961,13 @@
       el('mobileAdminBtn').classList.toggle('hidden', !data.member.is_owner);
 
       const cap = Number(data.summary.annualCap || 500);
-      const earned = Number(data.summary.cycleEarned || 0);
-      const isCapped = cap > 0 && earned >= cap;
-      const pct = cap > 0 ? Math.min(100, Math.round((earned / cap) * 100)) : 0;
+      const rawEarned = Number(data.summary.cycleEarned ?? state.balance ?? 0);
+      const clampedEarned = cap > 0 ? Math.min(cap, Math.max(0, rawEarned)) : Math.max(0, rawEarned);
+      const pct = cap > 0 ? Math.min(100, Math.round((clampedEarned / cap) * 100)) : 0;
       const formatPts = (val) => Number(Number(val || 0).toFixed(2)).toString();
 
       el('kpiBalance').textContent = formatPts(state.balance);
       el('rewardsBalance').textContent = formatPts(state.balance);
-      el('kpiCapLine').textContent = isCapped
-        ? `${cap}/${cap}`
-        : `${formatPts(earned)} of ${cap} yearly limit`;
       el('capBar').style.width = `${pct}%`;
       el('ringPct').textContent = `${pct}%`;
       el('ringWrap').style.background = `conic-gradient(#b91c1c ${pct * 3.6}deg, #e2e8f0 0deg)`;
@@ -1077,6 +1073,17 @@
       if (current) sel.value = current;
     }
 
+    function resolveCreatorName(createdBy, roster) {
+      if (!createdBy) return '—';
+      const raw = String(createdBy).trim();
+      if (!raw || raw === '—') return '—';
+      const match = (roster || []).find((m) => (
+        String(m.member_id || '').toLowerCase() === raw.toLowerCase() ||
+        String(m.email || '').toLowerCase() === raw.toLowerCase()
+      ));
+      return match?.full_name || raw;
+    }
+
     function renderRosterTable(roster) {
       populateResetMemberSelect(roster);
       el('rosterBody').innerHTML = (roster || []).map((m) => `
@@ -1086,7 +1093,7 @@
           <td class="py-2 text-slate-600">${m.email}</td>
           <td class="py-2 font-semibold text-[#b91c1c]">${m.role}</td>
           <td class="py-2">${m.active_login ? 'Yes' : 'No'}</td>
-          <td class="py-2 text-slate-500">${m.created_by || '—'}</td>
+          <td class="py-2 text-slate-500">${resolveCreatorName(m.created_by, roster)}</td>
         </tr>
       `).join('');
     }
