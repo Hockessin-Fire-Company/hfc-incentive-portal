@@ -187,6 +187,7 @@
                   <button type="button" data-cat="auxiliary" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Auxiliary</button>
                   <button type="button" data-cat="general_meeting" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">General Meeting</button>
                   <button type="button" data-cat="board_meeting" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Board Meeting</button>
+                  <button type="button" data-cat="company_meeting" class="chip-btn rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-500">Company Meeting</button>
                 </div>
 
                 <select id="shiftCategory" class="sr-only">
@@ -196,6 +197,7 @@
                   <option value="auxiliary">Auxiliary</option>
                   <option value="general_meeting">General Meeting</option>
                   <option value="board_meeting">Board Meeting</option>
+                  <option value="company_meeting">Company Meeting</option>
                 </select>
               </div>
 
@@ -252,6 +254,7 @@
                 <option value="auxiliary">Auxiliary</option>
                 <option value="general_meeting">General Meeting</option>
                 <option value="board_meeting">Board Meeting</option>
+                <option value="company_meeting">Company Meeting</option>
                 <option value="redemption">Redemption</option>
               </select>
             </div>
@@ -385,10 +388,11 @@
       auxiliary: 'Auxiliary',
       general_meeting: 'General Meeting',
       board_meeting: 'Board Meeting',
+      company_meeting: 'Company Meeting',
       meeting: 'General Meeting'
     };
 
-    const isMeetingCat = (cat) => ['general_meeting', 'board_meeting', 'meeting'].includes(String(cat || '').toLowerCase());
+    const isMeetingCat = (cat) => ['general_meeting', 'board_meeting', 'company_meeting', 'meeting'].includes(String(cat || '').toLowerCase());
     const formatActivity = (act) => {
       const key = String(act || '').toLowerCase().replace(/[\s/]+/g, '_');
       return CATEGORY_LABELS[key] || String(act || '').replace(/_/g, ' ');
