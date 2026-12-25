@@ -219,7 +219,7 @@
                       <span id="kpiBalance" class="text-4xl font-black tracking-tight text-white">0</span>
                       <span class="text-sm font-extrabold uppercase text-white">PTS</span>
                     </div>
-                    <div id="kpiPendingPoints" class="mt-1 text-xs font-bold text-amber-200">0 pts pending</div>
+                    <div id="kpiPendingPoints" class="mt-1 hidden text-xs font-bold text-amber-200"></div>
                   </div>
                   <div class="flex shrink-0 flex-col items-center gap-1">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Yearly Cap</span>
@@ -1043,15 +1043,16 @@
 
       const isCapped = cap > 0 && earned >= cap;
       const remainingCap = cap > 0 ? Math.max(0, cap - earned) : Infinity;
-      const eligiblePendingPts = cap > 0 ? Math.min(pendingPts, remainingCap) : pendingPts;
+      const eligiblePendingPts = isCapped ? 0 : Math.min(pendingPts, remainingCap);
 
       el('kpiBalance').textContent = formatPts(state.balance);
-      if (!isCapped) {
-        el('kpiPendingPoints').textContent = `${formatPts(eligiblePendingPts)} pts pending`;
-      } else if (pendingPts > 0) {
-        el('kpiPendingPoints').textContent = `0 pts eligible · ${formatPts(pendingPts)} pending (cap reached)`;
+      const pendingEl = el('kpiPendingPoints');
+      if (!isCapped && eligiblePendingPts > 0) {
+        pendingEl.textContent = `${formatPts(eligiblePendingPts)} pts pending`;
+        pendingEl.classList.remove('hidden');
       } else {
-        el('kpiPendingPoints').textContent = '0 pts pending';
+        pendingEl.textContent = '';
+        pendingEl.classList.add('hidden');
       }
       el('rewardsBalance').textContent = formatPts(state.balance);
       el('ringCapLabel').textContent = `${formatPts(cappedEarned)}/${cap}`;
