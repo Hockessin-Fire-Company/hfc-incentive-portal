@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Hockessin Fire Co. — Volunteer Hours Portal</title>
+  <title>HFC Volunteer Hours Portal</title>
+  <link rel="icon" type="image/png" href="./HFC.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./HFC.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="HFC Portal" />
+  <meta name="theme-color" content="#131d2e" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -524,7 +529,7 @@
     };
 
     const PAGE_TITLES = {
-      dashboard: 'Volunteer Hours Portal',
+      dashboard: 'HFC Volunteer Hours Portal',
       rewards: 'Rewards Catalog',
       history: 'History & Ledger',
       admin: 'Approvals Queue',
@@ -584,7 +589,7 @@
       if (n.includes('jacket') || n.includes('carhartt')) {
         return `<svg viewBox="0 0 80 60" class="h-14 w-14 text-amber-900" fill="currentColor"><path d="M26 12h28l10 14-7 7-5-6v27H28V27l-5 6-7-7 10-14z" opacity="0.9"/></svg>`;
       }
-      return `<svg viewBox="0 0 80 60" class="h-14 w-14 text-[#1e2c44]" fill="currentColor"><path d="M25 13h30l11 12-7 8-6-5v26H27V27l-6 5-7-8 11-11z"/></svg>`;
+      return `<svg viewBox="0 0 80 60" class="h-14 w-14 text-[#1e293b]" fill="currentColor"><path d="M25 13h30l11 12-7 8-6-5v26H27V27l-6 5-7-8 11-11z"/></svg>`;
     }
 
     async function api(payload) {
@@ -824,7 +829,7 @@
     function switchTab(tab) {
       document.querySelectorAll('[id^="tab-"]').forEach((sec) => sec.classList.add('hidden'));
       el(`tab-${tab}`)?.classList.remove('hidden');
-      if (el('pageTitle')) el('pageTitle').textContent = PAGE_TITLES[tab] || 'Volunteer Hours Portal';
+      if (el('pageTitle')) el('pageTitle').textContent = PAGE_TITLES[tab] || 'HFC Volunteer Hours Portal';
 
       document.querySelectorAll('aside .nav-btn').forEach((btn) => {
         const active = btn.dataset.tab === tab;
