@@ -219,6 +219,7 @@
                       <span id="kpiBalance" class="text-4xl font-black tracking-tight text-white">0</span>
                       <span class="text-sm font-extrabold uppercase text-white">PTS</span>
                     </div>
+                    <div id="kpiPendingPoints" class="mt-1 text-xs font-bold text-amber-200">0 pts pending</div>
                   </div>
                   <div class="flex shrink-0 flex-col items-center gap-1">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Yearly Cap</span>
@@ -236,7 +237,7 @@
                 </div>
 
                 <div class="mt-3 rounded-lg border border-amber-300 bg-[#fef3c7] px-3 py-2 text-center text-xs font-bold text-amber-950">
-                  Points will post to wallet once approved. All points expire November 15 with no rollover
+                  All points expire November 15 with no rollover
                 </div>
               </div>
 
@@ -1032,7 +1033,16 @@
       const pct = cap > 0 ? Math.min(100, Math.round((earned / cap) * 100)) : 0;
       const formatPts = (val) => Number(Number(val || 0).toFixed(2)).toString();
 
+      const pendingPts = data.summary?.pendingPoints !== undefined
+        ? Number(data.summary.pendingPoints || 0)
+        : (state.history || []).reduce((sum, row) => {
+            const isPending = String(row?.status || '').toLowerCase() === 'pending';
+            const pts = Number(row?.points || 0);
+            return isPending && pts > 0 ? sum + pts : sum;
+          }, 0);
+
       el('kpiBalance').textContent = formatPts(state.balance);
+      el('kpiPendingPoints').textContent = `${formatPts(pendingPts)} pts pending`;
       el('rewardsBalance').textContent = formatPts(state.balance);
       el('ringCapLabel').textContent = `${formatPts(cappedEarned)}/${cap}`;
       el('capBar').style.width = `${pct}%`;
