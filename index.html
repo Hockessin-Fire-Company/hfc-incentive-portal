@@ -1,950 +1,356 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="application-name" content="Volunteer Portal" />
-  <title>Volunteer Portal — Hockessin Fire Co.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HFC Volunteer Portal</title>
+  <link rel="icon" type="image/png" href="./HFC.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./HFC.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="Volunteer Portal" />
+  <meta name="theme-color" content="#131d2e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --navy: #0c1726;
-      --navy-2: #15253b;
-      --crimson: #b91c1c;
-      --crimson-dark: #991b1b;
-      --amber: #eab308;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
-      --warn-bg: #fef9c3;
-      --warn-text: #854d0e;
+    html, body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      max-width: 100%;
     }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+    #tab-dashboard {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
-
-    .hidden { display: none !important; }
-
-    /* Login */
-    .login-wrap {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
+    .mobile-bottom-nav {
+      padding-bottom: calc(0.625rem + env(safe-area-inset-bottom));
     }
-    .login-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--card);
-      border-radius: 12px;
-      padding: 28px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-    }
-    .login-card h1 { margin: 0 0 4px; font-size: 22px; }
-    .login-card p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
-
-    /* App shell */
-    .app-shell {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      min-height: 100vh;
-    }
-    .sidebar {
-      background: var(--navy);
-      color: #e2e8f0;
-      padding: 20px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .brand {
-      padding: 8px 10px 18px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      margin-bottom: 8px;
-    }
-    .brand-title { font-weight: 700; font-size: 16px; color: #fff; }
-    .brand-sub { font-size: 12px; color: #94a3b8; }
-    .nav-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      color: #cbd5e1;
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
-    .nav-btn.active { background: var(--navy-2); color: var(--amber); font-weight: 600; }
-
-    .main-col { display: flex; flex-direction: column; min-width: 0; }
-    .topbar {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .topbar-title { font-size: 20px; font-weight: 700; margin: 0; }
-    .topbar-meta { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
-
-    .content { padding: 24px; max-width: 1260px; width: 100%; margin: 0 auto; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .stack { display: flex; flex-direction: column; gap: 18px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .card-dark {
-      background: var(--navy);
-      color: #f8fafc;
-      border-color: var(--navy-2);
-    }
-    .card-crimson {
-      background: var(--crimson);
-      color: #fff;
-      border-color: var(--crimson-dark);
-    }
-    .card h2, .card h3 { margin: 0 0 10px; font-size: 16px; }
-
-    .kpi-num { font-size: 34px; font-weight: 800; line-height: 1.1; }
-    .kpi-sub { font-size: 13px; opacity: 0.85; margin-top: 6px; }
-
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
-    .card-dark .field label { color: #cbd5e1; }
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      background: #fff;
-      color: var(--text);
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--crimson); color: #fff; }
-    .btn-primary:hover { background: var(--crimson-dark); }
-    .btn-amber { background: var(--amber); color: #111827; }
-    .btn-secondary { background: #e2e8f0; color: var(--text); }
-    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
-
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .chip {
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #f8fafc;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip.active { background: var(--amber); color: #111827; border-color: var(--amber); }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
-    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
-    th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
-
-    .msg { padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
-    .msg-err { background: #fee2e2; color: #991b1b; }
-    .msg-ok { background: #dcfce7; color: #166534; }
-
-    @media (max-width: 860px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; }
-      .brand { border: 0; margin: 0; padding: 4px 8px; }
-      .nav-btn { width: auto; }
+    .portal-main-pad {
+      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen overflow-x-hidden bg-[#f4f5f7] font-sans text-slate-950 antialiased">
   <!-- LOGIN VIEW -->
-  <div id="loginView" class="login-wrap">
-    <form id="loginForm" class="login-card">
-      <h1>Volunteer Portal</h1>
-      <p>Hockessin Fire Co. — Sign in with your member account</p>
-      <div id="loginMsg" class="msg msg-err hidden"></div>
-      <div class="field">
-        <label for="apiUrlInput">Apps Script Web App URL</label>
-        <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" required />
+  <main id="loginView" class="flex min-h-screen items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-300 bg-white p-7 shadow-xl">
+      <div class="mb-6 flex items-center gap-3.5">
+        <img src="./HFC.png" alt="Hockessin Fire Co. logo" class="h-12 w-12 shrink-0 object-contain" />
+        <div class="min-w-0">
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-950">Hockessin Fire Co.</h1>
+          <p class="text-xs font-bold uppercase tracking-wider text-[#b91c1c]">Volunteer Portal</p>
+        </div>
       </div>
-      <div class="field">
-        <label for="loginEmail">Email</label>
-        <input id="loginEmail" type="email" autocomplete="username" required />
-      </div>
-      <div class="field">
-        <label for="loginPassword">Password</label>
-        <input id="loginPassword" type="password" autocomplete="current-password" required />
-      </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
-    </form>
-  </div>
 
-  <!-- PORTAL SHELL -->
-  <div id="appShell" class="app-shell hidden">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-title">Volunteer Portal</div>
-        <div class="brand-sub">Hockessin Fire Co.</div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-900">Email</label>
+          <input id="loginEmail" type="email" required autocomplete="username"
+            class="mt-1.5 w-full rounded-lg border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-950 focus:border-[#b91c1c] focus:outline-none sm:text-sm" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-900">Password</label>
+            <button type="button" id="forgotPasswordBtn" class="text-xs font-semibold text-[#b91c1c] hover:underline">
+              Forgot password?
+            </button>
+          </div>
+          <input id="loginPassword" type="password" required autocomplete="current-password"
+            class="mt-1.5 w-full rounded-lg border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-950 focus:border-[#b91c1c] focus:outline-none sm:text-sm" />
+        </div>
+        <button id="loginSubmitBtn" type="submit"
+          class="w-full rounded-lg bg-[#b91c1c] px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#991b1b] disabled:cursor-not-allowed disabled:opacity-50">
+          Sign In
+        </button>
+        <p id="loginMsg" class="min-h-[1.25rem] text-sm font-semibold text-rose-700"></p>
+      </form>
+
+      <div id="forgotPasswordPanel" class="hidden space-y-4">
+        <div class="rounded-lg border border-slate-300 bg-slate-100 p-4 text-sm text-slate-900">
+          Password resets are handled by an administrator. Please email
+          <a href="mailto:membership@hockessin19.com" class="font-bold text-[#b91c1c] underline">membership@hockessin19.com</a>
+          for assistance.
+        </div>
+        <button type="button" id="backToLoginBtn"
+          class="w-full rounded-lg border border-slate-400 bg-white px-4 py-2 text-sm font-bold text-slate-950 hover:bg-slate-100">
+          Back to sign in
+        </button>
       </div>
-      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
-      <button class="nav-btn" data-view="rewards">Rewards Catalog</button>
-      <button class="nav-btn" data-view="training">Training Log</button>
-      <button class="nav-btn" data-view="documents">Documents</button>
-      <button class="nav-btn" data-view="history">History &amp; Ledger</button>
-      <button class="nav-btn owner-only hidden" data-view="queue">Approvals Queue</button>
-      <button class="nav-btn owner-only hidden" data-view="roster">Member Roster</button>
-      <button class="nav-btn" data-view="account">Account</button>
+    </div>
+  </main>
+
+  <!-- PORTAL VIEW -->
+  <div id="portalView" style="display:none" class="hidden min-h-screen w-full max-w-full overflow-x-hidden md:flex">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="hidden w-60 shrink-0 flex-col bg-[#131d2e] text-white md:flex">
+      <div class="flex flex-col items-center border-b border-white/15 px-5 py-6 text-center">
+        <img src="./HFC.png" alt="Hockessin Fire Co. logo" class="h-16 w-16 object-contain drop-shadow-[0_0_6px_rgba(255,255,255,0.22)]" />
+        <div class="mt-3 text-xs font-extrabold uppercase tracking-widest text-white">Hockessin Fire Co.</div>
+        <div class="text-[11px] font-semibold text-white">Volunteer Portal</div>
+      </div>
+
+      <nav class="flex-1 space-y-1 p-3 text-sm">
+        <button data-tab="dashboard" class="nav-btn flex w-full items-center gap-2.5 rounded-lg bg-white/15 px-3.5 py-2.5 font-bold text-white">
+          <span>Dashboard</span>
+        </button>
+        <button data-tab="rewards" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
+          <span>Rewards Catalog</span>
+        </button>
+        <button data-tab="training" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
+          <span>Training Log</span>
+        </button>
+        <button data-tab="docs" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
+          <span>Documents</span>
+        </button>
+        <button data-tab="history" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
+          <span>History &amp; Ledger</span>
+        </button>
+        <button data-tab="admin" id="adminTabBtn" class="nav-btn hidden flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-bold text-amber-300 hover:bg-white/10">
+          <span>Approvals Queue</span>
+        </button>
+        <button data-tab="account" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
+          <span>Account</span>
+        </button>
+      </nav>
+
+      <div class="border-t border-white/15 p-3">
+        <div id="memberBadge" class="mb-2 truncate px-2 text-xs font-semibold text-white"></div>
+        <button id="logoutBtn" class="w-full rounded-lg border border-white/30 px-3 py-2 text-xs font-bold text-white hover:bg-white/15">
+          Sign out
+        </button>
+      </div>
     </aside>
 
-    <div class="main-col">
-      <header class="topbar">
-        <h1 id="pageTitle" class="topbar-title">Volunteer Portal</h1>
-        <div class="topbar-meta">
-          <span id="memberName">—</span>
-          <button id="refreshBtn" class="btn btn-ghost btn-sm">Refresh</button>
-          <button id="logoutBtn" class="btn btn-secondary btn-sm">Sign Out</button>
+    <!-- MAIN COLUMN -->
+    <div class="portal-main-pad flex min-w-0 flex-1 flex-col overflow-x-hidden md:pb-8">
+      <!-- MOBILE HEADER -->
+      <header class="flex items-center justify-between gap-2 border-b border-white/15 bg-[#131d2e] px-3 py-2.5 text-white md:hidden">
+        <div class="flex min-w-0 flex-1 items-center gap-2">
+          <img src="./HFC.png" alt="Hockessin Fire Co. logo" class="h-8 w-8 shrink-0 object-contain drop-shadow-[0_0_5px_rgba(255,255,255,0.22)]" />
+          <div class="min-w-0 leading-tight">
+            <div class="truncate text-[11px] font-extrabold uppercase tracking-wide text-white">Hockessin Fire Co.</div>
+            <div class="truncate text-[10px] font-semibold text-white">Volunteer Portal</div>
+          </div>
+        </div>
+        <div class="flex shrink-0 items-center gap-1.5">
+          <button data-tab="account" class="nav-btn shrink-0 whitespace-nowrap rounded-lg border border-white/30 px-2 py-1 text-[11px] font-bold text-white hover:bg-white/15">Account</button>
+          <button id="mobileLogoutBtn" class="shrink-0 whitespace-nowrap rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/30 hover:bg-white/25">Sign out</button>
         </div>
       </header>
 
-      <main class="content stack">
-        <div id="globalMsg" class="msg hidden"></div>
+      <!-- DESKTOP TOP BAR -->
+      <header class="hidden items-center justify-between border-b border-slate-300 bg-white px-6 py-4 md:flex">
+        <h1 id="pageTitle" class="text-xl font-extrabold text-slate-950">Volunteer Portal</h1>
+        <div id="mobileMemberSub" class="text-xs font-bold text-slate-900"></div>
+      </header>
 
-        <!-- DASHBOARD -->
-        <section id="view-dashboard" class="stack">
-          <div class="grid-2">
-            <div class="card card-crimson">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong>POINTS WALLET</strong>
-                <span id="capLabel" style="font-size:12px;">0 / 500</span>
-              </div>
-              <div id="walletBalance" class="kpi-num" style="margin-top:10px;">0 PTS</div>
-              <div class="kpi-sub">All points expire November 15 with no rollover</div>
-            </div>
-
-            <div class="card card-dark">
-              <h3>CLOCK IN / OUT</h3>
-              <div id="categoryChips" class="chip-row">
-                <button type="button" class="chip active" data-cat="fire_ems_staffing">Fire/EMS Staffing</button>
-                <button type="button" class="chip" data-cat="training">Training</button>
-                <button type="button" class="chip" data-cat="admin">Admin</button>
-                <button type="button" class="chip" data-cat="auxiliary">Auxiliary</button>
-                <button type="button" class="chip" data-cat="general_meeting">General Meeting</button>
-                <button type="button" class="chip" data-cat="board_meeting">Board Meeting</button>
-                <button type="button" class="chip" data-cat="company_meeting">Company Meeting</button>
-              </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button id="clockBtn" type="button" class="btn btn-primary" style="flex:1;">CLOCK IN</button>
-                <button id="logMeetingBtn" type="button" class="btn btn-amber">LOG MEETING (1 HR)</button>
-              </div>
-              <div id="openShiftStatus" class="kpi-sub">Approval required for time submissions.</div>
-            </div>
+      <main class="mx-auto w-full max-w-6xl min-w-0 space-y-5 p-3.5 sm:p-4 md:p-6">
+        <div class="flex items-center justify-between gap-2 text-xs text-slate-950 md:hidden">
+          <span id="mobileMemberBadge" class="truncate font-bold text-slate-950"></span>
+          <div class="flex shrink-0 items-center gap-3">
+            <button data-tab="history" class="nav-btn font-bold text-slate-900 underline">History</button>
+            <button data-tab="admin" id="mobileAdminBtn" class="nav-btn hidden font-bold text-amber-800 underline">Approvals</button>
           </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <h3>HOURS SUMMARY</h3>
-              <div class="grid-2">
-                <div class="card card-dark" style="padding:14px;">
-                  <div style="font-size:11px;color:#94a3b8;">TOTAL HOURS</div>
-                  <div id="totalHours" class="kpi-num" style="font-size:26px;">0</div>
-                </div>
-                <div class="card" style="padding:14px;background:#fef9c3;border-color:#fde047;">
-                  <div style="font-size:11px;color:#854d0e;">AWAITING APPROVAL</div>
-                  <div id="pendingHours" class="kpi-num" style="font-size:26px;color:#854d0e;">0</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="card">
-              <h3>DOCUMENTS</h3>
-              <div id="dashDocs" class="stack" style="gap:8px;"></div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <h3 style="margin:0;">REWARDS CATALOG</h3>
-              <button type="button" class="btn btn-ghost btn-sm" data-jump="rewards">View all</button>
-            </div>
-            <div id="dashRewards" class="grid-3"></div>
-          </div>
-        </section>
-
-        <!-- REWARDS -->
-        <section id="view-rewards" class="card hidden">
-          <h2>Rewards Catalog</h2>
-          <div id="rewardsGrid" class="grid-3"></div>
-        </section>
-
-        <!-- TRAINING -->
-        <section id="view-training" class="stack hidden">
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-              <div>
-                <h2 style="margin:0;">Training Log</h2>
-                <div style="font-size:13px;color:var(--muted);">Training sessions, skills, and apparatus sign-offs (Fire: Utility 19, Engine 19, Squad 19, Ladder 19 • EMS: A-19, B-19, C-19)</div>
-              </div>
-              <div style="display:flex;gap:8px;align-items:center;">
-                <label for="trainingCategoryFilter" style="font-size:12px;color:var(--muted);">Filter:</label>
-                <select id="trainingCategoryFilter" style="width:auto;">
-                  <option value="all">All Categories</option>
-                  <option value="fire">Fire Apparatus</option>
-                  <option value="ems">EMS Apparatus</option>
-                </select>
-              </div>
-            </div>
-            <div id="clearanceBadges" class="chip-row" style="margin-top:12px;"></div>
-          </div>
-
-          <div id="ownerTrainingCard" class="card owner-only hidden">
-            <h3>Log Member Training</h3>
-            <form id="ownerTrainingForm" class="grid-3">
-              <div class="field">
-                <label for="trnMemberEmail">Member Email</label>
-                <input id="trnMemberEmail" type="email" required />
-              </div>
-              <div class="field">
-                <label for="trnCategory">Apparatus Category</label>
-                <select id="trnCategory" required>
-                  <option value="fire">Fire</option>
-                  <option value="ems">EMS</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="trnApparatus">Apparatus</label>
-                <select id="trnApparatus" required></select>
-              </div>
-              <div class="field">
-                <label for="trnTopic">Training Topic</label>
-                <input id="trnTopic" type="text" required />
-              </div>
-              <div class="field">
-                <label for="trnDate">Date</label>
-                <input id="trnDate" type="date" required />
-              </div>
-              <div class="field">
-                <label for="trnHours">Duration (Hours)</label>
-                <input id="trnHours" type="number" step="0.25" min="0.25" value="1" required />
-              </div>
-              <div class="field" style="grid-column:1/-1;">
-                <label for="trnNotes">What They Did</label>
-                <textarea id="trnNotes" rows="2" required></textarea>
-              </div>
-              <div style="grid-column:1/-1;">
-                <button type="submit" class="btn btn-amber">Save Training Log</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="card">
-            <h3>Training Logs</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Member</th>
-                  <th>Category</th>
-                  <th>Apparatus</th>
-                  <th>Topic</th>
-                  <th>Hours</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody id="trainingLogsBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- DOCUMENTS -->
-        <section id="view-documents" class="card hidden">
-          <h2>SOPs, SOGs &amp; Training Packets</h2>
-          <div id="docsList" class="stack"></div>
-        </section>
-
-        <!-- HISTORY -->
-        <section id="view-history" class="card hidden">
-          <h2>History &amp; Ledger</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Activity</th>
-                <th>Hours</th>
-                <th>Points</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="historyBody"></tbody>
-          </table>
-        </section>
-
-        <!-- QUEUE -->
-        <section id="view-queue" class="card owner-only hidden">
-          <h2>Approvals Queue</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Member</th>
-                <th>Category</th>
-                <th>Hours</th>
-                <th>Est. Points</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="queueBody"></tbody>
-          </table>
-        </section>
-
-        <!-- ROSTER -->
-        <section id="view-roster" class="stack owner-only hidden">
-          <div class="card">
-            <h2>Provision / Reset Member</h2>
-            <form id="provisionForm" class="grid-3">
-              <div class="field">
-                <label for="provMode">Mode</label>
-                <select id="provMode">
-                  <option value="create">Create Member</option>
-                  <option value="reset_password">Reset Password</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="provName">Full Name</label>
-                <input id="provName" type="text" />
-              </div>
-              <div class="field">
-                <label for="provEmail">Email</label>
-                <input id="provEmail" type="email" required />
-              </div>
-              <div class="field">
-                <label for="provRole">Role</label>
-                <select id="provRole">
-                  <option value="operational">operational</option>
-                  <option value="blended">blended</option>
-                  <option value="owner">owner</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="provPassword">Temp Password (10+ chars)</label>
-                <input id="provPassword" type="password" minlength="10" required />
-              </div>
-              <div style="display:flex;align-items:flex-end;padding-bottom:12px;">
-                <button type="submit" class="btn btn-primary">Submit</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="card">
-            <h3>Member Roster</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Role</th>
-                  <th>Active</th>
-                </tr>
-              </thead>
-              <tbody id="rosterBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- ACCOUNT -->
-        <section id="view-account" class="card hidden" style="max-width:480px;">
-          <h2>Change Password</h2>
-          <form id="passwordForm">
-            <div class="field">
-              <label for="curPass">Current Password</label>
-              <input id="curPass" type="password" required />
-            </div>
-            <div class="field">
-              <label for="newPass">New Password (10+ chars)</label>
-              <input id="newPass" type="password" minlength="10" required />
-            </div>
-            <button type="submit" class="btn btn-primary">Update Password</button>
-          </form>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <script>
-    const APPARATUS_BY_CATEGORY = {
-      fire: ['Utility 19', 'Engine 19', 'Squad 19', 'Ladder 19'],
-      ems: ['A-19', 'B-19', 'C-19']
-    };
-
-    const STORAGE_KEYS = {
-      apiUrl: 'vp_api_url',
-      token: 'vp_session_token',
-      member: 'vp_member'
-    };
-
-    const state = {
-      apiUrl: localStorage.getItem(STORAGE_KEYS.apiUrl) || '',
-      token: localStorage.getItem(STORAGE_KEYS.token) || '',
-      member: null,
-      selectedCategory: 'fire_ems_staffing',
-      dashboard: null,
-      training: { logs: [], clearances: [] }
-    };
-
-    function normalizeApparatus(val) {
-      return String(val || '').trim().toLowerCase().replace(/\s+/g, ' ');
-    }
-
-    function inferApparatusCategory(apparatus) {
-      const norm = normalizeApparatus(apparatus);
-      if (APPARATUS_BY_CATEGORY.ems.some((a) => normalizeApparatus(a) === norm)) return 'ems';
-      if (APPARATUS_BY_CATEGORY.fire.some((a) => normalizeApparatus(a) === norm)) return 'fire';
-      return '';
-    }
-
-    function populateApparatusSelect(category, selectedValue) {
-      const select = document.getElementById('trnApparatus');
-      const cat = category === 'ems' ? 'ems' : 'fire';
-      const options = APPARATUS_BY_CATEGORY[cat] || [];
-      select.innerHTML = options
-        .map((unit) => `<option value="${escapeHtml(unit)}">${escapeHtml(unit)}</option>`)
-        .join('');
-      if (selectedValue && options.includes(selectedValue)) {
-        select.value = selectedValue;
-      }
-    }
-
-    function escapeHtml(s) {
-      return String(s ?? '').replace(/[&<>"']/g, (c) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
-    }
-
-    function showMsg(elId, text, isError) {
-      const el = document.getElementById(elId);
-      if (!text) {
-        el.classList.add('hidden');
-        el.textContent = '';
-        return;
-      }
-      el.textContent = text;
-      el.className = 'msg ' + (isError ? 'msg-err' : 'msg-ok');
-      el.classList.remove('hidden');
-    }
-
-    async function apiCall(action, payload = {}) {
-      const url = state.apiUrl.trim();
-      if (!url) throw new Error('Web App URL is not configured.');
-      const body = Object.assign({ action }, payload);
-      if (state.token && action !== 'login') {
-        body.token = state.token;
-      }
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(body)
-      });
-      const data = await res.json();
-      if (!data.ok) {
-        if (/session expired|missing session token/i.test(data.error || '')) {
-          logout();
-        }
-        throw new Error(data.error || 'Request failed.');
-      }
-      return data;
-    }
-
-    function setView(viewName) {
-      document.querySelectorAll('main > section').forEach((sec) => {
-        sec.classList.toggle('hidden', sec.id !== 'view-' + viewName);
-      });
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.view === viewName);
-      });
-
-      const titles = {
-        dashboard: 'Volunteer Portal',
-        rewards: 'Rewards Catalog',
-        training: 'Training Log',
-        documents: 'Documents',
-        history: 'History & Ledger',
-        queue: 'Approvals Queue',
-        roster: 'Member Roster',
-        account: 'Account'
-      };
-      document.getElementById('pageTitle').textContent = titles[viewName] || 'Volunteer Portal';
-      document.title = `${titles[viewName] || 'Volunteer Portal'} — Hockessin Fire Co.`;
-
-      if (viewName === 'queue') loadQueue();
-      if (viewName === 'roster') loadRoster();
-      if (viewName === 'training') loadTraining();
-    }
-
-    function applyRoleVisibility() {
-      const isOwner = Boolean(state.member && state.member.is_owner);
-      document.querySelectorAll('.owner-only').forEach((el) => {
-        el.classList.toggle('hidden', !isOwner);
-      });
-      document.getElementById('memberName').textContent = state.member ? state.member.full_name : '—';
-    }
-
-    function renderDashboard(data) {
-      state.dashboard = data;
-      state.member = data.member || state.member;
-      applyRoleVisibility();
-
-      const s = data.summary || {};
-      document.getElementById('walletBalance').textContent = `${Number(s.availableBalance || 0)} PTS`;
-      document.getElementById('capLabel').textContent = `${Number(s.cycleEarned || 0)} / ${Number(s.annualCap || 500)}`;
-      document.getElementById('totalHours').textContent = Number(s.totalHours || 0);
-      document.getElementById('pendingHours').textContent = Number(s.pendingHours || 0);
-
-      const open = data.openEntry;
-      const clockBtn = document.getElementById('clockBtn');
-      const statusEl = document.getElementById('openShiftStatus');
-      if (open) {
-        clockBtn.textContent = 'CLOCK OUT';
-        statusEl.textContent = `Open shift: ${open.category} (since ${new Date(open.clock_in_at).toLocaleTimeString()})`;
-      } else {
-        clockBtn.textContent = 'CLOCK IN';
-        statusEl.textContent = 'Approval required for time submissions.';
-      }
-
-      const docs = data.docs || [];
-      const docHtml = docs.length
-        ? docs.map((d) => `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener">${escapeHtml(d.title)}</a>`).join('')
-        : '<span style="color:var(--muted);">No documents available.</span>';
-      document.getElementById('dashDocs').innerHTML = docHtml;
-      document.getElementById('docsList').innerHTML = docs.map((d) => `
-        <div class="card" style="padding:14px;display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <strong>${escapeHtml(d.title)}</strong>
-            <div style="font-size:12px;color:var(--muted);">${escapeHtml(d.doc_type || 'Packet')}</div>
-          </div>
-          <a class="btn btn-secondary btn-sm" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Open</a>
         </div>
-      `).join('') || '<p>No documents found.</p>';
 
-      const rewards = data.rewards || [];
-      const rewardCards = rewards.length
-        ? rewards.map((r) => `
-            <div class="card" style="padding:14px;">
-              <strong>${escapeHtml(r.name)}</strong>
-              <div style="font-size:13px;color:var(--muted);margin:6px 0;">${Number(r.points_cost)} PTS • Stock: ${Number(r.stock_qty)}</div>
-              <button type="button" class="btn btn-primary btn-sm" onclick="redeemReward('${escapeHtml(r.reward_id)}')" ${Number(r.stock_qty) <= 0 ? 'disabled' : ''}>Redeem</button>
+        <div id="toast" class="hidden rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-950"></div>
+
+        <!-- DASHBOARD TAB -->
+        <section id="tab-dashboard" class="space-y-5">
+          <div class="grid gap-5 lg:grid-cols-12">
+            <!-- CLOCK IN / OUT CARD -->
+            <div class="order-1 flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-[#0f172a] bg-[#131d2e] p-4 text-white shadow-sm sm:p-5 lg:order-2 lg:col-span-6">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-white">Clock In / Out</span>
+                  <span id="liveTimerBadge" class="hidden rounded-full bg-emerald-500/25 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-200 ring-1 ring-emerald-300/50">00:00:00</span>
+                </div>
+                <div id="trackerStatusLine" class="mt-1 min-h-[1rem] text-xs font-bold text-white"></div>
+
+                <div id="openShiftBanner" class="mt-3 hidden rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-950"></div>
+
+                <div id="activityChips" class="mt-3 flex flex-wrap gap-1.5 sm:gap-2">
+                  <button type="button" data-cat="fire_ems_staffing" class="chip-btn rounded-md border border-white/30 bg-[#1e293b] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#334155] sm:px-3">Fire/EMS Staffing</button>
+                  <button type="button" data-cat="training" class="chip-btn rounded-md border border-white/30 bg-[#1e293b] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#334155] sm:px-3">Training</button>
+                  <button type="button" data-cat="admin" class="chip-btn rounded-md border border-white/30 bg-[#1e293b] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#334155] sm:px-3">Admin</button>
+                  <button type="button" data-cat="auxiliary" class="chip-btn rounded-md border border-white/30 bg-[#1e293b] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#334155] sm:px-3">Auxiliary</button>
+                  <button type="button" data-cat="general_meeting" class="chip-btn rounded-md border border-white/30 bg-[#1e293b] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#334155] sm:px-3">General Meeting</button>
+                  <button type="button" data-cat="board_meeting" class="chip-btn rounded-md border border-white/30 bg-[#1e293b] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#334155] sm:px-3">Board Meeting</button>
+                  <button type="button" data-cat="company_meeting" class="chip-btn rounded-md border border-white/30 bg-[#1e293b] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#334155] sm:px-3">Company Meeting</button>
+                </div>
+
+                <select id="shiftCategory" class="sr-only">
+                  <option value="fire_ems_staffing">Fire/EMS Staffing</option>
+                  <option value="training">Training</option>
+                  <option value="admin">Admin</option>
+                  <option value="auxiliary">Auxiliary</option>
+                  <option value="general_meeting">General Meeting</option>
+                  <option value="board_meeting">Board Meeting</option>
+                  <option value="company_meeting">Company Meeting</option>
+                </select>
+              </div>
+
+              <div>
+                <button id="clockInBtn" class="w-full rounded-lg bg-[#b91c1c] px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-white hover:bg-[#991b1b] disabled:cursor-not-allowed disabled:opacity-50">
+                  Clock In
+                </button>
+                <button id="logMeetingBtn" class="hidden w-full rounded-lg bg-white px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-[#131d2e] hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">
+                  Log Meeting
+                </button>
+                <button id="clockOutBtn" class="hidden w-full rounded-lg bg-amber-400 px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-slate-950 hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-50">
+                  Clock Out
+                </button>
+                <p class="mt-2 text-center text-[11px] font-semibold text-white">Approval Required for Time Submissions</p>
+              </div>
             </div>
-          `).join('')
-        : '<p style="color:var(--muted);">No active rewards.</p>';
-      document.getElementById('dashRewards').innerHTML = rewardCards;
-      document.getElementById('rewardsGrid').innerHTML = rewardCards;
 
-      const history = data.history || [];
-      document.getElementById('historyBody').innerHTML = history.map((h) => `
-        <tr>
-          <td>${escapeHtml(h.date ? new Date(h.date).toLocaleDateString() : '')}</td>
-          <td>${escapeHtml(h.reward_name || h.activity || '')}</td>
-          <td>${h.hours == null ? '—' : escapeHtml(h.hours)}</td>
-          <td>${escapeHtml(h.points)}</td>
-          <td><span class="badge ${h.status === 'approved' || h.status === 'posted' ? 'badge-ok' : 'badge-warn'}">${escapeHtml(h.status)}</span></td>
-        </tr>
-      `).join('') || '<tr><td colspan="5">No history yet.</td></tr>';
+            <!-- POINTS WALLET & HOURS CARDS -->
+            <div class="order-2 flex min-w-0 flex-col gap-5 lg:order-1 lg:col-span-6">
+              <div class="rounded-xl border border-[#991b1b] bg-[#b91c1c] p-4 text-white shadow-sm sm:p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-white">
+                      <span>Points Wallet</span>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                      <span id="kpiBalance" class="text-4xl font-black tracking-tight text-white">0</span>
+                      <span class="text-sm font-extrabold uppercase text-white">PTS</span>
+                    </div>
+                    <div id="kpiPendingPoints" class="mt-1 hidden text-xs font-bold text-amber-200"></div>
+                  </div>
+                  <div class="flex shrink-0 flex-col items-center gap-1">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Yearly Cap</span>
+                    <div class="relative flex h-16 w-16 items-center justify-center rounded-full p-1.5 ring-2 ring-white/40" id="ringWrap">
+                      <span class="relative z-10 flex h-full w-full items-center justify-center rounded-full bg-[#7f1d1d]">
+                        <span id="ringPct" class="text-sm font-black text-white">0%</span>
+                      </span>
+                    </div>
+                    <span id="ringCapLabel" class="text-[11px] font-extrabold text-white">0/500</span>
+                  </div>
+                </div>
 
-      if (data.training) {
-        state.training = data.training;
-        renderTraining();
-      }
-    }
+                <div class="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[#7f1d1d]">
+                  <div id="capBar" class="h-full rounded-full bg-white transition-all" style="width:0%"></div>
+                </div>
 
-    function renderTraining() {
-      const filterCat = document.getElementById('trainingCategoryFilter').value;
-      const clearances = state.training.clearances || [];
-      const filteredClearances = clearances.filter((c) => {
-        if (filterCat === 'all') return true;
-        const cat = c.apparatus_category || inferApparatusCategory(c.apparatus_label || c.apparatus);
-        return cat === filterCat;
-      });
+                <div class="mt-3 rounded-lg border border-amber-300 bg-[#fef3c7] px-3 py-2 text-center text-xs font-bold text-amber-950">
+                  All points expire November 15 with no rollover
+                </div>
+              </div>
 
-      document.getElementById('clearanceBadges').innerHTML = filteredClearances.length
-        ? filteredClearances.map((c) => `
-            <span class="chip">${escapeHtml(c.apparatus_label || c.apparatus)}: ${escapeHtml(c.status)}</span>
-          `).join('')
-        : '<span style="font-size:13px;color:var(--muted);">No clearances in this filter.</span>';
+              <div class="rounded-xl border border-[#1e293b] bg-[#334155] p-4 text-white shadow-sm sm:p-5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-white">Hours Summary</div>
+                <div class="mt-3 grid grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-white/25 bg-[#0f172a] p-3.5 text-center">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wide text-white">Total Hours</div>
+                    <div id="kpiHours" class="mt-1 text-2xl font-black text-white">0</div>
+                  </div>
+                  <div class="rounded-lg border border-amber-300 bg-[#fef3c7] p-3.5 text-center">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wide text-amber-950">Awaiting Approval</div>
+                    <div id="kpiPending" class="mt-1 text-2xl font-black text-amber-950">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-      const logs = state.training.logs || [];
-      const filteredLogs = logs.filter((l) => {
-        if (filterCat === 'all') return true;
-        const cat = l.apparatus_category || inferApparatusCategory(l.apparatus);
-        return cat === filterCat;
-      });
+          <!-- TRAINING & DOCS SUMMARY CARDS -->
+          <div class="grid gap-5 md:grid-cols-2">
+            <div class="flex flex-col justify-between gap-4 rounded-xl border border-[#1e293b] bg-[#131d2e] p-4 text-white shadow-sm sm:p-5">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-white">Driver &amp; Training Log</span>
+                  <span id="dashTrainingBadge" class="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">0 hrs</span>
+                </div>
+                <p class="mt-2 text-sm font-semibold text-white">
+                  Individual Fire &amp; EMS training logs, apparatus sign-offs, and clearances.
+                </p>
+                <div id="dashTrainingChips" class="mt-3 flex flex-wrap gap-2 text-xs font-bold"></div>
+              </div>
+              <div class="flex items-center justify-between gap-3 border-t border-white/15 pt-3">
+                <button type="button" data-tab="training" class="nav-btn rounded-lg bg-amber-400 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide text-slate-950 hover:bg-amber-300">
+                  Open Training Log
+                </button>
+                <button type="button" data-tab="history" class="nav-btn text-xs font-bold text-white underline hover:text-amber-200">
+                  Hours Ledger
+                </button>
+              </div>
+            </div>
 
-      document.getElementById('trainingLogsBody').innerHTML = filteredLogs.map((l) => {
-        const cat = (l.apparatus_category || inferApparatusCategory(l.apparatus) || l.category || '').toUpperCase();
-        return `
-          <tr>
-            <td>${escapeHtml(l.training_date ? new Date(l.training_date).toLocaleDateString() : '')}</td>
-            <td>${escapeHtml(l.member_name || l.member_email || l.member_id || '')}</td>
-            <td>${escapeHtml(cat)}</td>
-            <td>${escapeHtml(l.apparatus || '')}</td>
-            <td>${escapeHtml(l.training_topic || '')}</td>
-            <td>${escapeHtml(l.duration_hours)}</td>
-            <td>${escapeHtml(l.what_they_did || '')}</td>
-          </tr>
-        `;
-      }).join('') || '<tr><td colspan="7">No training logs match this filter.</td></tr>';
-    }
+            <div class="flex flex-col justify-between gap-4 rounded-xl border border-slate-300 bg-white p-4 text-slate-950 shadow-sm sm:p-5">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-950">SOPs, SOGs &amp; Documents</span>
+                  <span id="dashDocsCount" class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-900 ring-1 ring-slate-300">0 docs</span>
+                </div>
+                <p class="mt-2 text-sm font-semibold text-slate-700">
+                  SOPs, SOGs, Bylaws, driver packets, and company references.
+                </p>
+                <div id="dashDocsLinks" class="mt-3 space-y-1.5 text-xs font-bold"></div>
+              </div>
+              <div class="flex items-center justify-between gap-3 border-t border-slate-200 pt-3">
+                <button type="button" data-tab="docs" class="nav-btn rounded-lg bg-[#131d2e] px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide text-white hover:bg-[#1e2c44]">
+                  Browse Docs
+                </button>
+                <span class="text-[11px] font-semibold text-slate-600">Role-filtered library</span>
+              </div>
+            </div>
+          </div>
 
-    async function loadDashboard() {
-      const data = await apiCall('dashboard');
-      renderDashboard(data);
-    }
+          <!-- REWARDS CATALOG STRIP -->
+          <div class="rounded-xl border border-[#0f172a] bg-[#1e3a5f] p-4 text-white shadow-sm sm:p-5">
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-white">Rewards Catalog</h2>
+              <button type="button" data-tab="rewards" class="nav-btn text-xs font-extrabold text-amber-300 underline hover:text-amber-200">View all</button>
+            </div>
+            <div id="dashRewardsGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></div>
+          </div>
+        </section>
 
-    async function loadTraining() {
-      const data = await apiCall('training_dashboard');
-      state.training = {
-        logs: data.logs || [],
-        clearances: data.clearances || []
-      };
-      renderTraining();
-    }
+        <!-- REWARDS TAB -->
+        <section id="tab-rewards" class="hidden space-y-4">
+          <div class="flex flex-col items-center justify-between gap-3 rounded-xl border border-[#0f172a] bg-[#1e3a5f] p-5 text-center text-white shadow-sm sm:flex-row sm:text-left">
+            <div>
+              <h2 class="text-base font-extrabold text-white">Rewards Catalog</h2>
+              <p class="text-xs font-semibold text-white">Redeem approved points for station apparel and gear.</p>
+            </div>
+            <div class="rounded-lg bg-[#131d2e] px-5 py-2.5 text-center ring-1 ring-white/25">
+              <div class="text-[11px] font-extrabold uppercase text-amber-300">Available Points</div>
+              <div id="rewardsBalance" class="text-xl font-black text-white">0</div>
+            </div>
+          </div>
+          <div id="rewardsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </section>
 
-    async function loadQueue() {
-      const data = await apiCall('queue');
-      const rows = data.pending || [];
-      document.getElementById('queueBody').innerHTML = rows.map((r) => `
-        <tr>
-          <td>${escapeHtml(r.member_name)}</td>
-          <td>${escapeHtml(r.category)}</td>
-          <td>${escapeHtml(r.hours)}</td>
-          <td>${escapeHtml(r.estimated_points)}</td>
-          <td>
-            <button class="btn btn-primary btn-sm" onclick="reviewEntry('${escapeHtml(r.entry_id)}','approved')">Approve</button>
-            <button class="btn btn-secondary btn-sm" onclick="reviewEntry('${escapeHtml(r.entry_id)}','rejected')">Reject</button>
-          </td>
-        </tr>
-      `).join('') || '<tr><td colspan="5">No pending entries.</td></tr>';
-    }
+        <!-- TRAINING LOG TAB -->
+        <section id="tab-training" class="hidden space-y-5">
+          <div class="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#0f172a] bg-[#131d2e] p-5 text-white shadow-sm sm:flex-row sm:items-center">
+            <div>
+              <h2 class="text-base font-extrabold text-white">Driver &amp; Training Log</h2>
+              <p class="text-xs font-semibold text-slate-200">
+                Individual Fire &amp; EMS training logs and apparatus clearances. Policies &amp; packets live in Documents.
+              </p>
+            </div>
+            <button type="button" data-tab="docs" class="nav-btn rounded-lg bg-amber-400 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide text-slate-950 hover:bg-amber-300">
+              View Documents
+            </button>
+          </div>
 
-    async function loadRoster() {
-      const data = await apiCall('admin_roster');
-      const rows = data.roster || [];
-      document.getElementById('rosterBody').innerHTML = rows.map((m) => `
-        <tr>
-          <td>${escapeHtml(m.member_id)}</td>
-          <td>${escapeHtml(m.full_name)}</td>
-          <td>${escapeHtml(m.email)}</td>
-          <td>${escapeHtml(m.role)}</td>
-          <td>${m.active_login ? 'Yes' : 'No'}</td>
-        </tr>
-      `).join('');
-    }
+          <div id="trainingClearanceCards" class="grid gap-4 md:grid-cols-2"></div>
 
-    window.redeemReward = async function (rewardId) {
-      try {
-        await apiCall('redeem', { reward_id: rewardId });
-        showMsg('globalMsg', 'Reward redeemed.', false);
-        await loadDashboard();
-      } catch (err) {
-        showMsg('globalMsg', err.message, true);
-      }
-    };
-
-    window.reviewEntry = async function (entryId, decision) {
-      try {
-        await apiCall('review_entry', { entry_id: entryId, decision });
-        showMsg('globalMsg', `Entry ${decision}.`, false);
-        await Promise.all([loadQueue(), loadDashboard()]);
-      } catch (err) {
-        showMsg('globalMsg', err.message, true);
-      }
-    };
-
-    function logout() {
-      state.token = '';
-      state.member = null;
-      localStorage.removeItem(STORAGE_KEYS.token);
-      localStorage.removeItem(STORAGE_KEYS.member);
-      document.getElementById('appShell').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
-    }
-
-    // Event bindings
-    document.getElementById('apiUrlInput').value = state.apiUrl;
-    populateApparatusSelect('fire');
-
-    document.getElementById('trnCategory').addEventListener('change', (e) => {
-      populateApparatusSelect(e.target.value);
-    });
-    document.getElementById('trainingCategoryFilter').addEventListener('change', renderTraining);
-
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => setView(btn.dataset.view));
-    });
-    document.querySelectorAll('[data-jump]').forEach((btn) => {
-      btn.addEventListener('click', () => setView(btn.dataset.jump));
-    });
-
-    document.querySelectorAll('#categoryChips .chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('#categoryChips .chip').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        state.selectedCategory = chip.dataset.cat;
-      });
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      showMsg('loginMsg', '', true);
-      state.apiUrl = document.getElementById('apiUrlInput').value.trim();
-      localStorage.setItem(STORAGE_KEYS.apiUrl, state.apiUrl);
-      try {
-        const data = await apiCall('login', {
-          email: document.getElementById('loginEmail').value.trim(),
-          password: document.getElementById('loginPassword').value
-        });
-        state.token = data.token;
-        state.member = data.member;
-        localStorage.setItem(STORAGE_KEYS.token, data.token);
-        localStorage.setItem(STORAGE_KEYS.member, JSON.stringify(data.member));
-        document.getElementById('loginView').classList.add('hidden');
-        document.getElementById('appShell').classList.remove('hidden');
-        setView('dashboard');
-        await loadDashboard();
-      } catch (err) {
-        showMsg('loginMsg', err.message, true);
-      }
-    });
-
-    document.getElementById('clockBtn').addEventListener('click', async () => {
-      try {
-        const open = state.dashboard && state.dashboard.openEntry;
-        if (open) {
-          await apiCall('clock_out', { entry_id: open.entry_id });
-          showMsg('globalMsg', 'Clocked out.', false);
-        } else {
-          await apiCall('clock_in', { category: state.selectedCategory });
-          showMsg('globalMsg', 'Clocked in.', false);
-        }
-        await loadDashboard();
-      } catch (err) {
-        showMsg('globalMsg', err.message, true);
-      }
-    });
-
-    document.getElementById('logMeetingBtn').addEventListener('click', async () => {
-      try {
-        await apiCall('log_meeting', { category: 'general_meeting' });
-        showMsg('globalMsg', 'Meeting logged for approval.', false);
-        await loadDashboard();
-      } catch (err) {
-        showMsg('globalMsg', err.message, true);
-      }
-    });
-
-    document.getElementById('ownerTrainingForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      try {
-        await apiCall('owner_add_training', {
-          member_email: document.getElementById('trnMemberEmail').value.trim(),
-          category: document.getElementById('trnCategory').value,
-          apparatus: document.getElementById('trnApparatus').value,
-          training_topic: document.getElementById('trnTopic').value.trim(),
-          training_date: document.getElementById('trnDate').value,
-          duration_hours: Number(document.getElementById('trnHours').value),
-          what_they_did: document.getElementById('trnNotes').value.trim()
-        });
-        e.target.reset();
-        populateApparatusSelect('fire');
-        showMsg('globalMsg', 'Training log saved.', false);
-        await loadTraining();
-      } catch (err) {
-        showMsg('globalMsg', err.message, true);
-      }
-    });
-
-    document.getElementById('provisionForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      try {
-        await apiCall('provision_member', {
-          mode: document.getElementById('provMode').value,
-          full_name: document.getElementById('provName').value.trim(),
-          email: document.getElementById('provEmail').value.trim(),
-          role: document.getElementById('provRole').value,
-          temp_password: document.getElementById('provPassword').value
-        });
-        e.target.reset();
-        showMsg('globalMsg', 'Member updated.', false);
-        await loadRoster();
-      } catch (err) {
-        showMsg('globalMsg', err.message, true);
-      }
-    });
-
-    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      try {
-        await apiCall('change_password', {
-          current_password: document.getElementById('curPass').value,
-          new_password: document.getElementById('newPass').value
-        });
-        e.target.reset();
-        showMsg('globalMsg', 'Password updated. Please sign in again.', false);
-        setTimeout(logout, 1200);
-      } catch (err) {
-        showMsg('globalMsg', err.message, true);
-      }
-    });
-
-    document.getElementById('refreshBtn').addEventListener('click', () => loadDashboard().catch((e) => showMsg('globalMsg', e.message, true)));
-    document.getElementById('logoutBtn').addEventListener('click', logout);
-
-    // Auto-resume if token exists
-    if (state.apiUrl && state.token) {
-      const cached = localStorage.getItem(STORAGE_KEYS.member);
-      if (cached) {
-        try { state.member = JSON.parse(cached); } catch (_) {}
-      }
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('appShell').classList.remove('hidden');
-      applyRoleVisibility();
-      loadDashboard().catch(() => {});
-    }
-  </script>
-</body>
-</html>
+          <!-- OWNER-ONLY LOG FORM -->
+          <div id="ownerTrainingPanel" class="hidden rounded-xl border border-amber-400 bg-white p-5 shadow-sm">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-950">Log Member Training (Owner)</h3>
+            <form id="ownerTrainingForm" class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <select id="trMemberSelect" required class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-
