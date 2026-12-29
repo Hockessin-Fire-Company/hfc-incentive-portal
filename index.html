@@ -113,9 +113,6 @@
         <button data-tab="documents" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
           <span>Documents</span>
         </button>
-        <button data-tab="history" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
-          <span>History &amp; Ledger</span>
-        </button>
         <button data-tab="admin" id="adminTabBtn" class="nav-btn hidden flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-bold text-amber-300 hover:bg-white/10">
           <span>Approvals Queue</span>
         </button>
@@ -146,7 +143,6 @@
         <div class="flex shrink-0 items-center gap-1.5">
           <button data-tab="training" class="nav-btn shrink-0 whitespace-nowrap rounded-lg border border-white/30 px-2 py-1 text-[11px] font-bold text-white hover:bg-white/15">Training</button>
           <button data-tab="documents" class="nav-btn shrink-0 whitespace-nowrap rounded-lg border border-white/30 px-2 py-1 text-[11px] font-bold text-white hover:bg-white/15">Docs</button>
-          <button data-tab="account" class="nav-btn shrink-0 whitespace-nowrap rounded-lg border border-white/30 px-2 py-1 text-[11px] font-bold text-white hover:bg-white/15">Account</button>
           <button id="mobileLogoutBtn" class="shrink-0 whitespace-nowrap rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/30 hover:bg-white/25">Sign out</button>
         </div>
       </header>
@@ -252,27 +248,31 @@
               <!-- HOURS SUMMARY CARD -->
               <div class="rounded-xl border border-[#1e293b] bg-[#334155] p-4 text-white shadow-sm sm:p-5">
                 <div class="text-xs font-extrabold uppercase tracking-wider text-white">Hours Summary</div>
-                <div class="mt-3 grid grid-cols-2 gap-3">
-                  <div class="rounded-lg border border-white/25 bg-[#0f172a] p-3.5 text-center">
-                    <div class="text-[11px] font-extrabold uppercase tracking-wide text-white">Total Hours</div>
-                    <div id="kpiHours" class="mt-1 text-2xl font-black text-white">0</div>
+                <div class="mt-3 grid grid-cols-3 gap-2.5">
+                  <div class="rounded-lg border border-white/25 bg-[#0f172a] p-3 text-center">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wide text-white">Total Hours</div>
+                    <div id="kpiHours" class="mt-1 text-xl font-black text-white sm:text-2xl">0</div>
                   </div>
-                  <div class="rounded-lg border border-amber-300 bg-[#fef3c7] p-3.5 text-center">
-                    <div class="text-[11px] font-extrabold uppercase tracking-wide text-amber-950">Awaiting Approval</div>
-                    <div id="kpiPending" class="mt-1 text-2xl font-black text-amber-950">0</div>
+                  <div class="rounded-lg border border-sky-300/60 bg-[#1e3a5f] p-3 text-center">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wide text-sky-100">Training Hrs</div>
+                    <div id="kpiTrainingHours" class="mt-1 text-xl font-black text-white sm:text-2xl">0</div>
+                  </div>
+                  <div class="rounded-lg border border-amber-300 bg-[#fef3c7] p-3 text-center">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wide text-amber-950">Awaiting Approval</div>
+                    <div id="kpiPending" class="mt-1 text-xl font-black text-amber-950 sm:text-2xl">0</div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- REWARDS CATALOG STRIP -->
+          <!-- DASHBOARD DOCUMENTS CARD -->
           <div class="rounded-xl border border-[#0f172a] bg-[#1e3a5f] p-4 text-white shadow-sm sm:p-5">
-            <div class="mb-4 flex items-center justify-between gap-2">
-              <h2 class="text-xs font-extrabold uppercase tracking-wider text-white">Rewards Catalog</h2>
-              <button type="button" data-tab="rewards" class="nav-btn text-xs font-extrabold text-amber-300 underline hover:text-amber-200">View all</button>
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-white">Documents</h2>
+              <button type="button" data-tab="documents" class="nav-btn text-xs font-extrabold text-amber-300 underline hover:text-amber-200">View all</button>
             </div>
-            <div id="dashRewardsGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></div>
+            <div id="dashDocumentsList" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
           </div>
         </section>
 
@@ -306,6 +306,30 @@
                 <option value="Fire">Fire</option>
                 <option value="EMS">EMS</option>
               </select>
+            </div>
+
+            <!-- TRAINING INSIGHT CARDS -->
+            <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div class="rounded-lg border border-white/20 bg-[#0f172a] p-3.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Total Training Hours</div>
+                <div id="trStatTotalHours" class="mt-1 text-2xl font-black text-white">0</div>
+                <div id="trStatSessions" class="mt-0.5 text-[11px] font-semibold text-slate-300">0 sessions</div>
+              </div>
+              <div class="rounded-lg border border-white/20 bg-[#0f172a] p-3.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">Fire vs. EMS Hours</div>
+                <div id="trStatSplit" class="mt-1 text-lg font-black text-white">0F / 0E</div>
+                <div id="trStatAvg" class="mt-0.5 text-[11px] font-semibold text-slate-300">Avg 0 hrs/session</div>
+              </div>
+              <div class="rounded-lg border border-white/20 bg-[#0f172a] p-3.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Top Apparatus</div>
+                <div id="trStatTopApparatus" class="mt-1 truncate text-lg font-black text-white">—</div>
+                <div id="trStatTopApparatusSub" class="mt-0.5 text-[11px] font-semibold text-slate-300">No entries yet</div>
+              </div>
+              <div class="rounded-lg border border-white/20 bg-[#0f172a] p-3.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Top Topic / Driver</div>
+                <div id="trStatTopTopic" class="mt-1 truncate text-lg font-black text-white">—</div>
+                <div id="trStatDriverCount" class="mt-0.5 text-[11px] font-semibold text-slate-300">0 driver entries</div>
+              </div>
             </div>
           </div>
 
@@ -373,8 +397,28 @@
           <div id="documentsList" class="grid gap-3 sm:grid-cols-2"></div>
         </section>
 
-        <!-- HISTORY & LEDGER TAB -->
-        <section id="tab-history" class="hidden space-y-4">
+        <!-- ACCOUNT TAB (INCLUDES HISTORY & LEDGER) -->
+        <section id="tab-account" class="hidden space-y-5">
+          <div class="max-w-lg space-y-4 rounded-xl border border-slate-300 bg-white p-5 shadow-sm sm:p-6">
+            <h2 class="text-base font-extrabold text-slate-950">Change Password</h2>
+            <form id="changePasswordForm" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-950">Current Password</label>
+                <input id="currentPassword" type="password" required
+                  class="mt-1 w-full rounded-lg border border-slate-400 px-3 py-2 text-base text-slate-950 sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-950">New Password (10+ chars)</label>
+                <input id="newPassword" type="password" minlength="10" required
+                  class="mt-1 w-full rounded-lg border border-slate-400 px-3 py-2 text-base text-slate-950 sm:text-sm" />
+              </div>
+              <button type="submit" class="rounded-lg bg-[#b91c1c] px-4 py-2 text-sm font-bold text-white hover:bg-[#991b1b] disabled:cursor-not-allowed disabled:opacity-50">
+                Update Password
+              </button>
+            </form>
+          </div>
+
+          <!-- HISTORY & LEDGER UNDER ACCOUNT -->
           <div class="space-y-4 rounded-xl border border-slate-300 bg-white p-4 shadow-sm sm:p-5">
             <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
               <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-950">History &amp; Ledger</h2>
@@ -436,28 +480,6 @@
                 <tbody id="historyBody" class="divide-y divide-slate-200"></tbody>
               </table>
             </div>
-          </div>
-        </section>
-
-        <!-- ACCOUNT TAB -->
-        <section id="tab-account" class="hidden max-w-lg">
-          <div class="space-y-4 rounded-xl border border-slate-300 bg-white p-5 shadow-sm sm:p-6">
-            <h2 class="text-base font-extrabold text-slate-950">Change Password</h2>
-            <form id="changePasswordForm" class="space-y-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-950">Current Password</label>
-                <input id="currentPassword" type="password" required
-                  class="mt-1 w-full rounded-lg border border-slate-400 px-3 py-2 text-base text-slate-950 sm:text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-950">New Password (10+ chars)</label>
-                <input id="newPassword" type="password" minlength="10" required
-                  class="mt-1 w-full rounded-lg border border-slate-400 px-3 py-2 text-base text-slate-950 sm:text-sm" />
-              </div>
-              <button type="submit" class="rounded-lg bg-[#b91c1c] px-4 py-2 text-sm font-bold text-white hover:bg-[#991b1b] disabled:cursor-not-allowed disabled:opacity-50">
-                Update Password
-              </button>
-            </form>
           </div>
         </section>
 
@@ -536,7 +558,7 @@
     <nav class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 gap-2 border-t border-slate-300 bg-white px-3 pt-2.5 shadow-[0_-6px_20px_rgba(15,23,42,0.12)] md:hidden">
       <button data-tab="dashboard" class="nav-btn flex items-center justify-center rounded-xl bg-[#b91c1c] py-3 text-xs font-extrabold text-white">Home</button>
       <button data-tab="rewards" class="nav-btn flex items-center justify-center rounded-xl bg-slate-100 py-3 text-xs font-bold text-slate-950 ring-1 ring-slate-300">Rewards</button>
-      <button data-tab="history" class="nav-btn flex items-center justify-center rounded-xl bg-slate-100 py-3 text-xs font-bold text-slate-950 ring-1 ring-slate-300">History</button>
+      <button data-tab="account" class="nav-btn flex items-center justify-center rounded-xl bg-slate-100 py-3 text-xs font-bold text-slate-950 ring-1 ring-slate-300">Account</button>
     </nav>
   </div>
 
@@ -631,7 +653,6 @@
       rewards: 'Rewards Catalog',
       training: 'Training Log',
       documents: 'Documents',
-      history: 'History & Ledger',
       admin: 'Approvals Queue',
       account: 'Account'
     };
@@ -643,6 +664,15 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function cleanRoster(roster) {
+      return (roster || []).filter((m) => {
+        const email = String(m?.email || '').trim();
+        const name = String(m?.full_name || '').trim();
+        const id = String(m?.member_id || '').trim();
+        return Boolean(email || name || id);
+      });
     }
 
     function normalizeApparatusKey(val) {
@@ -672,10 +702,83 @@
       const sel = el('trMemberSelect');
       if (!sel) return;
       const current = sel.value;
-      sel.innerHTML = '<option value="">Select member...</option>' + (roster || []).map((m) => (
-        `<option value="${escapeHtml(m.email)}">${escapeHtml(m.full_name)} (${escapeHtml(m.email)})</option>`
-      )).join('');
-      if (current) sel.value = current;
+      const members = cleanRoster(roster).filter((m) => String(m.email || '').trim());
+      sel.innerHTML = '<option value="">Select member...</option>' + members.map((m) => {
+        const email = String(m.email).trim();
+        const name = String(m.full_name || email).trim();
+        return `<option value="${escapeHtml(email)}">${escapeHtml(name)} (${escapeHtml(email)})</option>`;
+      }).join('');
+      if (current && members.some((m) => String(m.email).trim() === current)) {
+        sel.value = current;
+      }
+    }
+
+    function computeTrainingHours() {
+      const fromLogs = (state.trainingLogs || []).reduce((sum, row) => {
+        const hrs = Number(row.duration_hours ?? row.hours ?? 0);
+        return Number.isFinite(hrs) && hrs > 0 ? sum + hrs : sum;
+      }, 0);
+      if (fromLogs > 0) return fromLogs;
+      return (state.history || []).reduce((sum, row) => {
+        const act = String(row.activity || '').toLowerCase();
+        if (!act.includes('training')) return sum;
+        const hrs = Number(row.hours || 0);
+        return Number.isFinite(hrs) && hrs > 0 ? sum + hrs : sum;
+      }, 0);
+    }
+
+    function formatHrsCompact(val) {
+      const n = Number(val || 0);
+      if (!Number.isFinite(n)) return '0';
+      return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, '');
+    }
+
+    function renderTrainingInsights(logs) {
+      const list = logs || [];
+      let totalHours = 0;
+      let fireHours = 0;
+      let emsHours = 0;
+      let driverCount = 0;
+      const apparatusHours = new Map();
+      const topicHours = new Map();
+
+      list.forEach((row) => {
+        const hrs = Number(row.duration_hours ?? row.hours ?? 0);
+        const validHrs = Number.isFinite(hrs) && hrs > 0 ? hrs : 0;
+        totalHours += validHrs;
+
+        const cat = String(row.apparatus_category || row.category || inferApparatusCategory(row.apparatus) || '').toLowerCase();
+        if (cat === 'fire') fireHours += validHrs;
+        if (cat === 'ems') emsHours += validHrs;
+
+        const app = String(row.apparatus || '').trim();
+        if (app) apparatusHours.set(app, (apparatusHours.get(app) || 0) + validHrs);
+
+        const topic = String(row.training_topic || '').trim();
+        if (topic) {
+          topicHours.set(topic, (topicHours.get(topic) || 0) + validHrs);
+          if (topic.toLowerCase().includes('driver')) driverCount += 1;
+        }
+      });
+
+      const sessions = list.length;
+      const avgHrs = sessions > 0 ? totalHours / sessions : 0;
+
+      const topAppEntry = Array.from(apparatusHours.entries()).sort((a, b) => b[1] - a[1])[0];
+      const topTopicEntry = Array.from(topicHours.entries()).sort((a, b) => b[1] - a[1])[0];
+
+      if (el('trStatTotalHours')) el('trStatTotalHours').textContent = `${formatHrsCompact(totalHours)} hrs`;
+      if (el('trStatSessions')) el('trStatSessions').textContent = `${sessions} ${sessions === 1 ? 'session' : 'sessions'}`;
+      if (el('trStatSplit')) el('trStatSplit').textContent = `${formatHrsCompact(fireHours)}F / ${formatHrsCompact(emsHours)}E`;
+      if (el('trStatAvg')) el('trStatAvg').textContent = `Avg ${formatHrsCompact(avgHrs)} hrs/session`;
+      if (el('trStatTopApparatus')) el('trStatTopApparatus').textContent = topAppEntry ? topAppEntry[0] : '—';
+      if (el('trStatTopApparatusSub')) {
+        el('trStatTopApparatusSub').textContent = topAppEntry ? `${formatHrsCompact(topAppEntry[1])} hrs logged` : 'No entries yet';
+      }
+      if (el('trStatTopTopic')) el('trStatTopTopic').textContent = topTopicEntry ? topTopicEntry[0] : '—';
+      if (el('trStatDriverCount')) {
+        el('trStatDriverCount').textContent = `${driverCount} driver ${driverCount === 1 ? 'entry' : 'entries'}`;
+      }
     }
 
     function renderTrainingLogsTable() {
@@ -685,6 +788,8 @@
         const cat = String(row.apparatus_category || row.category || inferApparatusCategory(row.apparatus) || '').toLowerCase();
         return cat === filterCat.toLowerCase();
       });
+
+      renderTrainingInsights(logs);
 
       el('trainingLogsBody').innerHTML = logs.length
         ? logs.map((row) => {
@@ -706,23 +811,34 @@
 
     function renderDocuments() {
       const list = el('documentsList');
-      if (!list) return;
+      const dashList = el('dashDocumentsList');
       const docs = state.docs || [];
-      list.innerHTML = docs.length
-        ? docs.map((doc) => {
-            const safeUrl = /^https?:\/\//i.test(String(doc.url || '')) ? String(doc.url) : '#';
-            return `
-              <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer"
-                 class="flex items-center justify-between gap-3 rounded-xl border border-slate-300 bg-white p-4 shadow-sm hover:border-[#b91c1c]">
-                <div class="min-w-0">
-                  <div class="truncate text-sm font-extrabold text-slate-950">${escapeHtml(doc.title || 'Document')}</div>
-                  <div class="text-xs font-semibold text-slate-600">${escapeHtml(doc.doc_type || 'Document')}</div>
-                </div>
-                <span class="shrink-0 rounded-lg bg-[#131d2e] px-3 py-1.5 text-xs font-bold text-white">Open</span>
-              </a>
-            `;
-          }).join('')
-        : '<div class="rounded-xl border border-slate-300 bg-white p-4 text-sm font-semibold text-slate-700">No documents available.</div>';
+
+      const docCardHtml = (doc) => {
+        const safeUrl = /^https?:\/\//i.test(String(doc.url || '')) ? String(doc.url) : '#';
+        return `
+          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer"
+             class="flex items-center justify-between gap-3 rounded-xl border border-slate-300 bg-white p-4 text-slate-950 shadow-sm hover:border-[#b91c1c]">
+            <div class="min-w-0">
+              <div class="truncate text-sm font-extrabold text-slate-950">${escapeHtml(doc.title || 'Document')}</div>
+              <div class="text-xs font-semibold text-slate-600">${escapeHtml(doc.doc_type || 'Document')}</div>
+            </div>
+            <span class="shrink-0 rounded-lg bg-[#131d2e] px-3 py-1.5 text-xs font-bold text-white">Open</span>
+          </a>
+        `;
+      };
+
+      if (list) {
+        list.innerHTML = docs.length
+          ? docs.map(docCardHtml).join('')
+          : '<div class="rounded-xl border border-slate-300 bg-white p-4 text-sm font-semibold text-slate-700">No documents available.</div>';
+      }
+
+      if (dashList) {
+        dashList.innerHTML = docs.length
+          ? docs.slice(0, 3).map(docCardHtml).join('')
+          : '<div class="col-span-full rounded-lg border border-white/20 bg-[#131d2e] p-3.5 text-xs font-semibold text-slate-200">No documents available.</div>';
+      }
     }
 
     function parseDateSafe(val) {
@@ -942,7 +1058,7 @@
 
       grid.innerHTML = entries.map(([mk, hrs]) => {
         const selected = state.historyMonth === mk;
-        const formattedHrs = Number.isInteger(hrs) ? String(hrs) : hrs.toFixed(2).replace(/\.?0+$/, '');
+        const formattedHrs = formatHrsCompact(hrs);
         return `
           <button type="button" data-month="${mk}" class="month-card flex flex-col items-center justify-center rounded-lg border px-3 py-2 text-center transition ${
             selected
@@ -1048,7 +1164,7 @@
       if (tab === 'documents') {
         renderDocuments();
       }
-      if (tab === 'history') {
+      if (tab === 'account') {
         syncMonthFilterOptions();
         renderHistoryTable();
       }
@@ -1155,6 +1271,7 @@
           what_they_did: whatDid
         });
         renderTrainingLogsTable();
+        el('kpiTrainingHours').textContent = computeTrainingHours();
         e.currentTarget.reset();
         populateTrainingApparatus('');
         showToast('Training entry saved.');
@@ -1220,14 +1337,6 @@
       const nextKey = JSON.stringify({ balance: state.balance, rewards });
       if (nextKey === state.rewardsKey) return;
       state.rewardsKey = nextKey;
-
-      el('dashRewardsGrid').innerHTML = rewards.slice(0, 6).map((rw) => `
-        <button type="button" onclick="switchTab('rewards')" class="group flex flex-col items-center rounded-lg border border-white/25 bg-[#131d2e] p-3 text-center text-white hover:border-amber-300">
-          <div class="flex h-16 w-full items-center justify-center rounded bg-white">${itemThumbSvg(rw.name)}</div>
-          <div class="mt-2 line-clamp-1 text-xs font-extrabold text-white">${escapeHtml(rw.name)}</div>
-          <div class="text-[11px] font-bold text-amber-300">${escapeHtml(rw.points_cost)} pts</div>
-        </button>
-      `).join('') || '<div class="col-span-full text-center text-xs font-bold text-white">No active rewards.</div>';
 
       el('rewardsGrid').innerHTML = rewards.map((rw) => {
         const cost = Number(rw.points_cost || 0);
@@ -1318,6 +1427,7 @@
       el('ringPct').textContent = `${pct}%`;
       el('ringWrap').style.background = `conic-gradient(#ffffff ${pct * 3.6}deg, rgba(255,255,255,0.28) 0deg)`;
       el('kpiHours').textContent = data.summary.totalHours;
+      el('kpiTrainingHours').textContent = data.summary.trainingHours ?? computeTrainingHours();
       el('kpiPending').textContent = data.summary.pendingHours;
 
       const rewards = (data.rewards || []).filter((rw) => {
@@ -1414,12 +1524,15 @@
       const sel = el('resetMemberSelect');
       if (!sel) return;
       const current = sel.value;
-      sel.innerHTML = '<option value="">Select member from roster...</option>' + (roster || []).map((m) => `
+      const members = cleanRoster(roster).filter((m) => String(m.email || '').trim());
+      sel.innerHTML = '<option value="">Select member from roster...</option>' + members.map((m) => `
         <option value="${escapeHtml(m.email)}" data-name="${escapeHtml(m.full_name)}" data-role="${escapeHtml(m.role)}">
-          ${escapeHtml(m.full_name)} (${escapeHtml(m.email)}) — ${escapeHtml(m.role)}
+          ${escapeHtml(m.full_name || m.email)} (${escapeHtml(m.email)}) — ${escapeHtml(m.role || 'operational')}
         </option>
       `).join('');
-      if (current) sel.value = current;
+      if (current && members.some((m) => String(m.email).trim() === current)) {
+        sel.value = current;
+      }
     }
 
     function resolveCreatorName(createdBy, roster) {
@@ -1434,16 +1547,17 @@
     }
 
     function renderRosterTable(roster) {
-      populateResetMemberSelect(roster);
-      populateTrainingMemberSelect(roster);
-      el('rosterBody').innerHTML = (roster || []).map((m) => `
+      const members = cleanRoster(roster);
+      populateResetMemberSelect(members);
+      populateTrainingMemberSelect(members);
+      el('rosterBody').innerHTML = members.map((m) => `
         <tr>
           <td class="py-2 font-semibold text-white">${escapeHtml(m.member_id)}</td>
           <td class="py-2 font-bold text-white">${escapeHtml(m.full_name)}</td>
           <td class="py-2 font-semibold text-white">${escapeHtml(m.email)}</td>
           <td class="py-2 font-extrabold text-amber-300">${escapeHtml(m.role)}</td>
           <td class="py-2 font-bold text-white">${m.active_login ? 'Yes' : 'No'}</td>
-          <td class="py-2 font-semibold text-white">${escapeHtml(resolveCreatorName(m.created_by, roster))}</td>
+          <td class="py-2 font-semibold text-white">${escapeHtml(resolveCreatorName(m.created_by, members))}</td>
         </tr>
       `).join('');
     }
@@ -1471,7 +1585,7 @@
           : '<div class="font-bold text-amber-950">No pending entries.</div>';
       }
       if (rRes && rRes.ok) {
-        state.roster = rRes.roster || [];
+        state.roster = cleanRoster(rRes.roster || []);
         state.rosterLoadedAt = Date.now();
         renderRosterTable(state.roster);
       } else if (rosterFresh) {
