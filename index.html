@@ -107,6 +107,12 @@
         <button data-tab="rewards" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
           <span>Rewards Catalog</span>
         </button>
+        <button data-tab="training" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
+          <span>Training Log</span>
+        </button>
+        <button data-tab="docs" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
+          <span>SOPs &amp; Docs</span>
+        </button>
         <button data-tab="history" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
           <span>History &amp; Ledger</span>
         </button>
@@ -145,14 +151,17 @@
 
       <!-- DESKTOP TOP BAR -->
       <header class="hidden items-center justify-between border-b border-slate-300 bg-white px-6 py-4 md:flex">
-        <h1 id="pageTitle" class="text-xl font-extrabold text-slate-950">Volunteer Portal</h1>
+        <h1 id="pageTitle" class="text-xl font-extrabold text-slate-950">HFC Volunteer Portal</h1>
         <div id="mobileMemberSub" class="text-xs font-bold text-slate-900"></div>
       </header>
 
       <main class="mx-auto w-full max-w-6xl min-w-0 space-y-5 p-3.5 sm:p-4 md:p-6">
         <div class="flex items-center justify-between gap-2 text-xs text-slate-950 md:hidden">
           <span id="mobileMemberBadge" class="truncate font-bold text-slate-950"></span>
-          <button data-tab="admin" id="mobileAdminBtn" class="nav-btn hidden shrink-0 font-bold text-amber-800 underline">Approvals Queue</button>
+          <div class="flex shrink-0 items-center gap-3">
+            <button data-tab="history" class="nav-btn font-bold text-slate-900 underline">History</button>
+            <button data-tab="admin" id="mobileAdminBtn" class="nav-btn hidden font-bold text-amber-800 underline">Approvals</button>
+          </div>
         </div>
 
         <div id="toast" class="hidden rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-950"></div>
@@ -258,6 +267,49 @@
             </div>
           </div>
 
+          <!-- TRAINING & DOCS SUMMARY CARDS -->
+          <div class="grid gap-5 md:grid-cols-2">
+            <div class="flex flex-col justify-between gap-4 rounded-xl border border-[#1e293b] bg-[#131d2e] p-4 text-white shadow-sm sm:p-5">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-white">Driver &amp; Training Log</span>
+                  <span id="dashTrainingBadge" class="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">0 hrs</span>
+                </div>
+                <p id="dashTrainingSummary" class="mt-2 text-sm font-semibold text-white">
+                  Apparatus tracking &amp; sign-offs for Engine 19 and Ambulance.
+                </p>
+                <div id="dashTrainingChips" class="mt-3 flex flex-wrap gap-2 text-xs font-bold"></div>
+              </div>
+              <div class="flex items-center justify-between gap-3 border-t border-white/15 pt-3">
+                <button type="button" data-tab="training" class="nav-btn rounded-lg bg-amber-400 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide text-slate-950 hover:bg-amber-300">
+                  Open Training Log
+                </button>
+                <button type="button" data-tab="history" class="nav-btn text-xs font-bold text-white underline hover:text-amber-200">
+                  Hours Ledger
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between gap-4 rounded-xl border border-slate-300 bg-white p-4 text-slate-950 shadow-sm sm:p-5">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-950">SOPs, SOGs &amp; Packets</span>
+                  <span id="dashDocsCount" class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-900 ring-1 ring-slate-300">0 docs</span>
+                </div>
+                <p class="mt-2 text-sm font-semibold text-slate-700">
+                  General requirements, apparatus driver packets, and department references.
+                </p>
+                <div id="dashDocsLinks" class="mt-3 space-y-1.5 text-xs font-bold"></div>
+              </div>
+              <div class="flex items-center justify-between gap-3 border-t border-slate-200 pt-3">
+                <button type="button" data-tab="docs" class="nav-btn rounded-lg bg-[#131d2e] px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide text-white hover:bg-[#1e2c44]">
+                  Browse Docs
+                </button>
+                <span class="text-[11px] font-semibold text-slate-600">Role-filtered library</span>
+              </div>
+            </div>
+          </div>
+
           <!-- REWARDS CATALOG STRIP -->
           <div class="rounded-xl border border-[#0f172a] bg-[#1e3a5f] p-4 text-white shadow-sm sm:p-5">
             <div class="mb-4 flex items-center justify-between gap-2">
@@ -281,6 +333,94 @@
             </div>
           </div>
           <div id="rewardsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </section>
+
+        <!-- TRAINING LOG TAB -->
+        <section id="tab-training" class="hidden space-y-5">
+          <div class="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#0f172a] bg-[#131d2e] p-5 text-white shadow-sm sm:flex-row sm:items-center">
+            <div>
+              <h2 class="text-base font-extrabold text-white">Driver &amp; Training Log</h2>
+              <p class="text-xs font-semibold text-slate-200">
+                Apparatus-specific progress and officer sign-offs. General requirements live in SOPs &amp; Docs.
+              </p>
+            </div>
+            <button type="button" data-tab="docs" class="nav-btn rounded-lg bg-amber-400 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide text-slate-950 hover:bg-amber-300">
+              View Packets
+            </button>
+          </div>
+
+          <div id="trainingClearanceCards" class="grid gap-4 md:grid-cols-2"></div>
+
+          <!-- OWNER-ONLY LOG FORM -->
+          <div id="ownerTrainingPanel" class="hidden rounded-xl border border-amber-400 bg-white p-5 shadow-sm">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-950">Log Member Training (Owner)</h3>
+            <form id="ownerTrainingForm" class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <select id="trMemberSelect" required class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950">
+                <option value="">Select member...</option>
+              </select>
+              <select id="trApparatus" required class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950">
+                <option value="engine_19">Engine 19</option>
+                <option value="ambulance">Ambulance</option>
+              </select>
+              <select id="trSessionType" required class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950">
+                <option value="day_driving">Day Driving</option>
+                <option value="night_driving">Night Driving</option>
+                <option value="pump_ops">Pump Operations</option>
+                <option value="ems_driving">EMS Driving / EVOC</option>
+                <option value="skills_check">Skills Sign-Off</option>
+                <option value="quiz">Written / Packet Quiz</option>
+              </select>
+              <input id="trDate" type="date" required class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950" />
+              <input id="trHours" type="number" min="0.25" max="24" step="0.25" placeholder="Duration (hours)" required
+                class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950" />
+              <input id="trWhatDid" type="text" placeholder="What they did (e.g., hydrant hookup, alley dock)" required
+                class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950" />
+              <button type="submit" class="rounded-lg bg-[#131d2e] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#1e2c44] disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-2 lg:col-span-3">
+                Save Training Entry
+              </button>
+            </form>
+          </div>
+
+          <div class="rounded-xl border border-slate-300 bg-white p-4 shadow-sm sm:p-5">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-950">Training Sessions</h3>
+              <select id="trainingApparatusFilter" class="rounded-lg border border-slate-400 bg-white px-3 py-1.5 text-xs font-bold text-slate-950">
+                <option value="all">All Apparatus</option>
+                <option value="engine_19">Engine 19</option>
+                <option value="ambulance">Ambulance</option>
+              </select>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-300 text-xs font-extrabold uppercase text-slate-950">
+                  <tr>
+                    <th class="py-2">Date</th>
+                    <th class="py-2">Member</th>
+                    <th class="py-2">Apparatus</th>
+                    <th class="py-2">What They Did</th>
+                    <th class="py-2">Duration</th>
+                    <th class="py-2">Logged By</th>
+                  </tr>
+                </thead>
+                <tbody id="trainingLogsBody" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DOCS / SOPS / SOGS TAB -->
+        <section id="tab-docs" class="hidden space-y-5">
+          <div class="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#0f172a] bg-[#1e3a5f] p-5 text-white shadow-sm sm:flex-row sm:items-center">
+            <div>
+              <h2 class="text-base font-extrabold text-white">SOPs, SOGs &amp; Training Packets</h2>
+              <p class="text-xs font-semibold text-slate-100">
+                General requirements and reference links filtered for your role.
+              </p>
+            </div>
+            <input id="docsSearchInput" type="search" placeholder="Search SOPs, SOGs, packets..."
+              class="w-full rounded-lg border border-white/30 bg-[#131d2e] px-3.5 py-2 text-sm text-white placeholder:text-slate-300 sm:w-64" />
+          </div>
+          <div id="docsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
         </section>
 
         <!-- HISTORY & LEDGER TAB -->
@@ -442,17 +582,37 @@
       </main>
     </div>
 
-    <!-- MOBILE BOTTOM NAV -->
-    <nav class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 gap-2 border-t border-slate-300 bg-white px-3 pt-2.5 shadow-[0_-6px_20px_rgba(15,23,42,0.12)] md:hidden">
+    <!-- MOBILE BOTTOM NAV (4 SLOTS: Home, Rewards, Training, Docs) -->
+    <nav class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 gap-1.5 border-t border-slate-300 bg-white px-2 pt-2.5 shadow-[0_-6px_20px_rgba(15,23,42,0.12)] md:hidden">
       <button data-tab="dashboard" class="nav-btn flex items-center justify-center rounded-xl bg-[#b91c1c] py-3 text-xs font-extrabold text-white">Home</button>
       <button data-tab="rewards" class="nav-btn flex items-center justify-center rounded-xl bg-slate-100 py-3 text-xs font-bold text-slate-950 ring-1 ring-slate-300">Rewards</button>
-      <button data-tab="history" class="nav-btn flex items-center justify-center rounded-xl bg-slate-100 py-3 text-xs font-bold text-slate-950 ring-1 ring-slate-300">History</button>
+      <button data-tab="training" class="nav-btn flex items-center justify-center rounded-xl bg-slate-100 py-3 text-xs font-bold text-slate-950 ring-1 ring-slate-300">Training</button>
+      <button data-tab="docs" class="nav-btn flex items-center justify-center rounded-xl bg-slate-100 py-3 text-xs font-bold text-slate-950 ring-1 ring-slate-300">Docs</button>
     </nav>
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxIFx7UG8jktjDVTjnTPLNQv4cjzpEr3AalKaD3Bw3VrhtB2ksNtNGS9QSxlSjAZ7nd/exec';
     const ROSTER_CACHE_TTL_MS = 60000;
+    const DEFAULT_DOCS = [
+      {
+        doc_id: 'pkt-engine-19',
+        title: 'Engine 19 Driver Training Packet',
+        type: 'Packet',
+        apparatus: 'Engine 19',
+        url: 'https://docs.google.com/document/d/1xrXmugNlPiemn7V9C4_P1jK95kx5JhU2IEsCE7hMqSc/edit?usp=sharing',
+        roles_allowed: ['operational', 'blended', 'owner']
+      },
+      {
+        doc_id: 'pkt-ambulance',
+        title: 'Ambulance Driver Training Packet',
+        type: 'Packet',
+        apparatus: 'Ambulance',
+        url: 'https://docs.google.com/document/d/1dsFKDwPPQCiarCbbTLzTn57DoCeSPCfyXk7ZvIcep-g/edit?usp=sharing',
+        roles_allowed: ['operational', 'blended', 'owner']
+      }
+    ];
+
     let state = {
       token: '',
       member: null,
@@ -462,6 +622,11 @@
       rewards: [],
       roster: [],
       rosterLoadedAt: 0,
+      trainingLogs: [],
+      trainingClearances: [],
+      trainingApparatusFilter: 'all',
+      docs: DEFAULT_DOCS,
+      docsSearch: '',
       dashboardDirty: false,
       busyAction: false,
       historyFilter: 'all',
@@ -482,6 +647,20 @@
       board_meeting: 'Board Meeting',
       company_meeting: 'Company Meeting',
       meeting: 'General Meeting'
+    };
+
+    const APPARATUS_LABELS = {
+      engine_19: 'Engine 19',
+      ambulance: 'Ambulance'
+    };
+
+    const SESSION_LABELS = {
+      day_driving: 'Day Driving',
+      night_driving: 'Night Driving',
+      pump_ops: 'Pump Operations',
+      ems_driving: 'EMS Driving / EVOC',
+      skills_check: 'Skills Sign-Off',
+      quiz: 'Written / Packet Quiz'
     };
 
     const isMeetingCat = (cat) => ['general_meeting', 'board_meeting', 'company_meeting', 'meeting'].includes(String(cat || '').toLowerCase());
@@ -531,6 +710,8 @@
     const PAGE_TITLES = {
       dashboard: 'HFC Volunteer Portal',
       rewards: 'Rewards Catalog',
+      training: 'Driver & Training Log',
+      docs: 'SOPs, SOGs & Packets',
       history: 'History & Ledger',
       admin: 'Approvals Queue',
       account: 'Account'
@@ -681,6 +862,136 @@
       if (s === 'approved' || s === 'posted') return '<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-950 capitalize">' + s + '</span>';
       if (s === 'rejected') return '<span class="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-950">Rejected</span>';
       return '<span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">Pending</span>';
+    }
+
+    function getVisibleDocs() {
+      const role = String(state.member?.role || '').toLowerCase();
+      const isOwner = Boolean(state.member?.is_owner);
+      const q = String(state.docsSearch || '').trim().toLowerCase();
+      return (state.docs || []).filter((doc) => {
+        const allowed = Array.isArray(doc.roles_allowed) && doc.roles_allowed.length
+          ? doc.roles_allowed.map((r) => String(r).toLowerCase())
+          : null;
+        if (allowed && !isOwner && role && !allowed.includes(role)) return false;
+        if (!q) return true;
+        return `${doc.title || ''} ${doc.type || ''} ${doc.apparatus || ''}`.toLowerCase().includes(q);
+      });
+    }
+
+    function renderDocs() {
+      const docs = getVisibleDocs();
+      el('dashDocsCount').textContent = `${docs.length} ${docs.length === 1 ? 'doc' : 'docs'}`;
+      el('dashDocsLinks').innerHTML = docs.length
+        ? docs.slice(0, 3).map((d) => `
+            <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="block truncate text-[#b91c1c] hover:underline">
+              ${d.title}
+            </a>
+          `).join('')
+        : '<div class="text-slate-600">No documents linked yet.</div>';
+
+      el('docsGrid').innerHTML = docs.length
+        ? docs.map((d) => `
+            <div class="flex flex-col justify-between gap-3 rounded-xl border border-slate-300 bg-white p-5 shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-[#131d2e] px-2.5 py-0.5 text-[11px] font-bold text-white">${d.type || 'Doc'}</span>
+                  ${d.apparatus ? `<span class="text-xs font-bold text-slate-600">${d.apparatus}</span>` : ''}
+                </div>
+                <h3 class="mt-3 text-sm font-extrabold text-slate-950">${d.title}</h3>
+              </div>
+              <a href="${d.url}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-lg bg-[#b91c1c] px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide text-white hover:bg-[#991b1b]">
+                Open Document
+              </a>
+            </div>
+          `).join('')
+        : '<div class="col-span-full rounded-xl border border-slate-300 bg-white p-6 text-center text-sm font-semibold text-slate-700">No matching documents.</div>';
+    }
+
+    function populateTrainingMemberSelect() {
+      const sel = el('trMemberSelect');
+      if (!sel) return;
+      const current = sel.value;
+      const members = (state.roster && state.roster.length)
+        ? state.roster
+        : (state.member ? [state.member] : []);
+      sel.innerHTML = '<option value="">Select member...</option>' + members.map((m) => `
+        <option value="${m.email}">${m.full_name} (${m.email})</option>
+      `).join('');
+      if (current) sel.value = current;
+    }
+
+    function renderTraining() {
+      const isOwner = Boolean(state.member?.is_owner);
+      el('ownerTrainingPanel').classList.toggle('hidden', !isOwner);
+      populateTrainingMemberSelect();
+
+      const logs = state.trainingLogs || [];
+      const clearances = state.trainingClearances || [];
+      const totalHrs = logs.reduce((sum, r) => sum + (Number(r.duration_hours) || 0), 0);
+      el('dashTrainingBadge').textContent = `${Number(totalHrs.toFixed(2))} hrs`;
+
+      const apparatusKeys = ['engine_19', 'ambulance'];
+      el('dashTrainingChips').innerHTML = apparatusKeys.map((key) => {
+        const clr = clearances.find((c) => c.apparatus === key);
+        const isCleared = String(clr?.status || '').toLowerCase() === 'cleared';
+        const statusText = isCleared ? 'Cleared' : 'In Progress';
+        return `<span class="rounded-md px-2.5 py-1 ${isCleared ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40' : 'bg-white/10 text-white ring-1 ring-white/20'}">${APPARATUS_LABELS[key]}: ${statusText}</span>`;
+      }).join('');
+
+      el('trainingClearanceCards').innerHTML = apparatusKeys.map((key) => {
+        const clr = clearances.find((c) => c.apparatus === key);
+        const isCleared = String(clr?.status || '').toLowerCase() === 'cleared';
+        const hrs = logs
+          .filter((r) => String(r.apparatus || '').toLowerCase() === key)
+          .reduce((sum, r) => sum + (Number(r.duration_hours) || 0), 0);
+        return `
+          <div class="rounded-xl border border-slate-300 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-950">${APPARATUS_LABELS[key]}</h3>
+              <span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${isCleared ? 'bg-emerald-100 text-emerald-950' : 'bg-amber-100 text-amber-950'}">
+                ${isCleared ? 'Cleared' : 'In Progress'}
+              </span>
+            </div>
+            <div class="mt-2 text-2xl font-black text-slate-950">${Number(hrs.toFixed(2))} hrs logged</div>
+            <div class="mt-1 text-xs font-semibold text-slate-600">
+              ${clr?.expires_at ? `Expires: ${formatDate(clr.expires_at)}` : 'Officer sign-off required for clearance'}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const filtered = state.trainingApparatusFilter === 'all'
+        ? logs
+        : logs.filter((r) => String(r.apparatus || '').toLowerCase() === state.trainingApparatusFilter);
+
+      el('trainingLogsBody').innerHTML = filtered.length
+        ? filtered.map((r) => `
+            <tr>
+              <td class="whitespace-nowrap py-2.5 font-semibold text-slate-950">${formatDate(r.training_date || r.date)}</td>
+              <td class="py-2.5 font-bold text-slate-950">${r.member_name || r.member_email || '—'}</td>
+              <td class="whitespace-nowrap py-2.5 font-bold text-slate-950">${APPARATUS_LABELS[r.apparatus] || r.apparatus || '—'}</td>
+              <td class="py-2.5 text-slate-900">
+                <span class="font-bold">${SESSION_LABELS[r.session_type] || r.session_type || 'Session'}:</span> ${r.what_they_did || '—'}
+              </td>
+              <td class="whitespace-nowrap py-2.5 font-extrabold text-slate-950">${Number(r.duration_hours || 0)}h</td>
+              <td class="whitespace-nowrap py-2.5 text-xs font-semibold text-slate-700">${r.logged_by_owner_name || r.logged_by || '—'}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="6" class="py-4 text-center font-semibold text-slate-700">No training entries logged yet.</td></tr>';
+    }
+
+    async function loadTraining() {
+      const res = await api({ action: 'training_dashboard', token: state.token });
+      if (res && res.ok) {
+        state.trainingLogs = res.logs || [];
+        state.trainingClearances = res.clearances || [];
+        if (Array.isArray(res.docs) && res.docs.length) {
+          state.docs = res.docs;
+        }
+      }
+      renderTraining();
+      renderDocs();
     }
 
     function syncMonthFilterOptions() {
@@ -850,6 +1161,12 @@
       if (tab === 'dashboard' && state.dashboardDirty) {
         loadDashboard();
       }
+      if (tab === 'training') {
+        loadTraining();
+      }
+      if (tab === 'docs') {
+        renderDocs();
+      }
       if (tab === 'history') {
         syncMonthFilterOptions();
         renderHistoryTable();
@@ -910,6 +1227,16 @@
       renderHistoryTable();
     });
 
+    el('trainingApparatusFilter').addEventListener('change', (e) => {
+      state.trainingApparatusFilter = e.target.value;
+      renderTraining();
+    });
+
+    el('docsSearchInput').addEventListener('input', (e) => {
+      state.docsSearch = e.target.value;
+      renderDocs();
+    });
+
     el('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = el('loginSubmitBtn');
@@ -943,6 +1270,11 @@
         rewards: [],
         roster: [],
         rosterLoadedAt: 0,
+        trainingLogs: [],
+        trainingClearances: [],
+        trainingApparatusFilter: 'all',
+        docs: DEFAULT_DOCS,
+        docsSearch: '',
         dashboardDirty: false,
         busyAction: false,
         historyFilter: 'all',
@@ -1019,6 +1351,14 @@
       state.history = data.history || [];
       state.dashboardDirty = false;
 
+      if (Array.isArray(data.docs) && data.docs.length) {
+        state.docs = data.docs;
+      }
+      if (data.training) {
+        state.trainingLogs = data.training.logs || [];
+        state.trainingClearances = data.training.clearances || [];
+      }
+
       const nameText = data.member.full_name;
       el('memberBadge').textContent = nameText;
       el('mobileMemberBadge').textContent = nameText;
@@ -1072,7 +1412,36 @@
       syncMonthFilterOptions();
       renderHistoryTable();
       renderRewards(rewards);
+      renderTraining();
+      renderDocs();
     }
+
+    el('ownerTrainingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.member?.is_owner || state.busyAction) return;
+      const btn = e.currentTarget.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      state.busyAction = true;
+      try {
+        const res = await api({
+          action: 'owner_add_training',
+          token: state.token,
+          member_email: el('trMemberSelect').value,
+          apparatus: el('trApparatus').value,
+          session_type: el('trSessionType').value,
+          training_date: el('trDate').value,
+          duration_hours: Number(el('trHours').value),
+          what_they_did: el('trWhatDid').value.trim()
+        });
+        if (!res.ok) return showToast(res.error || 'Could not save training entry.', true);
+        showToast('Training entry saved.');
+        e.currentTarget.reset();
+        await loadTraining();
+      } finally {
+        btn.disabled = false;
+        state.busyAction = false;
+      }
+    });
 
     el('clockInBtn').addEventListener('click', async () => {
       if (state.busyAction) return;
@@ -1175,6 +1544,7 @@
 
     function renderRosterTable(roster) {
       populateResetMemberSelect(roster);
+      populateTrainingMemberSelect();
       el('rosterBody').innerHTML = (roster || []).map((m) => `
         <tr>
           <td class="py-2 font-semibold text-white">${m.member_id}</td>
@@ -1290,6 +1660,8 @@
     });
 
     syncTrackerControls();
+    renderDocs();
+    renderTraining();
     const savedToken = sessionStorage.getItem('hfc_token');
     if (savedToken) {
       state.token = savedToken;
