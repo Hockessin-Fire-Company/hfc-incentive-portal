@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HFC Volunteer Hours Portal</title>
+  <title>HFC Volunteer Portal</title>
   <link rel="icon" type="image/png" href="./HFC.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./HFC.png" />
   <link rel="manifest" href="./site.webmanifest" />
@@ -529,7 +529,7 @@
     };
 
     const PAGE_TITLES = {
-      dashboard: 'HFC Volunteer Hours Portal',
+      dashboard: 'HFC Volunteer Portal',
       rewards: 'Rewards Catalog',
       history: 'History & Ledger',
       admin: 'Approvals Queue',
@@ -829,7 +829,7 @@
     function switchTab(tab) {
       document.querySelectorAll('[id^="tab-"]').forEach((sec) => sec.classList.add('hidden'));
       el(`tab-${tab}`)?.classList.remove('hidden');
-      if (el('pageTitle')) el('pageTitle').textContent = PAGE_TITLES[tab] || 'HFC Volunteer Hours Portal';
+      if (el('pageTitle')) el('pageTitle').textContent = PAGE_TITLES[tab] || 'HFC Volunteer Portal';
 
       document.querySelectorAll('aside .nav-btn').forEach((btn) => {
         const active = btn.dataset.tab === tab;
