@@ -111,7 +111,7 @@
           <span>Training Log</span>
         </button>
         <button data-tab="docs" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
-          <span>SOPs &amp; Docs</span>
+          <span>Documents</span>
         </button>
         <button data-tab="history" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-semibold text-white hover:bg-white/10">
           <span>History &amp; Ledger</span>
@@ -169,7 +169,7 @@
         <!-- DASHBOARD TAB -->
         <section id="tab-dashboard" class="space-y-5">
           <div class="grid gap-5 lg:grid-cols-12">
-            <!-- CLOCK IN / OUT CARD (FIRST) -->
+            <!-- CLOCK IN / OUT CARD -->
             <div class="order-1 flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-[#0f172a] bg-[#131d2e] p-4 text-white shadow-sm sm:p-5 lg:order-2 lg:col-span-6">
               <div>
                 <div class="flex items-center justify-between gap-2">
@@ -215,9 +215,8 @@
               </div>
             </div>
 
-            <!-- POINTS WALLET & HOURS CARDS (SECOND) -->
+            <!-- POINTS WALLET & HOURS CARDS -->
             <div class="order-2 flex min-w-0 flex-col gap-5 lg:order-1 lg:col-span-6">
-              <!-- POINTS WALLET CARD -->
               <div class="rounded-xl border border-[#991b1b] bg-[#b91c1c] p-4 text-white shadow-sm sm:p-5">
                 <div class="flex items-start justify-between gap-4">
                   <div class="min-w-0 flex-1">
@@ -250,7 +249,6 @@
                 </div>
               </div>
 
-              <!-- HOURS SUMMARY CARD -->
               <div class="rounded-xl border border-[#1e293b] bg-[#334155] p-4 text-white shadow-sm sm:p-5">
                 <div class="text-xs font-extrabold uppercase tracking-wider text-white">Hours Summary</div>
                 <div class="mt-3 grid grid-cols-2 gap-3">
@@ -275,8 +273,8 @@
                   <span class="text-xs font-extrabold uppercase tracking-wider text-white">Driver &amp; Training Log</span>
                   <span id="dashTrainingBadge" class="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">0 hrs</span>
                 </div>
-                <p id="dashTrainingSummary" class="mt-2 text-sm font-semibold text-white">
-                  Apparatus tracking &amp; sign-offs for Engine 19 and Ambulance.
+                <p class="mt-2 text-sm font-semibold text-white">
+                  Individual Fire &amp; EMS training logs, apparatus sign-offs, and clearances.
                 </p>
                 <div id="dashTrainingChips" class="mt-3 flex flex-wrap gap-2 text-xs font-bold"></div>
               </div>
@@ -293,11 +291,11 @@
             <div class="flex flex-col justify-between gap-4 rounded-xl border border-slate-300 bg-white p-4 text-slate-950 shadow-sm sm:p-5">
               <div>
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-950">SOPs, SOGs &amp; Packets</span>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-950">SOPs, SOGs &amp; Documents</span>
                   <span id="dashDocsCount" class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-900 ring-1 ring-slate-300">0 docs</span>
                 </div>
                 <p class="mt-2 text-sm font-semibold text-slate-700">
-                  General requirements, apparatus driver packets, and department references.
+                  SOPs, SOGs, Bylaws, driver packets, and company references.
                 </p>
                 <div id="dashDocsLinks" class="mt-3 space-y-1.5 text-xs font-bold"></div>
               </div>
@@ -341,11 +339,11 @@
             <div>
               <h2 class="text-base font-extrabold text-white">Driver &amp; Training Log</h2>
               <p class="text-xs font-semibold text-slate-200">
-                Apparatus-specific progress and officer sign-offs. General requirements live in SOPs &amp; Docs.
+                Individual Fire &amp; EMS training logs and apparatus clearances. Policies &amp; packets live in Documents.
               </p>
             </div>
             <button type="button" data-tab="docs" class="nav-btn rounded-lg bg-amber-400 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide text-slate-950 hover:bg-amber-300">
-              View Packets
+              View Documents
             </button>
           </div>
 
@@ -358,23 +356,29 @@
               <select id="trMemberSelect" required class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950">
                 <option value="">Select member...</option>
               </select>
-              <select id="trApparatus" required class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950">
-                <option value="engine_19">Engine 19</option>
-                <option value="ambulance">Ambulance</option>
+
+              <select id="trCategory" required class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950">
+                <option value="">Select category...</option>
+                <option value="Fire">Fire</option>
+                <option value="EMS">EMS</option>
               </select>
-              <select id="trSessionType" required class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950">
-                <option value="day_driving">Day Driving</option>
-                <option value="night_driving">Night Driving</option>
-                <option value="pump_ops">Pump Operations</option>
-                <option value="ems_driving">EMS Driving / EVOC</option>
-                <option value="skills_check">Skills Sign-Off</option>
-                <option value="quiz">Written / Packet Quiz</option>
+
+              <select id="trTopic" required disabled class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950 disabled:bg-slate-100">
+                <option value="">Select training topic...</option>
               </select>
+
+              <div id="trApparatusWrap" class="hidden">
+                <select id="trApparatus" class="w-full rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950">
+                  <option value="">Select apparatus...</option>
+                </select>
+              </div>
+
               <input id="trDate" type="date" required class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950" />
               <input id="trHours" type="number" min="0.25" max="24" step="0.25" placeholder="Duration (hours)" required
                 class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950" />
               <input id="trWhatDid" type="text" placeholder="What they did (e.g., hydrant hookup, alley dock)" required
-                class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950" />
+                class="rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-950 sm:col-span-2 lg:col-span-3" />
+
               <button type="submit" class="rounded-lg bg-[#131d2e] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#1e2c44] disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-2 lg:col-span-3">
                 Save Training Entry
               </button>
@@ -384,10 +388,10 @@
           <div class="rounded-xl border border-slate-300 bg-white p-4 shadow-sm sm:p-5">
             <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-950">Training Sessions</h3>
-              <select id="trainingApparatusFilter" class="rounded-lg border border-slate-400 bg-white px-3 py-1.5 text-xs font-bold text-slate-950">
-                <option value="all">All Apparatus</option>
-                <option value="engine_19">Engine 19</option>
-                <option value="ambulance">Ambulance</option>
+              <select id="trainingCategoryFilter" class="rounded-lg border border-slate-400 bg-white px-3 py-1.5 text-xs font-bold text-slate-950">
+                <option value="all">All Categories</option>
+                <option value="Fire">Fire</option>
+                <option value="EMS">EMS</option>
               </select>
             </div>
             <div class="overflow-x-auto">
@@ -396,8 +400,8 @@
                   <tr>
                     <th class="py-2">Date</th>
                     <th class="py-2">Member</th>
-                    <th class="py-2">Apparatus</th>
-                    <th class="py-2">What They Did</th>
+                    <th class="py-2">Category</th>
+                    <th class="py-2">Topic &amp; Details</th>
                     <th class="py-2">Duration</th>
                     <th class="py-2">Logged By</th>
                   </tr>
@@ -408,16 +412,16 @@
           </div>
         </section>
 
-        <!-- DOCS / SOPS / SOGS TAB -->
+        <!-- DOCUMENTS TAB -->
         <section id="tab-docs" class="hidden space-y-5">
           <div class="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#0f172a] bg-[#1e3a5f] p-5 text-white shadow-sm sm:flex-row sm:items-center">
             <div>
-              <h2 class="text-base font-extrabold text-white">SOPs, SOGs &amp; Training Packets</h2>
+              <h2 class="text-base font-extrabold text-white">Documents Library</h2>
               <p class="text-xs font-semibold text-slate-100">
-                General requirements and reference links filtered for your role.
+                SOPs, SOGs, Bylaws, driver packets, and company files filtered for your role.
               </p>
             </div>
-            <input id="docsSearchInput" type="search" placeholder="Search SOPs, SOGs, packets..."
+            <input id="docsSearchInput" type="search" placeholder="Search SOPs, SOGs, Bylaws, packets..."
               class="w-full rounded-lg border border-white/30 bg-[#131d2e] px-3.5 py-2 text-sm text-white placeholder:text-slate-300 sm:w-64" />
           </div>
           <div id="docsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
@@ -453,7 +457,6 @@
               </div>
             </div>
 
-            <!-- HOURS PER MONTH SUMMARY -->
             <div class="rounded-xl border border-[#1e293b] bg-[#334155] p-3.5 text-white">
               <div class="mb-2 flex items-center justify-between gap-2">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-white">Hours per Month</span>
@@ -594,20 +597,52 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxIFx7UG8jktjDVTjnTPLNQv4cjzpEr3AalKaD3Bw3VrhtB2ksNtNGS9QSxlSjAZ7nd/exec';
     const ROSTER_CACHE_TTL_MS = 60000;
+
+    const TRAINING_TOPICS_BY_CATEGORY = {
+      Fire: [
+        { value: 'driver_training', label: 'Driver Training' },
+        { value: 'live_burns', label: 'Live Burns' },
+        { value: 'evolutions', label: 'Evolutions' },
+        { value: 'ropes', label: 'Ropes' },
+        { value: 'vehicle_extrication', label: 'Vehicle Extrication' }
+      ],
+      EMS: [
+        { value: 'ems_skills', label: 'EMS Skills' },
+        { value: 'driver_training', label: 'Driver Training' }
+      ]
+    };
+
+    const APPARATUS_OPTIONS = [
+      { value: 'engine_19', label: 'Engine 19' },
+      { value: 'ambulance', label: 'Ambulance' }
+    ];
+
+    const TOPIC_LABELS = {
+      driver_training: 'Driver Training',
+      live_burns: 'Live Burns',
+      evolutions: 'Evolutions',
+      ropes: 'Ropes',
+      vehicle_extrication: 'Vehicle Extrication',
+      ems_skills: 'EMS Skills'
+    };
+
+    const APPARATUS_LABELS = {
+      engine_19: 'Engine 19',
+      ambulance: 'Ambulance'
+    };
+
     const DEFAULT_DOCS = [
       {
         doc_id: 'pkt-engine-19',
         title: 'Engine 19 Driver Training Packet',
-        type: 'Packet',
-        apparatus: 'Engine 19',
+        doc_type: 'Packet',
         url: 'https://docs.google.com/document/d/1xrXmugNlPiemn7V9C4_P1jK95kx5JhU2IEsCE7hMqSc/edit?usp=sharing',
         roles_allowed: ['operational', 'blended', 'owner']
       },
       {
         doc_id: 'pkt-ambulance',
         title: 'Ambulance Driver Training Packet',
-        type: 'Packet',
-        apparatus: 'Ambulance',
+        doc_type: 'Packet',
         url: 'https://docs.google.com/document/d/1dsFKDwPPQCiarCbbTLzTn57DoCeSPCfyXk7ZvIcep-g/edit?usp=sharing',
         roles_allowed: ['operational', 'blended', 'owner']
       }
@@ -624,7 +659,7 @@
       rosterLoadedAt: 0,
       trainingLogs: [],
       trainingClearances: [],
-      trainingApparatusFilter: 'all',
+      trainingCategoryFilter: 'all',
       docs: DEFAULT_DOCS,
       docsSearch: '',
       dashboardDirty: false,
@@ -647,20 +682,6 @@
       board_meeting: 'Board Meeting',
       company_meeting: 'Company Meeting',
       meeting: 'General Meeting'
-    };
-
-    const APPARATUS_LABELS = {
-      engine_19: 'Engine 19',
-      ambulance: 'Ambulance'
-    };
-
-    const SESSION_LABELS = {
-      day_driving: 'Day Driving',
-      night_driving: 'Night Driving',
-      pump_ops: 'Pump Operations',
-      ems_driving: 'EMS Driving / EVOC',
-      skills_check: 'Skills Sign-Off',
-      quiz: 'Written / Packet Quiz'
     };
 
     const isMeetingCat = (cat) => ['general_meeting', 'board_meeting', 'company_meeting', 'meeting'].includes(String(cat || '').toLowerCase());
@@ -711,7 +732,7 @@
       dashboard: 'HFC Volunteer Portal',
       rewards: 'Rewards Catalog',
       training: 'Driver & Training Log',
-      docs: 'SOPs, SOGs & Packets',
+      docs: 'Documents Library',
       history: 'History & Ledger',
       admin: 'Approvals Queue',
       account: 'Account'
@@ -747,19 +768,14 @@
     function formatTimeOnly(val) {
       if (!val) return '—';
       const d = parseDateSafe(val);
-      if (d) {
-        return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-      }
+      if (d) return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
       return String(val);
     }
 
     function getClockTimes(row) {
       const clockInRaw = row?.clock_in_at ?? row?.clockInAt ?? row?.clock_in ?? row?.start_at ?? row?.startAt ?? '';
       const clockOutRaw = row?.clock_out_at ?? row?.clockOutAt ?? row?.clock_out ?? row?.end_at ?? row?.endAt ?? '';
-      return {
-        clockIn: formatTimeOnly(clockInRaw),
-        clockOut: formatTimeOnly(clockOutRaw)
-      };
+      return { clockIn: formatTimeOnly(clockInRaw), clockOut: formatTimeOnly(clockOutRaw) };
     }
 
     function itemThumbSvg(name) {
@@ -789,9 +805,7 @@
       loginView.style.display = isAuth ? 'none' : '';
       portalView.classList.toggle('hidden', !isAuth);
       portalView.style.display = isAuth ? '' : 'none';
-      if (!isAuth) {
-        window.scrollTo(0, 0);
-      }
+      if (!isAuth) window.scrollTo(0, 0);
     }
 
     function formatElapsed(ms) {
@@ -864,6 +878,39 @@
       return '<span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">Pending</span>';
     }
 
+    function initTrainingFormOptions() {
+      const appSel = el('trApparatus');
+      if (appSel && !appSel.options.length) {
+        appSel.innerHTML = '<option value="">Select apparatus...</option>' + APPARATUS_OPTIONS.map((o) =>
+          `<option value="${o.value}">${o.label}</option>`
+        ).join('');
+      }
+      syncTrainingDropdowns();
+    }
+
+    function syncTrainingDropdowns() {
+      const cat = el('trCategory').value;
+      const topicSel = el('trTopic');
+      const topics = TRAINING_TOPICS_BY_CATEGORY[cat] || [];
+      topicSel.disabled = !cat;
+      topicSel.innerHTML = '<option value="">Select training topic...</option>' + topics.map((t) =>
+        `<option value="${t.value}">${t.label}</option>`
+      ).join('');
+      syncApparatusDropdown();
+    }
+
+    function syncApparatusDropdown() {
+      const isDriver = el('trTopic').value === 'driver_training';
+      const wrap = el('trApparatusWrap');
+      const sel = el('trApparatus');
+      wrap.classList.toggle('hidden', !isDriver);
+      sel.required = isDriver;
+      if (!isDriver) sel.value = '';
+    }
+
+    el('trCategory').addEventListener('change', syncTrainingDropdowns);
+    el('trTopic').addEventListener('change', syncApparatusDropdown);
+
     function getVisibleDocs() {
       const role = String(state.member?.role || '').toLowerCase();
       const isOwner = Boolean(state.member?.is_owner);
@@ -874,7 +921,7 @@
           : null;
         if (allowed && !isOwner && role && !allowed.includes(role)) return false;
         if (!q) return true;
-        return `${doc.title || ''} ${doc.type || ''} ${doc.apparatus || ''}`.toLowerCase().includes(q);
+        return `${doc.title || ''} ${doc.doc_type || ''}`.toLowerCase().includes(q);
       });
     }
 
@@ -893,10 +940,7 @@
         ? docs.map((d) => `
             <div class="flex flex-col justify-between gap-3 rounded-xl border border-slate-300 bg-white p-5 shadow-sm">
               <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-[#131d2e] px-2.5 py-0.5 text-[11px] font-bold text-white">${d.type || 'Doc'}</span>
-                  ${d.apparatus ? `<span class="text-xs font-bold text-slate-600">${d.apparatus}</span>` : ''}
-                </div>
+                <span class="rounded-full bg-[#131d2e] px-2.5 py-0.5 text-[11px] font-bold text-white">${d.doc_type || 'Document'}</span>
                 <h3 class="mt-3 text-sm font-extrabold text-slate-950">${d.title}</h3>
               </div>
               <a href="${d.url}" target="_blank" rel="noopener noreferrer"
@@ -915,9 +959,9 @@
       const members = (state.roster && state.roster.length)
         ? state.roster
         : (state.member ? [state.member] : []);
-      sel.innerHTML = '<option value="">Select member...</option>' + members.map((m) => `
-        <option value="${m.email}">${m.full_name} (${m.email})</option>
-      `).join('');
+      sel.innerHTML = '<option value="">Select member...</option>' + members.map((m) =>
+        `<option value="${m.email}">${m.full_name} (${m.email})</option>`
+      ).join('');
       if (current) sel.value = current;
     }
 
@@ -931,19 +975,18 @@
       const totalHrs = logs.reduce((sum, r) => sum + (Number(r.duration_hours) || 0), 0);
       el('dashTrainingBadge').textContent = `${Number(totalHrs.toFixed(2))} hrs`;
 
-      const apparatusKeys = ['engine_19', 'ambulance'];
+      const apparatusKeys = APPARATUS_OPTIONS.map((a) => a.value);
       el('dashTrainingChips').innerHTML = apparatusKeys.map((key) => {
-        const clr = clearances.find((c) => c.apparatus === key);
+        const clr = clearances.find((c) => String(c.apparatus || '').toLowerCase() === key);
         const isCleared = String(clr?.status || '').toLowerCase() === 'cleared';
-        const statusText = isCleared ? 'Cleared' : 'In Progress';
-        return `<span class="rounded-md px-2.5 py-1 ${isCleared ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40' : 'bg-white/10 text-white ring-1 ring-white/20'}">${APPARATUS_LABELS[key]}: ${statusText}</span>`;
+        return `<span class="rounded-md px-2.5 py-1 ${isCleared ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40' : 'bg-white/10 text-white ring-1 ring-white/20'}">${APPARATUS_LABELS[key]}: ${isCleared ? 'Cleared' : 'In Progress'}</span>`;
       }).join('');
 
       el('trainingClearanceCards').innerHTML = apparatusKeys.map((key) => {
-        const clr = clearances.find((c) => c.apparatus === key);
+        const clr = clearances.find((c) => String(c.apparatus || '').toLowerCase() === key);
         const isCleared = String(clr?.status || '').toLowerCase() === 'cleared';
         const hrs = logs
-          .filter((r) => String(r.apparatus || '').toLowerCase() === key)
+          .filter((r) => String(r.training_topic || '').toLowerCase() === 'driver_training' && String(r.apparatus || '').toLowerCase() === key)
           .reduce((sum, r) => sum + (Number(r.duration_hours) || 0), 0);
         return `
           <div class="rounded-xl border border-slate-300 bg-white p-5 shadow-sm">
@@ -953,7 +996,7 @@
                 ${isCleared ? 'Cleared' : 'In Progress'}
               </span>
             </div>
-            <div class="mt-2 text-2xl font-black text-slate-950">${Number(hrs.toFixed(2))} hrs logged</div>
+            <div class="mt-2 text-2xl font-black text-slate-950">${Number(hrs.toFixed(2))} hrs driving</div>
             <div class="mt-1 text-xs font-semibold text-slate-600">
               ${clr?.expires_at ? `Expires: ${formatDate(clr.expires_at)}` : 'Officer sign-off required for clearance'}
             </div>
@@ -961,23 +1004,27 @@
         `;
       }).join('');
 
-      const filtered = state.trainingApparatusFilter === 'all'
+      const filtered = state.trainingCategoryFilter === 'all'
         ? logs
-        : logs.filter((r) => String(r.apparatus || '').toLowerCase() === state.trainingApparatusFilter);
+        : logs.filter((r) => String(r.category || '').toLowerCase() === state.trainingCategoryFilter.toLowerCase());
 
       el('trainingLogsBody').innerHTML = filtered.length
-        ? filtered.map((r) => `
-            <tr>
-              <td class="whitespace-nowrap py-2.5 font-semibold text-slate-950">${formatDate(r.training_date || r.date)}</td>
-              <td class="py-2.5 font-bold text-slate-950">${r.member_name || r.member_email || '—'}</td>
-              <td class="whitespace-nowrap py-2.5 font-bold text-slate-950">${APPARATUS_LABELS[r.apparatus] || r.apparatus || '—'}</td>
-              <td class="py-2.5 text-slate-900">
-                <span class="font-bold">${SESSION_LABELS[r.session_type] || r.session_type || 'Session'}:</span> ${r.what_they_did || '—'}
-              </td>
-              <td class="whitespace-nowrap py-2.5 font-extrabold text-slate-950">${Number(r.duration_hours || 0)}h</td>
-              <td class="whitespace-nowrap py-2.5 text-xs font-semibold text-slate-700">${r.logged_by_owner_name || r.logged_by || '—'}</td>
-            </tr>
-          `).join('')
+        ? filtered.map((r) => {
+            const topicLabel = TOPIC_LABELS[r.training_topic] || r.training_topic || 'Session';
+            const appLabel = r.apparatus ? ` · ${APPARATUS_LABELS[r.apparatus] || r.apparatus}` : '';
+            return `
+              <tr>
+                <td class="whitespace-nowrap py-2.5 font-semibold text-slate-950">${formatDate(r.training_date)}</td>
+                <td class="py-2.5 font-bold text-slate-950">${r.member_name || r.member_id || '—'}</td>
+                <td class="whitespace-nowrap py-2.5 font-bold text-slate-950">${r.category || '—'}</td>
+                <td class="py-2.5 text-slate-900">
+                  <span class="font-bold">${topicLabel}${appLabel}:</span> ${r.what_they_did || '—'}
+                </td>
+                <td class="whitespace-nowrap py-2.5 font-extrabold text-slate-950">${Number(r.duration_hours || 0)}h</td>
+                <td class="whitespace-nowrap py-2.5 text-xs font-semibold text-slate-700">${r.logged_by || '—'}</td>
+              </tr>
+            `;
+          }).join('')
         : '<tr><td colspan="6" class="py-4 text-center font-semibold text-slate-700">No training entries logged yet.</td></tr>';
     }
 
@@ -986,9 +1033,7 @@
       if (res && res.ok) {
         state.trainingLogs = res.logs || [];
         state.trainingClearances = res.clearances || [];
-        if (Array.isArray(res.docs) && res.docs.length) {
-          state.docs = res.docs;
-        }
+        if (Array.isArray(res.docs) && res.docs.length) state.docs = res.docs;
       }
       renderTraining();
       renderDocs();
@@ -1001,13 +1046,8 @@
         (state.history || []).map((row) => getMonthKey(row.date)).filter(Boolean)
       )).sort((a, b) => b.localeCompare(a));
 
-      if (state.historyMonth !== 'all' && !months.includes(state.historyMonth)) {
-        state.historyMonth = 'all';
-      }
-
-      sel.innerHTML = '<option value="all">All Months</option>' + months.map((m) => (
-        `<option value="${m}">${formatMonthLabel(m)}</option>`
-      )).join('');
+      if (state.historyMonth !== 'all' && !months.includes(state.historyMonth)) state.historyMonth = 'all';
+      sel.innerHTML = '<option value="all">All Months</option>' + months.map((m) => `<option value="${m}">${formatMonthLabel(m)}</option>`).join('');
       sel.value = state.historyMonth;
     }
 
@@ -1024,9 +1064,7 @@
       if (state.historyActivity === 'all') return true;
       if (state.historyActivity === 'redemption') return isRedemptionRow(row);
       const act = String(row.activity || '').toLowerCase().replace(/[\s/]+/g, '_');
-      if (state.historyActivity === 'fire_ems_staffing') {
-        return act === 'fire_ems_staffing' || act === 'operational';
-      }
+      if (state.historyActivity === 'fire_ems_staffing') return act === 'fire_ems_staffing' || act === 'operational';
       return act.indexOf(state.historyActivity) !== -1;
     }
 
@@ -1067,9 +1105,7 @@
         const formattedHrs = Number.isInteger(hrs) ? String(hrs) : hrs.toFixed(2).replace(/\.?0+$/, '');
         return `
           <button type="button" data-month="${mk}" class="month-card flex flex-col items-center justify-center rounded-lg border px-3 py-2 text-center transition ${
-            selected
-              ? 'border-amber-300 bg-[#b91c1c] text-white'
-              : 'border-white/25 bg-[#0f172a] text-white hover:border-amber-300'
+            selected ? 'border-amber-300 bg-[#b91c1c] text-white' : 'border-white/25 bg-[#0f172a] text-white hover:border-amber-300'
           }">
             <span class="text-[11px] font-bold uppercase tracking-wide text-white">${formatMonthLabel(mk)}</span>
             <span class="mt-0.5 text-base font-black text-white">${formattedHrs} hrs</span>
@@ -1103,7 +1139,6 @@
       const baseRows = (state.history || []).filter((row) => (
         matchesActivityFilter(row) && matchesStatusFilter(row) && matchesKindFilter(row)
       ));
-
       renderMonthlyHours(baseRows);
 
       const filtered = state.historyMonth === 'all'
@@ -1118,9 +1153,7 @@
             const ptsClass = pts > 0 ? 'text-emerald-800' : (pts < 0 ? 'text-rose-800' : 'text-slate-950');
             const ptsLabel = pts > 0 ? `+${pts}` : `${pts}`;
             const hrsLabel = row.hours !== null && row.hours !== undefined ? `${row.hours}h` : '—';
-            const approverCell = isOwner
-              ? `<td class="py-2.5 font-semibold text-slate-950">${row.approved_by_name || row.approved_by || '—'}</td>`
-              : '';
+            const approverCell = isOwner ? `<td class="py-2.5 font-semibold text-slate-950">${row.approved_by_name || row.approved_by || '—'}</td>` : '';
             return `
               <tr>
                 <td class="whitespace-nowrap py-2.5 font-semibold text-slate-950">${formatDate(row.date)}</td>
@@ -1158,19 +1191,10 @@
         btn.classList.toggle('ring-1', !active);
         btn.classList.toggle('ring-slate-300', !active);
       });
-      if (tab === 'dashboard' && state.dashboardDirty) {
-        loadDashboard();
-      }
-      if (tab === 'training') {
-        loadTraining();
-      }
-      if (tab === 'docs') {
-        renderDocs();
-      }
-      if (tab === 'history') {
-        syncMonthFilterOptions();
-        renderHistoryTable();
-      }
+      if (tab === 'dashboard' && state.dashboardDirty) loadDashboard();
+      if (tab === 'training') loadTraining();
+      if (tab === 'docs') renderDocs();
+      if (tab === 'history') { syncMonthFilterOptions(); renderHistoryTable(); }
       if (tab === 'admin' && state.member?.is_owner) loadAdmin();
     }
 
@@ -1179,63 +1203,26 @@
       el('forgotPasswordPanel').classList.remove('hidden');
       el('loginMsg').textContent = '';
     });
-
     el('backToLoginBtn').addEventListener('click', () => {
       el('forgotPasswordPanel').classList.add('hidden');
       el('loginForm').classList.remove('hidden');
     });
-
     document.querySelectorAll('.chip-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        el('shiftCategory').value = btn.dataset.cat;
-        syncTrackerControls();
-      });
+      btn.addEventListener('click', () => { el('shiftCategory').value = btn.dataset.cat; syncTrackerControls(); });
     });
-
     document.querySelectorAll('.hist-filter').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.historyFilter = btn.dataset.filter;
-        syncHistoryChipStyles();
-        renderHistoryTable();
-      });
+      btn.addEventListener('click', () => { state.historyFilter = btn.dataset.filter; syncHistoryChipStyles(); renderHistoryTable(); });
     });
-
-    el('historyMonthFilter').addEventListener('change', (e) => {
-      state.historyMonth = e.target.value;
-      renderHistoryTable();
-    });
-
-    el('historyActivityFilter').addEventListener('change', (e) => {
-      state.historyActivity = e.target.value;
-      renderHistoryTable();
-    });
-
-    el('historyStatusFilter').addEventListener('change', (e) => {
-      state.historyStatus = e.target.value;
-      renderHistoryTable();
-    });
-
+    el('historyMonthFilter').addEventListener('change', (e) => { state.historyMonth = e.target.value; renderHistoryTable(); });
+    el('historyActivityFilter').addEventListener('change', (e) => { state.historyActivity = e.target.value; renderHistoryTable(); });
+    el('historyStatusFilter').addEventListener('change', (e) => { state.historyStatus = e.target.value; renderHistoryTable(); });
     el('clearHistoryFiltersBtn').addEventListener('click', () => {
-      state.historyFilter = 'all';
-      state.historyMonth = 'all';
-      state.historyActivity = 'all';
-      state.historyStatus = 'all';
-      el('historyMonthFilter').value = 'all';
-      el('historyActivityFilter').value = 'all';
-      el('historyStatusFilter').value = 'all';
-      syncHistoryChipStyles();
-      renderHistoryTable();
+      state.historyFilter = 'all'; state.historyMonth = 'all'; state.historyActivity = 'all'; state.historyStatus = 'all';
+      el('historyMonthFilter').value = 'all'; el('historyActivityFilter').value = 'all'; el('historyStatusFilter').value = 'all';
+      syncHistoryChipStyles(); renderHistoryTable();
     });
-
-    el('trainingApparatusFilter').addEventListener('change', (e) => {
-      state.trainingApparatusFilter = e.target.value;
-      renderTraining();
-    });
-
-    el('docsSearchInput').addEventListener('input', (e) => {
-      state.docsSearch = e.target.value;
-      renderDocs();
-    });
+    el('trainingCategoryFilter').addEventListener('change', (e) => { state.trainingCategoryFilter = e.target.value; renderTraining(); });
+    el('docsSearchInput').addEventListener('input', (e) => { state.docsSearch = e.target.value; renderDocs(); });
 
     el('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1244,54 +1231,31 @@
       el('loginMsg').textContent = '';
       try {
         const data = await api({ action: 'login', email: el('loginEmail').value.trim(), password: el('loginPassword').value });
-        if (!data.ok) {
-          el('loginMsg').textContent = data.error || 'Sign in failed.';
-          return;
-        }
+        if (!data.ok) { el('loginMsg').textContent = data.error || 'Sign in failed.'; return; }
         state.token = data.token;
         state.member = data.member;
         sessionStorage.setItem('hfc_token', data.token);
         setAuthenticatedView(true);
         await loadDashboard();
-      } finally {
-        submitBtn.disabled = false;
-      }
+      } finally { submitBtn.disabled = false; }
     });
 
     const handleLogout = () => {
       if (state.timerInterval) clearInterval(state.timerInterval);
       sessionStorage.removeItem('hfc_token');
       state = {
-        token: '',
-        member: null,
-        openEntry: null,
-        balance: 0,
-        history: [],
-        rewards: [],
-        roster: [],
-        rosterLoadedAt: 0,
-        trainingLogs: [],
-        trainingClearances: [],
-        trainingApparatusFilter: 'all',
-        docs: DEFAULT_DOCS,
-        docsSearch: '',
-        dashboardDirty: false,
-        busyAction: false,
-        historyFilter: 'all',
-        historyMonth: 'all',
-        historyActivity: 'all',
-        historyStatus: 'all',
-        rewardsKey: '',
-        timerInterval: null
+        token: '', member: null, openEntry: null, balance: 0, history: [], rewards: [],
+        roster: [], rosterLoadedAt: 0, trainingLogs: [], trainingClearances: [],
+        trainingCategoryFilter: 'all', docs: DEFAULT_DOCS, docsSearch: '',
+        dashboardDirty: false, busyAction: false, historyFilter: 'all',
+        historyMonth: 'all', historyActivity: 'all', historyStatus: 'all',
+        rewardsKey: '', timerInterval: null
       };
       setAuthenticatedView(false);
     };
     el('logoutBtn').addEventListener('click', handleLogout);
     el('mobileLogoutBtn').addEventListener('click', handleLogout);
-
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
     function renderRewards(rewards) {
       const nextKey = JSON.stringify({ balance: state.balance, rewards });
@@ -1340,20 +1304,13 @@
 
     async function loadDashboard() {
       const data = await api({ action: 'dashboard', token: state.token });
-      if (!data.ok) {
-        showToast(data.error || 'Session expired.', true);
-        handleLogout();
-        return;
-      }
+      if (!data.ok) { showToast(data.error || 'Session expired.', true); handleLogout(); return; }
       state.member = data.member;
       state.openEntry = data.openEntry;
       state.balance = Number(data.summary.availableBalance || 0);
       state.history = data.history || [];
       state.dashboardDirty = false;
-
-      if (Array.isArray(data.docs) && data.docs.length) {
-        state.docs = data.docs;
-      }
+      if (Array.isArray(data.docs) && data.docs.length) state.docs = data.docs;
       if (data.training) {
         state.trainingLogs = data.training.logs || [];
         state.trainingClearances = data.training.clearances || [];
@@ -1363,7 +1320,6 @@
       el('memberBadge').textContent = nameText;
       el('mobileMemberBadge').textContent = nameText;
       el('mobileMemberSub').textContent = nameText;
-
       el('adminTabBtn').classList.toggle('hidden', !data.member.is_owner);
       el('mobileAdminBtn').classList.toggle('hidden', !data.member.is_owner);
 
@@ -1427,8 +1383,9 @@
           action: 'owner_add_training',
           token: state.token,
           member_email: el('trMemberSelect').value,
+          category: el('trCategory').value,
+          training_topic: el('trTopic').value,
           apparatus: el('trApparatus').value,
-          session_type: el('trSessionType').value,
           training_date: el('trDate').value,
           duration_hours: Number(el('trHours').value),
           what_they_did: el('trWhatDid').value.trim()
@@ -1436,6 +1393,7 @@
         if (!res.ok) return showToast(res.error || 'Could not save training entry.', true);
         showToast('Training entry saved.');
         e.currentTarget.reset();
+        syncTrainingDropdowns();
         await loadTraining();
       } finally {
         btn.disabled = false;
@@ -1453,16 +1411,10 @@
       setTrackerBusy(true);
       try {
         const res = await api({ action: 'clock_in', token: state.token, category });
-        if (!res.ok) {
-          state.openEntry = prevOpen;
-          syncTrackerControls();
-          return showToast(res.error, true);
-        }
+        if (!res.ok) { state.openEntry = prevOpen; syncTrackerControls(); return showToast(res.error, true); }
         showToast(`Clocked in (${formatActivity(category)}).`);
         await loadDashboard();
-      } finally {
-        setTrackerBusy(false);
-      }
+      } finally { setTrackerBusy(false); }
     });
 
     el('clockOutBtn').addEventListener('click', async () => {
@@ -1473,9 +1425,7 @@
         if (!res.ok) return showToast(res.error, true);
         showToast(`Clocked out (${res.hours} hrs submitted for approval).`);
         await loadDashboard();
-      } finally {
-        setTrackerBusy(false);
-      }
+      } finally { setTrackerBusy(false); }
     });
 
     el('logMeetingBtn').addEventListener('click', async () => {
@@ -1487,9 +1437,7 @@
         if (!res.ok) return showToast(res.error, true);
         showToast(`${formatActivity(category)} submitted for approval.`);
         await loadDashboard();
-      } finally {
-        setTrackerBusy(false);
-      }
+      } finally { setTrackerBusy(false); }
     });
 
     window.redeemReward = async (rewardId) => {
@@ -1500,9 +1448,7 @@
         if (!res.ok) return showToast(res.error, true);
         showToast(`Redeemed (${res.redemption_id}).`);
         await loadDashboard();
-      } finally {
-        state.busyAction = false;
-      }
+      } finally { state.busyAction = false; }
     };
 
     el('changePasswordForm').addEventListener('submit', async (e) => {
@@ -1514,9 +1460,7 @@
         if (!res.ok) return showToast(res.error, true);
         showToast(res.message || 'Password updated.');
         handleLogout();
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
 
     function populateResetMemberSelect(roster) {
@@ -1597,9 +1541,7 @@
         state.dashboardDirty = true;
         showToast(`Entry ${decision}.`);
         await loadAdmin(false);
-      } finally {
-        state.busyAction = false;
-      }
+      } finally { state.busyAction = false; }
     };
 
     el('provisionForm').addEventListener('submit', async (e) => {
@@ -1607,27 +1549,19 @@
       const btn = e.currentTarget.querySelector('button[type="submit"]');
       const email = el('provEmail').value.trim();
       const exists = (state.roster || []).some((m) => String(m.email || '').toLowerCase() === email.toLowerCase());
-      if (exists) {
-        return showToast(`${email} is already on the roster. Use Reset Existing Member Password below.`, true);
-      }
+      if (exists) return showToast(`${email} is already on the roster. Use Reset Existing Member Password below.`, true);
       btn.disabled = true;
       try {
         const res = await api({
-          action: 'provision_member',
-          token: state.token,
-          mode: 'create',
-          full_name: el('provName').value.trim(),
-          email,
-          temp_password: el('provPassword').value,
-          role: el('provRole').value
+          action: 'provision_member', token: state.token, mode: 'create',
+          full_name: el('provName').value.trim(), email,
+          temp_password: el('provPassword').value, role: el('provRole').value
         });
         if (!res.ok) return showToast(res.error, true);
         showToast(`Created ${res.member_id}.`);
         el('provisionForm').reset();
         await loadAdmin(true);
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
 
     el('resetPasswordForm').addEventListener('submit', async (e) => {
@@ -1637,28 +1571,21 @@
       const email = sel.value.trim();
       const opt = sel.selectedOptions[0];
       if (!email) return showToast('Select a member first.', true);
-
       btn.disabled = true;
       try {
         const res = await api({
-          action: 'provision_member',
-          token: state.token,
-          mode: 'reset_password',
-          email,
-          full_name: opt?.dataset.name || '',
-          role: opt?.dataset.role || 'operational',
-          active_login: el('resetActiveSelect').value === 'true',
-          temp_password: el('resetPasswordInput').value
+          action: 'provision_member', token: state.token, mode: 'reset_password',
+          email, full_name: opt?.dataset.name || '', role: opt?.dataset.role || 'operational',
+          active_login: el('resetActiveSelect').value === 'true', temp_password: el('resetPasswordInput').value
         });
         if (!res.ok) return showToast(res.error || 'Password reset failed.', true);
         showToast(`Password reset for ${email}.`);
         el('resetPasswordForm').reset();
         await loadAdmin(true);
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
 
+    initTrainingFormOptions();
     syncTrackerControls();
     renderDocs();
     renderTraining();
